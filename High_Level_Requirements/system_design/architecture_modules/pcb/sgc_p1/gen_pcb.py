@@ -185,7 +185,7 @@ HEADER = """(kicad_pcb
 (layers
 (0 "F.Cu" signal)
 (4 "In1.Cu" power "GND")
-(6 "In2.Cu" power "1V8")
+(6 "In2.Cu" power "3V3")
 (2 "B.Cu" signal)
 (9 "F.Adhes" user "F.Adhesive")
 (11 "B.Adhes" user "B.Adhesive")

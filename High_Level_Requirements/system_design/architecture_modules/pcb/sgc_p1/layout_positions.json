@@ -1,28 +1,28 @@
 {
  "sheets": {
   "5V boost + LED strip reserve (v2 DNP)": {
-   "at": "30 85",
-   "size": "70 30"
+   "at": "30.0 85.0",
+   "size": "70.0 30.0"
   },
   "Connectors": {
-   "at": "115 85",
-   "size": "70 30"
+   "at": "115.0 85.0",
+   "size": "70.0 30.0"
   },
   "MCU": {
-   "at": "115 40",
-   "size": "70 30"
+   "at": "115.0 40.0",
+   "size": "70.0 30.0"
   },
   "Power": {
-   "at": "30 40",
-   "size": "70 30"
+   "at": "30.0 40.0",
+   "size": "70.0 30.0"
   },
   "Sensors": {
-   "at": "200 40",
-   "size": "70 30"
+   "at": "200.0 40.0",
+   "size": "70.0 30.0"
   },
   "Storage": {
-   "at": "285 40",
-   "size": "70 30"
+   "at": "285.0 40.0",
+   "size": "70.0 30.0"
   }
  },
  "symbols": {
@@ -47,12 +47,12 @@
    "my": false
   },
   "boost_led:C17": {
-   "at": "213.36 118.11 0",
+   "at": "213.36 118.11000000000001 0",
    "mx": false,
    "my": false
   },
   "boost_led:C18": {
-   "at": "135.89 121.92 0",
+   "at": "135.89 121.92000000000002 0",
    "mx": false,
    "my": false
   },
@@ -146,6 +146,16 @@
    "mx": false,
    "my": false
   },
+  "connectors:D8": {
+   "at": "90 55 0",
+   "mx": false,
+   "my": false
+  },
+  "connectors:D9": {
+   "at": "90 65 0",
+   "mx": false,
+   "my": false
+  },
   "connectors:FID1": {
    "at": "157.48 242.57 0",
    "mx": false,
@@ -182,7 +192,7 @@
    "my": false
   },
   "connectors:J6": {
-   "at": "359.41 92.71 0",
+   "at": "359.41 92.70999999999998 0",
    "mx": false,
    "my": false
   },
@@ -202,7 +212,17 @@
    "my": false
   },
   "connectors:R16": {
-   "at": "55.88 172.72 0",
+   "at": "55.879999999999995 172.72 0",
+   "mx": false,
+   "my": false
+  },
+  "connectors:R30": {
+   "at": "75 30 0",
+   "mx": false,
+   "my": false
+  },
+  "connectors:R31": {
+   "at": "85 30 0",
    "mx": false,
    "my": false
   },
@@ -212,7 +232,7 @@
    "my": false
   },
   "connectors:R42": {
-   "at": "349.25 80.01 0",
+   "at": "349.25 80.00999999999999 0",
    "mx": false,
    "my": false
   },
@@ -301,8 +321,18 @@
    "mx": false,
    "my": false
   },
+  "power:C25": {
+   "at": "138 88 0",
+   "mx": false,
+   "my": false
+  },
+  "power:C26": {
+   "at": "98 88 0",
+   "mx": false,
+   "my": false
+  },
   "power:C3": {
-   "at": "254 45.72 0",
+   "at": "254.0 45.72 0",
    "mx": false,
    "my": false
   },
@@ -352,7 +382,7 @@
    "my": false
   },
   "power:R4": {
-   "at": "254 69.85 0",
+   "at": "254.0 69.85 0",
    "mx": false,
    "my": false
   },
@@ -368,6 +398,11 @@
   },
   "power:R9": {
    "at": "260.35 74.93 0",
+   "mx": false,
+   "my": false
+  },
+  "power:U14": {
+   "at": "115 88 0",
    "mx": false,
    "my": false
   },
@@ -422,7 +457,7 @@
    "my": false
   },
   "sensors:C15": {
-   "at": "129.54 171.45 0",
+   "at": "129.53999999999996 171.45 0",
    "mx": false,
    "my": false
   },
@@ -438,6 +473,16 @@
   },
   "sensors:C22": {
    "at": "346.71 171.45 0",
+   "mx": false,
+   "my": false
+  },
+  "sensors:C27": {
+   "at": "430 90 0",
+   "mx": false,
+   "my": false
+  },
+  "sensors:C28": {
+   "at": "430 110 0",
    "mx": false,
    "my": false
   },
@@ -482,7 +527,7 @@
    "my": false
   },
   "sensors:U5": {
-   "at": "92.71 181.61 0",
+   "at": "92.70999999999998 181.61 0",
    "mx": false,
    "my": false
   },
