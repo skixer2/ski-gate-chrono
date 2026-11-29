@@ -311,7 +311,7 @@ SYMBOL_PINS = {
     "BME690": dict(
         prefix="U", value="BME688",
         fp="", ds="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme688-ds000.pdf",
-        desc="Bosch BME690 environmental (T/RH/P/gas/VOC), 8-pad LGA, BME688 successor (pin-compatible: same pin table + package, DS001). Rides BHI260AP M1 SPI (Nicla U6 parity). G2. NOTE: BHy2 fw pack must support BME690",
+        desc="Bosch BME690 environmental (T/RH/P/gas/VOC), 8-pad LGA, BME688 successor (pin-compatible, DS001). DNP v1 (JP GO 2026-11-29): gas/VOC not required (F23 barometric = BMP390L only), so v1 BHy2 pack needs no BME68x driver. Footprint stays for a future weather variant. G2.",
         hw=7.62,
         pins=[
             ("1", "GND",     "power_in", "L"),
@@ -722,7 +722,7 @@ PARTS = [
     dict(ref="R40", sym="R", x=400, y=120, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="0R", nets={"1": "M3_PS", "2": "+3V3"}),       # PS -> VDDIO = I2C mode (Nicla VDDIO)
 
     # --- G2 BME688 environment T/RH/P/gas: rides BHI260AP M1 SPI, CS = MCSB2 pad 18 ---
-    dict(ref="U13", sym="BME690", x=400, y=140, fp="sgc_p1:Bosch_BME688_LGA-8_3x3mm_P0.8mm", dnp=False, nets={
+    dict(ref="U13", sym="BME690", x=400, y=140, fp="sgc_p1:Bosch_BME688_LGA-8_3x3mm_P0.8mm", dnp=True, nets={
         "1": "GND", "2": "M1_CSB2", "3": "M1_MOSI", "4": "M1_SCK",
         "5": "M1_MISO", "6": "+3V3", "7": "GND", "8": "+3V3"}),
     dict(ref="C22", sym="C", x=400, y=152, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+3V3", "2": "GND"}),    # BME688 decap (G5)
