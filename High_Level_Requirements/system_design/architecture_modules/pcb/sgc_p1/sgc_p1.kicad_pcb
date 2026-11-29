@@ -230,7 +230,7 @@
   (pad "56" smd rect (at 0.520002 0.250799) (size 0.4318 0.4318) (layers "F.Cu" "F.Paste" "F.Mask") (net 22 "GND"))
   (pad "49" smd rect (at 0.325002 -0.786201) (size 0.3556 0.3556) (layers "F.Cu" "F.Paste" "F.Mask") (net 9 "BOOST_EN"))
   (pad "50" smd rect (at -0.324998 -0.786201) (size 0.3556 0.3556) (layers "F.Cu" "F.Paste" "F.Mask") (net 12 "BQ_CD"))
-  (pad "51" smd rect (at -0.974998 -0.786201) (size 0.3556 0.3556) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (pad "51" smd rect (at -0.974998 -0.786201) (size 0.3556 0.3556) (layers "F.Cu" "F.Paste" "F.Mask") (net 23 "HOSTBOOT"))
   (pad "52" smd rect (at -1.624998 -0.786201) (size 0.3556 0.3556) (layers "F.Cu" "F.Paste" "F.Mask") (net 6 "BHI_RESET"))
   (pad "10" smd rect (at -2.190002 -0.274201) (size 0.3556 0.3556) (layers "F.Cu" "F.Paste" "F.Mask") (net 66 "UART_TX_TP"))
   (pad "11" smd rect (at -2.190002 0.375799) (size 0.3556 0.3556) (layers "F.Cu" "F.Paste" "F.Mask") (net 5 "BHI_HIRQ"))

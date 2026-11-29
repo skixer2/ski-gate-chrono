@@ -647,7 +647,7 @@ PARTS = [
         "36": "I2C0_SCL", "37": "I2C1_SDA", "38": "SK6812_DATA", "39": "I2C1_SCL",
         "40": "I2C0_SDA", "41": "SWDCLK", "42": "SWDIO",
         "43": "GND", "44": "GND", "45": "GND", "46": "GND",
-        "47": "NC", "48": "NC", "49": "BOOST_EN", "50": "BQ_CD", "51": "NC",
+        "47": "NC", "48": "NC", "49": "BOOST_EN", "50": "BQ_CD", "51": "HOSTBOOT",  # Nicla parity: force BHI boot-from-host (JP GO 2026-11-29)
         "52": "BHI_RESET",
         "53": "GND", "54": "GND", "55": "GND", "56": "GND"}),
 
@@ -847,7 +847,7 @@ NOTES = [
      "BHI CLUSTER (spec 4.4): BMP390L/BMM150/BME688 are sub-sensors on BHI M1 master port - exact M1/M2/M3 wiring = COPY\n"
      "ABX00050 (Nicla) at capture (TBD-JP). BME688 DNP per OD-6 (footprint retained). H-IF SPI 16 MHz (app.overlay) on\n"
      "P0.03-05 despite Table 4 low-freq remark - risk R1: drop to 8/4 MHz if RF regressions. RESETN -> P0.13 (moved, C3/OD-7).\n"
-     "HOSTBOOT(3) NC v1 (TBD-JP vs Nicla); VREG(6) NC v1 (decoupling per Bosch ds - TBD-JP, not in spec 6); RESV1-3 NC (do not connect)."),
+     "HOSTBOOT(3) -> ANNA.51 (JP GO 2026-11-29, Nicla parity; R13 10k pulldown keeps flash-boot default); VREG(6) NC v1 (decoupling per Bosch ds - TBD-JP, not in spec 6); RESV1-3 NC (do not connect)."),
     (352, 148, 48, 16,
      "LED (spec 4.3): U5 VCC/SDB -> V_PMID (OD-17: confirm SDB net on ABX00050 at capture); decap value TBD-JP.\n"
      "IS31 OUT1-3 are current sinks - verify SMLP34RGB2W3 common polarity at capture (spec text says anodes to OUTs)."),
