@@ -5,8 +5,8 @@ Date: 2026-11-29 · Method: Octopart stock/lifecycle sweep via r.jina.ai + manuf
 
 | Part | Refs | Status | Evidence | Action |
 |---|---|---|---|---|
-| **Bosch BME688** | U-sensors | **ALERT — effectively EOL/NRND** | Octopart: NO stock at authorized distributors; Bosch site promotes BME690 (successor) in its place | JP decision: (a) BME690 (verify footprint pin-compat before committing — NOT assumed drop-in), (b) broker-buy BME688 (price spike), (c) drop gas function |
-| **Bosch BMM150** | U9 | **VERIFY AT ORDER** | Octopart bare-die authorized stock unclear; search surfaced BMM350 (successor family). Bosch page inconclusive via reader | Re-check authorized stock at PO time; BMM350 is NOT assumed pin-compatible |
+| **Bosch BME688** | U13 | **RESOLVED 2026-11-29 → BME690 adopted (JP GO)** | Pin table verified identical (BST-BME690-DS001 == BME688: GND/CSB/SDI/SCK/SDO/VDDIO/GND/VDD), same 8-pad LGA → footprint reused. Note: BHy2 fw pack must support BME690 | Applied in 0bba54a |
+| **Bosch BMM150** | U12 | **RESOLVED 2026-11-29 → BMM350 adopted (JP GO)** | BST-BMM350-DS002-29: 9-ball WLCSP 1.28×1.28 P0.4 h0.5, I2C/I3C (fits M3 I2C), VDD 1.72-3.6 V. New footprint + ball map (ADSEL→GND legacy addr, CRST 2.2 µF C27, BYPASS 100 nF C28, INT unwired) | Applied in 0bba54a |
 | SK6812-mini | J4 chain (DNP v1, off-board) | Minor | Octopart shows non-authorized lines only; LCSC C114586 carries it | Order from LCSC when v2 needs it |
 
 ## CONFIRMED ACTIVE + IN STOCK (2026-11-29)
