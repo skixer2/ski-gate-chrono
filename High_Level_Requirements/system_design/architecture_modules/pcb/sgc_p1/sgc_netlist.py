@@ -494,8 +494,8 @@ SYMBOL_PINS = {
         pins=[("1", "~", "passive", "T"), ("2", "~", "passive", "B")],
     ),
     "LED_RGB": dict(
-        prefix="D", value="SMLP34RGB2W3", fp="", ds="",
-        desc="ROHM SMLP34RGB2W3 RGB chip LED (Nicla DL1); common polarity verify at capture",
+        prefix="D", value="SMLP34RGBN1W3", fp="", ds="",
+        desc="ROHM SMLP34RGBN1W3 RGB chip LED (Nicla DL1 successor; 2W3 EOL 2026-11); common polarity verify at capture",
         hw=3.81,
         pins=[("R", "R", "passive", "L"), ("G", "G", "passive", "L"), ("B", "B", "passive", "L"),
               ("COM", "COM", "passive", "R")],
@@ -646,7 +646,7 @@ PARTS = [
     dict(ref="U5", sym="IS31FL3194", x=315, y=175, fp="sgc_p1:Lumissil_WLCSP-8_0.99x1.59mm_P0.4mm_IS31FL3194", dnp=False, nets={
         "A1": "V_PMID", "B1": "I2C0_SDA", "C1": "I2C0_SCL", "D1": "GND",
         "A2": "V_PMID", "B2": "LED_R", "C2": "LED_G", "D2": "LED_B"}),
-    dict(ref="D1", sym="LED_RGB", x=372, y=175, fp="sgc_p1:Rohm_PicoLEDF_1010_1x1mm_SMLP34RGB2W3", dnp=False, value="SMLP34RGB2W3", nets={
+    dict(ref="D1", sym="LED_RGB", x=372, y=175, fp="sgc_p1:Rohm_PicoLEDF_1010_1x1mm_SMLP34RGBN1W3", dnp=False, value="SMLP34RGBN1W3", nets={
         "R": "LED_R", "G": "LED_G", "B": "LED_B", "COM": "V_PMID"}),
     dict(ref="C15", sym="C", x=395, y=175, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="0.1uF", nets={"1": "V_PMID", "2": "GND"}), # IS31 decap (value TBD-JP, OD-17)
 

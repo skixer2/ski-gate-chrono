@@ -1,533 +1,533 @@
 {
  "sheets": {
   "5V boost + LED strip reserve (v2 DNP)": {
-   "at": "30.0 85.0",
-   "size": "70.0 30.0"
+   "at": "30 85",
+   "size": "70 30"
   },
   "Connectors": {
-   "at": "115.0 85.0",
-   "size": "70.0 30.0"
+   "at": "115 85",
+   "size": "70 30"
   },
   "MCU": {
-   "at": "115.0 40.0",
-   "size": "70.0 30.0"
+   "at": "115 40",
+   "size": "70 30"
   },
   "Power": {
-   "at": "30.0 40.0",
-   "size": "70.0 30.0"
+   "at": "30 40",
+   "size": "70 30"
   },
   "Sensors": {
-   "at": "200.0 40.0",
-   "size": "70.0 30.0"
+   "at": "200 40",
+   "size": "70 30"
   },
   "Storage": {
-   "at": "285.0 40.0",
-   "size": "70.0 30.0"
+   "at": "285 40",
+   "size": "70 30"
   }
  },
  "symbols": {
   "boost_led:#PWR13": {
-   "at": "66.0 25.0 0",
+   "at": "143.51 160.02 0",
    "mx": false,
    "my": false
   },
   "boost_led:#PWR14": {
-   "at": "66.0 35.16 0",
+   "at": "152.4 160.02 0",
    "mx": false,
    "my": false
   },
   "boost_led:#PWR15": {
-   "at": "66.0 45.31999999999999 0",
+   "at": "162.56 160.02 0",
    "mx": false,
    "my": false
   },
   "boost_led:#PWR16": {
-   "at": "56.0 25.0 0",
+   "at": "132.08 165.1 0",
    "mx": false,
    "my": false
   },
   "boost_led:C17": {
-   "at": "222 276 0",
+   "at": "213.36 118.11 0",
    "mx": false,
    "my": false
   },
   "boost_led:C18": {
-   "at": "238 276 0",
+   "at": "135.89 121.92 0",
    "mx": false,
    "my": false
   },
   "boost_led:C19": {
-   "at": "254 276 0",
+   "at": "168.91 128.27 0",
    "mx": false,
    "my": false
   },
   "boost_led:D2": {
-   "at": "272 240 0",
+   "at": "274.32 123.19 0",
    "mx": false,
    "my": false
   },
   "boost_led:L2": {
-   "at": "270 258 0",
+   "at": "240.03 142.24 0",
    "mx": false,
    "my": false
   },
   "boost_led:R11": {
-   "at": "190 276 0",
+   "at": "186.69 128.27 0",
    "mx": false,
    "my": false
   },
   "boost_led:R12": {
-   "at": "206 276 0",
+   "at": "185.42 140.97 0",
    "mx": false,
    "my": false
   },
   "boost_led:U10": {
-   "at": "238 258 0",
+   "at": "227.33 132.08 0",
    "mx": false,
    "my": false
   },
   "boost_led:U11": {
-   "at": "198 258 0",
+   "at": "110.49 134.62 0",
    "mx": false,
    "my": false
   },
   "connectors:#PWR17": {
-   "at": "78.0 25.0 0",
+   "at": "214.63 29.21 0",
    "mx": false,
    "my": false
   },
   "connectors:#PWR18": {
-   "at": "78.0 35.16 0",
+   "at": "161.29 29.21 0",
    "mx": false,
    "my": false
   },
   "connectors:#PWR19": {
-   "at": "78.0 45.31999999999999 0",
+   "at": "172.72 29.21 0",
    "mx": false,
    "my": false
   },
   "connectors:#PWR20": {
-   "at": "78.0 55.47999999999999 0",
+   "at": "199.39 27.94 0",
    "mx": false,
    "my": false
   },
   "connectors:#PWR21": {
-   "at": "78.0 65.63999999999999 0",
+   "at": "182.88 29.21 0",
    "mx": false,
    "my": false
   },
   "connectors:#PWR22": {
-   "at": "68.0 25.0 0",
+   "at": "223.52 34.29 0",
    "mx": false,
    "my": false
   },
   "connectors:C16": {
-   "at": "60 80 0",
+   "at": "132.08 64.77 0",
    "mx": false,
    "my": false
   },
   "connectors:C24": {
-   "at": "232 118 0",
+   "at": "246.38 31.75 0",
    "mx": false,
    "my": false
   },
   "connectors:D5": {
-   "at": "100 40 0",
+   "at": "135.89 36.83 0",
    "mx": false,
    "my": false
   },
   "connectors:D6": {
-   "at": "118 232 0",
+   "at": "132.08 200.66 0",
    "mx": false,
    "my": false
   },
   "connectors:D7": {
-   "at": "118 240 0",
+   "at": "111.76 228.6 0",
    "mx": false,
    "my": false
   },
   "connectors:FID1": {
-   "at": "82 248 0",
+   "at": "157.48 242.57 0",
    "mx": false,
    "my": false
   },
   "connectors:FID2": {
-   "at": "118 246 0",
+   "at": "157.48 255.27 0",
    "mx": false,
    "my": false
   },
   "connectors:J1": {
-   "at": "52 55 0",
+   "at": "85.09 54.61 0",
    "mx": false,
    "my": false
   },
   "connectors:J2": {
-   "at": "35 200 0",
+   "at": "40.08 164.44 0",
    "mx": false,
    "my": false
   },
   "connectors:J3": {
-   "at": "60 258 0",
+   "at": "279.4 144.78 0",
    "mx": false,
    "my": false
   },
   "connectors:J4": {
-   "at": "278 276 0",
+   "at": "275.59 265.43 0",
    "mx": false,
    "my": false
   },
   "connectors:J5": {
-   "at": "109.22 246.38 0",
+   "at": "160.02 215.9 0",
    "mx": false,
    "my": false
   },
   "connectors:J6": {
-   "at": "35 225 0",
+   "at": "359.41 92.71 0",
    "mx": false,
    "my": false
   },
   "connectors:MH1": {
-   "at": "88 258 0",
+   "at": "133.35 255.27 0",
    "mx": false,
    "my": false
   },
   "connectors:MH2": {
-   "at": "118 258 0",
+   "at": "157.48 267.97 0",
    "mx": false,
    "my": false
   },
   "connectors:R15": {
-   "at": "190 62 0",
+   "at": "71.12 157.48 0",
    "mx": false,
    "my": false
   },
   "connectors:R16": {
-   "at": "190 72 0",
+   "at": "55.88 172.72 0",
    "mx": false,
    "my": false
   },
   "connectors:R41": {
-   "at": "109.22 236 0",
+   "at": "91.44 220.98 0",
    "mx": false,
    "my": false
   },
   "connectors:R42": {
-   "at": "55 225 0",
+   "at": "349.25 80.01 0",
    "mx": false,
    "my": false
   },
   "connectors:R7": {
-   "at": "75 25 0",
+   "at": "48.26 54.61 0",
    "mx": false,
    "my": false
   },
   "connectors:R8": {
-   "at": "85 25 0",
+   "at": "120.65 62.23 0",
    "mx": false,
    "my": false
   },
   "connectors:TP1": {
-   "at": "95 258 0",
+   "at": "194.31 243.84 0",
    "mx": false,
    "my": false
   },
   "connectors:TP2": {
-   "at": "105 258 0",
+   "at": "194.31 266.7 0",
    "mx": false,
    "my": false
   },
   "connectors:TP3": {
-   "at": "115 258 0",
+   "at": "194.31 255.27 0",
    "mx": false,
    "my": false
   },
   "mcu:#PWR06": {
-   "at": "30.0 25.0 0",
+   "at": "185.42 113.03 0",
    "mx": false,
    "my": false
   },
   "mcu:#PWR07": {
-   "at": "20.0 25.0 0",
+   "at": "184.15 99.06 0",
    "mx": false,
    "my": false
   },
   "mcu:C23": {
-   "at": "395 72 0",
+   "at": "373.38 143.51 0",
    "mx": false,
    "my": false
   },
   "mcu:U1": {
-   "at": "225 132 0",
+   "at": "227.33 130.81 0",
    "mx": false,
    "my": false
   },
   "mcu:Y1": {
-   "at": "395 60 0",
+   "at": "345.44 135.89 0",
    "mx": false,
    "my": false
   },
   "power:#PWR01": {
-   "at": "18.0 25.0 0",
+   "at": "181.61 57.15 0",
    "mx": false,
    "my": false
   },
   "power:#PWR02": {
-   "at": "18.0 35.16 0",
+   "at": "175.26 54.61 0",
    "mx": false,
    "my": false
   },
   "power:#PWR03": {
-   "at": "18.0 45.31999999999999 0",
+   "at": "186.69 72.39 0",
    "mx": false,
    "my": false
   },
   "power:#PWR04": {
-   "at": "18.0 55.47999999999999 0",
+   "at": "184.15 64.77 0",
    "mx": false,
    "my": false
   },
   "power:#PWR05": {
-   "at": "8.0 25.0 0",
+   "at": "195.58 48.26 0",
    "mx": false,
    "my": false
   },
   "power:C1": {
-   "at": "152 42 0",
+   "at": "151.13 63.5 0",
    "mx": false,
    "my": false
   },
   "power:C2": {
-   "at": "152 52 0",
+   "at": "160.02 66.04 0",
    "mx": false,
    "my": false
   },
   "power:C3": {
-   "at": "152 62 0",
+   "at": "254 45.72 0",
    "mx": false,
    "my": false
   },
   "power:C4": {
-   "at": "152 72 0",
+   "at": "173.99 76.2 0",
    "mx": false,
    "my": false
   },
   "power:C5": {
-   "at": "152 82 0",
+   "at": "240.03 45.72 0",
    "mx": false,
    "my": false
   },
   "power:C6": {
-   "at": "152 92 0",
+   "at": "295.91 50.8 0",
    "mx": false,
    "my": false
   },
   "power:C7": {
-   "at": "95 140 0",
+   "at": "170.18 180.34 0",
    "mx": false,
    "my": false
   },
   "power:L1": {
-   "at": "150 30 0",
+   "at": "166.37 67.31 0",
    "mx": false,
    "my": false
   },
   "power:R1": {
-   "at": "168 48 0",
+   "at": "173.99 86.36 0",
    "mx": false,
    "my": false
   },
   "power:R10": {
-   "at": "184 60 0",
+   "at": "276.86 77.47 0",
    "mx": false,
    "my": false
   },
   "power:R2": {
-   "at": "168 58 0",
+   "at": "180.34 88.9 0",
    "mx": false,
    "my": false
   },
   "power:R3": {
-   "at": "168 68 0",
+   "at": "273.05 54.61 0",
    "mx": false,
    "my": false
   },
   "power:R4": {
-   "at": "168 80 0",
+   "at": "254 69.85 0",
    "mx": false,
    "my": false
   },
   "power:R5": {
-   "at": "168 92 0",
+   "at": "255.27 57.15 0",
    "mx": false,
    "my": false
   },
   "power:R6": {
-   "at": "84 164 0",
+   "at": "255.27 163.83 0",
    "mx": false,
    "my": false
   },
   "power:R9": {
-   "at": "184 48 0",
+   "at": "260.35 74.93 0",
    "mx": false,
    "my": false
   },
   "power:U3": {
-   "at": "120 58 0",
+   "at": "215.9 69.85 0",
    "mx": false,
    "my": false
   },
   "power:U4": {
-   "at": "60 150 0",
+   "at": "205.74 173.99 0",
    "mx": false,
    "my": false
   },
   "sensors:#PWR08": {
-   "at": "42.0 25.0 0",
+   "at": "143.51 74.93 0",
    "mx": false,
    "my": false
   },
   "sensors:#PWR09": {
-   "at": "42.0 35.16 0",
+   "at": "157.48 74.93 0",
    "mx": false,
    "my": false
   },
   "sensors:#PWR10": {
-   "at": "32.0 25.0 0",
+   "at": "129.54 80.01 0",
    "mx": false,
    "my": false
   },
   "sensors:C10": {
-   "at": "385 40 0",
+   "at": "349.25 35.56 0",
    "mx": false,
    "my": false
   },
   "sensors:C11": {
-   "at": "385 52 0",
+   "at": "349.25 52.07 0",
    "mx": false,
    "my": false
   },
   "sensors:C12": {
-   "at": "385 64 0",
+   "at": "349.25 68.58 0",
    "mx": false,
    "my": false
   },
   "sensors:C13": {
-   "at": "385 76 0",
+   "at": "349.25 85.09 0",
    "mx": false,
    "my": false
   },
   "sensors:C14": {
-   "at": "365 132 0",
+   "at": "347.98 101.6 0",
    "mx": false,
    "my": false
   },
   "sensors:C15": {
-   "at": "395 175 0",
+   "at": "129.54 171.45 0",
    "mx": false,
    "my": false
   },
   "sensors:C20": {
-   "at": "287.02 50.8 0",
+   "at": "250.19 54.61 0",
    "mx": false,
    "my": false
   },
   "sensors:C21": {
-   "at": "400 112 0",
+   "at": "312.42 214.63 0",
    "mx": false,
    "my": false
   },
   "sensors:C22": {
-   "at": "400 152 0",
+   "at": "346.71 171.45 0",
    "mx": false,
    "my": false
   },
   "sensors:D1": {
-   "at": "372 175 0",
+   "at": "144.78 182.88 0",
    "mx": false,
    "my": false
   },
   "sensors:R13": {
-   "at": "287.02 40.64 0",
+   "at": "241.3 46.99 0",
    "mx": false,
    "my": false
   },
   "sensors:R14": {
-   "at": "266.7 36.83 0",
+   "at": "223.52 50.8 0",
    "mx": false,
    "my": false
   },
   "sensors:R18": {
-   "at": "372 100 0",
+   "at": "243.84 191.77 0",
    "mx": false,
    "my": false
   },
   "sensors:R29": {
-   "at": "372 110 0",
+   "at": "247.65 198.12 0",
    "mx": false,
    "my": false
   },
   "sensors:R40": {
-   "at": "400 120 0",
+   "at": "312.42 201.93 0",
    "mx": false,
    "my": false
   },
   "sensors:U12": {
-   "at": "400 100 0",
+   "at": "275.59 201.93 0",
    "mx": false,
    "my": false
   },
   "sensors:U13": {
-   "at": "400 140 0",
+   "at": "334.01 158.75 0",
    "mx": false,
    "my": false
   },
   "sensors:U5": {
-   "at": "315 175 0",
+   "at": "92.71 181.61 0",
    "mx": false,
    "my": false
   },
   "sensors:U6": {
-   "at": "160 245 0",
+   "at": "45.7 267.86 0",
    "mx": false,
    "my": false
   },
   "sensors:U8": {
-   "at": "330 65 0",
+   "at": "292.1 64.77 0",
    "mx": false,
    "my": false
   },
   "sensors:U9": {
-   "at": "330 130 0",
+   "at": "275.59 158.75 0",
    "mx": false,
    "my": false
   },
   "storage:#PWR11": {
-   "at": "54.0 25.0 0",
+   "at": "215.9 168.91 0",
    "mx": false,
    "my": false
   },
   "storage:#PWR12": {
-   "at": "44.0 25.0 0",
+   "at": "169.07 167.64 0",
    "mx": false,
    "my": false
   },
   "storage:C8": {
-   "at": "348 217 0",
+   "at": "217.17 149.86 0",
    "mx": false,
    "my": false
   },
   "storage:C9": {
-   "at": "348 250 0",
+   "at": "220.98 201.93 0",
    "mx": false,
    "my": false
   },
   "storage:U2": {
-   "at": "300 258 0",
+   "at": "190.5 191.77 0",
    "mx": false,
    "my": false
   },
   "storage:U7": {
-   "at": "300 225 0",
+   "at": "186.69 139.7 0",
    "mx": false,
    "my": false
   }

@@ -4572,7 +4572,7 @@
 				)
 			)
 		)
-		(property "Value" "SMLP34RGB2W3"
+		(property "Value" "SMLP34RGBN1W3"
 			(at 0 -7.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4604,7 +4604,7 @@
 				)
 			)
 		)
-		(property "Description" "ROHM SMLP34RGB2W3 RGB chip LED (Nicla DL1); common polarity verify at capture"
+		(property "Description" "ROHM SMLP34RGBN1W3 RGB chip LED (Nicla DL1); common polarity verify at capture"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

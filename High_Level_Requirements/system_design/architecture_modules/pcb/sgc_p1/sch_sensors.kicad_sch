@@ -5067,7 +5067,7 @@
 					)
 				)
 			)
-			(property "Value" "SMLP34RGB2W3"
+			(property "Value" "SMLP34RGBN1W3"
 				(at 0 -7.28 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5099,7 +5099,7 @@
 					)
 				)
 			)
-			(property "Description" "ROHM SMLP34RGB2W3 RGB chip LED (Nicla DL1); common polarity verify at capture"
+			(property "Description" "ROHM SMLP34RGBN1W3 RGB chip LED (Nicla DL1); common polarity verify at capture"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7840,7 +7840,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text_box "LED (spec 4.3): U5 VCC/SDB -> V_PMID (OD-17: confirm SDB net on ABX00050 at capture); decap value TBD-JP.\nIS31 OUT1-3 are current sinks - verify SMLP34RGB2W3 common polarity at capture (spec text says anodes to OUTs)."
+	(text_box "LED (spec 4.3): U5 VCC/SDB -> V_PMID (OD-17: confirm SDB net on ABX00050 at capture); decap value TBD-JP.\nIS31 OUT1-3 are current sinks - verify SMLP34RGBN1W3 common polarity at capture (spec text says anodes to OUTs)."
 		(exclude_from_sim no)
 		(at 118.37 194.82 0)
 		(size 48 16)
@@ -12790,7 +12790,7 @@
 				)
 			)
 		)
-		(property "Value" "SMLP34RGB2W3"
+		(property "Value" "SMLP34RGBN1W3"
 			(at 140.97 190.56 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12800,7 +12800,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sgc_p1:Rohm_PicoLEDF_1010_1x1mm_SMLP34RGB2W3"
+		(property "Footprint" "sgc_p1:Rohm_PicoLEDF_1010_1x1mm_SMLP34RGBN1W3"
 			(at 144.78 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -12822,7 +12822,7 @@
 				)
 			)
 		)
-		(property "Description" "ROHM SMLP34RGB2W3 RGB chip LED (Nicla DL1); common polarity verify at capture"
+		(property "Description" "ROHM SMLP34RGBN1W3 RGB chip LED (Nicla DL1); common polarity verify at capture"
 			(at 144.78 182.88 0)
 			(hide yes)
 			(show_name no)

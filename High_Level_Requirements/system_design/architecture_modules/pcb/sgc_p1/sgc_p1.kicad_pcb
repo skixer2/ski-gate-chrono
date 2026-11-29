@@ -310,7 +310,7 @@
 	(rotate (xyz 0 0 0))
 	)
 	)
-(footprint "Rohm_PicoLEDF_1010_1x1mm_SMLP34RGB2W3"
+(footprint "Rohm_PicoLEDF_1010_1x1mm_SMLP34RGBN1W3"
 	(layer "F.Cu")
 	(at 153.6 65.3 0)
 	(uuid "d12c9fd3-f18e-5c33-9296-fbf1e2b07389")
