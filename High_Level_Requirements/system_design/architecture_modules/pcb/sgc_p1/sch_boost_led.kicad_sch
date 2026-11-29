@@ -6754,7 +6754,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 5.61 0)
+				(at 0 10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -6764,7 +6764,7 @@
 				)
 			)
 			(property "Value" "TXS0102 (OD-9 TBD)"
-				(at 0 -6.01 0)
+				(at 1.524 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -6808,8 +6808,8 @@
 			)
 			(symbol "TXS0102_0_1"
 				(rectangle
-					(start -7.62 -2.54)
-					(end 7.62 2.54)
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -6875,7 +6875,7 @@
 					)
 				)
 				(pin power_in line
-					(at -2.54 -6.35 90)
+					(at -2.54 -7.62 90)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -7890,16 +7890,6 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 140.97) (xy 105.41 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "14f78986-1a32-49df-afeb-c36533b969eb")
-	)
-	(wire
-		(pts
 			(xy 186.69 124.46) (xy 189.23 124.46)
 		)
 		(stroke
@@ -8240,7 +8230,7 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 140.97) (xy 105.41 143.51)
+			(xy 107.95 142.24) (xy 107.95 144.78)
 		)
 		(stroke
 			(width 0)
@@ -8379,7 +8369,7 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 105.41 143.51 180)
+		(at 107.95 144.78 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8389,7 +8379,7 @@
 		)
 		(uuid "33435ad4-1338-45e5-90c4-30f3baf5af2a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 105.41 143.51 0)
+			(at 107.95 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9066,7 +9056,7 @@
 		(dnp yes)
 		(uuid "10c3d45a-6bc9-4a26-b982-3b16aca7cdd3")
 		(property "Reference" "U10"
-			(at 217.71 126.77 0)
+			(at 227.33 124.968 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9076,7 +9066,7 @@
 			)
 		)
 		(property "Value" "MT3608"
-			(at 219.71 138.49 0)
+			(at 227.076 127.762 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9543,7 +9533,7 @@
 		(dnp yes)
 		(uuid "c51d4aa9-b9aa-46a6-8e75-36530ff765fd")
 		(property "Reference" "U11"
-			(at 100.87 129.31 0)
+			(at 110.49 123.952 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9553,7 +9543,7 @@
 			)
 		)
 		(property "Value" "TXS0102 (OD-9 TBD)"
-			(at 102.87 141.03 0)
+			(at 110.744 125.984 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

@@ -6259,7 +6259,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at 0 5.61 0)
+			(at 0 10.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6269,7 +6269,7 @@
 			)
 		)
 		(property "Value" "TXS0102 (OD-9 TBD)"
-			(at 0 -6.01 0)
+			(at 1.524 7.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6313,8 +6313,8 @@
 		)
 		(symbol "TXS0102_0_1"
 			(rectangle
-				(start -7.62 -2.54)
-				(end 7.62 2.54)
+				(start -7.62 5.08)
+				(end 7.62 -5.08)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -6380,7 +6380,7 @@
 				)
 			)
 			(pin power_in line
-				(at -2.54 -6.35 90)
+				(at -2.54 -7.62 90)
 				(length 2.54)
 				(name "GND"
 					(effects
