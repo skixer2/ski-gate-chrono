@@ -8,7 +8,7 @@
 #   python3 preserve_layout.py apply      # AFTER regen: re-apply saved positions onto fresh files
 #   python3 validate_sgc_p1.py
 #
-# What is preserved per (sheet, ref): position (x, y), angle, mirror flags.
+# What is preserved per (sheet, ref): position (x, y), angle, mirror flags, plus Reference/Value field text positions.
 # What is preserved at root level: sheet box (at + size) per Sheetname.
 # New refs added in the netlist keep the generator's default position.
 # Refs removed from the netlist keep their saved entry (harmless, ignored).
@@ -26,6 +26,18 @@ def first_field(s, tag):
     if i < 0:
         return None
     return s[i + len(tag) + 2:s.find(")", i)].strip()
+
+def field_at(chunk, fname):
+    key = chr(34) + fname + chr(34) + " " + chr(34)
+    k = chunk.find(key)
+    if k < 0:
+        return None
+    nxt = chunk.find("(property", k + len(key))
+    stop = nxt if nxt >= 0 else len(chunk)
+    a = chunk.find("(at ", k, stop)
+    if a < 0:
+        return None
+    return chunk[a + 4:chunk.find(")", a)].strip()
 
 def harvest():
     data = {"symbols": {}, "sheets": {}}
@@ -51,6 +63,13 @@ def harvest():
             mx = "(mirror x" in head
             my = "(mirror y" in head
             data["symbols"][sheet + ":" + ref] = {"at": at, "mx": mx, "my": my}
+            flds = {}
+            for fname in ("Reference", "Value"):
+                fa = field_at(chunk, fname)
+                if fa:
+                    flds[fname] = fa
+            if flds:
+                data["symbols"][sheet + ":" + ref]["fields"] = flds
     rt = open(os.path.join(HERE, ROOT), encoding="utf-8").read()
     for chunk in rt.split("(sheet")[1:]:
         at = first_field(chunk, "at")

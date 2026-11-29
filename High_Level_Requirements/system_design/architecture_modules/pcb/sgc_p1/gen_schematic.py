@@ -285,6 +285,19 @@ def apply_saved_positions(ctx, sheet_key, saved):
         for prop_i, off in zip(rec["props"], rec["prop_offsets"]):
             prop_i.position.X = nx + off[0]
             prop_i.position.Y = ny + off[1]
+        flds = sv.get("fields") or {}
+        for prop_i in rec["props"]:
+            fat = (flds.get(getattr(prop_i, "name", "")) or "")
+            if not fat:
+                continue
+            ff = fat.split()
+            prop_i.position.X = float(ff[0])
+            prop_i.position.Y = float(ff[1])
+            if len(ff) > 2:
+                try:
+                    prop_i.position.angle = float(ff[2])
+                except (ValueError, AttributeError):
+                    pass
         for lb in rec["labels"]:
             lb.position.X += dx
             lb.position.Y += dy
