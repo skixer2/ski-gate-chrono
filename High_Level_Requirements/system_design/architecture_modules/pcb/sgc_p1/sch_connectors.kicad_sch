@@ -11781,7 +11781,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 223.52 30.48 0)
+			(at 226.568 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13268,7 +13268,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 348.234 86.42 0)
+			(at 355.346 79.502 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
