@@ -232,7 +232,7 @@ letters would produce tests that still cannot run.
 | `test_spec_constants.py` | **PASS** — requirements ↔ source constants |
 | `test_protocol_conformance.py` | Runs; FAILs on the 10 Arduino-drift items (correctly) |
 | `coverage_ledger.py` | Runs — 91 reqs, 11 covered, 29 device reqs uncovered |
-| `apps/03_pull_proto/tests/test_layout.c` | **NOT YET VERIFIED on this host** — needs a gcc toolchain. My docker attempt mounted an incomplete view of the tree (container saw only `build/`), so the result is inconclusive, not failed. |
+| `apps/03_pull_proto/tests/test_layout.c` | VERIFIED 2026-11-30: ALL GREEN - 49 checks, 0 failures, SUITE_EXIT=0, compiles clean with -Wall -Wextra -Werror. Run via gateway docker gcc:13 against repo mirror @ 1c350c3 (byte-identical to JP-PC). Host PC has no gcc; rerun lane = gateway docker, image cached. | — needs a gcc toolchain. My docker attempt mounted an incomplete view of the tree (container saw only `build/`), so the result is inconclusive, not failed. |
 
 **Honest position:** the automated-test work of the last two days (spec drift guard,
 protocol conformance, coverage ledger) is real and valuable — it is what caught all of this.
