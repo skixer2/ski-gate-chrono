@@ -271,6 +271,19 @@ def apply_saved_positions(ctx, sheet_key, saved):
         sv = saved["symbols"].get(sheet_key + ":" + ref)
         if not sv:
             continue
+        flds = sv.get("fields") or {}
+        for prop_i in rec["props"]:
+            fat = (flds.get(getattr(prop_i, "key", "")) or "")
+            if not fat:
+                continue
+            ff = fat.split()
+            prop_i.position.X = float(ff[0])
+            prop_i.position.Y = float(ff[1])
+            if len(ff) > 2:
+                try:
+                    prop_i.position.angle = float(ff[2])
+                except (ValueError, AttributeError):
+                    pass
         pp = sv["at"].split()
         nx, ny = float(pp[0]), float(pp[1])
         ang = float(pp[2]) if len(pp) > 2 else 0.0
@@ -283,21 +296,10 @@ def apply_saved_positions(ctx, sheet_key, saved):
         rec["sym"].position.X += dx
         rec["sym"].position.Y += dy
         for prop_i, off in zip(rec["props"], rec["prop_offsets"]):
+            if (flds.get(getattr(prop_i, "key", "")) or ""):
+                continue  # field has a JP-saved absolute position - do not clobber
             prop_i.position.X = nx + off[0]
             prop_i.position.Y = ny + off[1]
-        flds = sv.get("fields") or {}
-        for prop_i in rec["props"]:
-            fat = (flds.get(getattr(prop_i, "name", "")) or "")
-            if not fat:
-                continue
-            ff = fat.split()
-            prop_i.position.X = float(ff[0])
-            prop_i.position.Y = float(ff[1])
-            if len(ff) > 2:
-                try:
-                    prop_i.position.angle = float(ff[2])
-                except (ValueError, AttributeError):
-                    pass
         for lb in rec["labels"]:
             lb.position.X += dx
             lb.position.Y += dy
