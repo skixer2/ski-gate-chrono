@@ -49,14 +49,14 @@ SYMBOL_PINS = {
         prefix="U", value="TXS0102 (OD-9 TBD)", fp="sgc_p1:VSSOP-8_2.3x2mm_P0.5mm",
         ds="https://www.ti.com/lit/ds/symlink/txs0102.pdf", desc="TI TXS0102-class dual-supply translator VCCA +3V3 / VCCB +5V for SK6812 DIN level. V2 LED reserve, DNP v1", hw=7.62,
         pins=[
-            ("1",  "VCCA","power_in", "L"),
-            ("2",  "A1","bidirectional", "L"),
-            ("3",  "A2","bidirectional", "L"),
-            ("7",  "OE","input", "L"),
-            ("8",  "VCCB","power_in", "R"),
-            ("6",  "B1","bidirectional", "R"),
-            ("5",  "B2","bidirectional", "R"),
-            ("4",  "GND","power_in", "B"),
+            ("1",  "B2","bidirectional", "L"),
+            ("2",  "GND","power_in", "L"),
+            ("3",  "VCCA","power_in", "L"),
+            ("7",  "VCCB","power_in", "L"),
+            ("8",  "B1","bidirectional", "R"),
+            ("6",  "OE","input", "R"),
+            ("5",  "A1","bidirectional", "R"),
+            ("4",  "A2","bidirectional", "B"),
         ]),
     "CON-2": dict(
         prefix="J", value="JST-SH-2 piezo (TBD-JP)", hw=10.16,
@@ -367,11 +367,11 @@ SYMBOL_PINS = {
         desc="TI TPS7A02-3.3 fixed 3.3V LDO, DBV SOT-23-5, 25nA IQ (orderable TPS7A0233DBVR, verify at PO). C2 USB-rail source: +3V3 always-on at POR (BQ25120A SYS buck cannot reach 3.3V). EN tied to rail = always on.",
         hw=7.62,
         pins=[
-            ("1", "OUT", "power_out", "R"),
+            ("1", "IN",  "power_in",  "L"),
             ("2", "GND", "power_in",  "L"),
             ("3", "EN",  "input",     "L"),
-            ("4", "IN",  "power_in",  "L"),
-            ("5", "NC",  "passive",   "R"),
+            ("4", "NC",  "passive",   "R"),
+            ("5", "OUT", "power_out", "R"),
         ],
     ),
     "SIT1532": dict(
@@ -387,14 +387,31 @@ SYMBOL_PINS = {
         ],
     ),
     "MX25R6435F": dict(
-        prefix="U", value="MX25R6435FZAIL-08G",
-        fp="sgc_p1:SOIC-8_5.23x5.23mm_P1.27mm",
+        prefix="U", value="MX25R6435FZBIH3",
+        fp="sgc_p1:USON-8_4x3mm_P0.8mm",
         ds="https://www.macronix.com/en-us/products/NOR-Flash/Serial-NOR-Flash/Pages/spec.aspx?p=MX25R6435F",
-        desc="Macronix 64 Mb NOR flash (SGC RawRunStore), SOIC-8 200mil; pin config verbatim v1.6",
+        desc="Macronix 64 Mb NOR flash (SGC RawRunStore), USON-8 4x3mm P0.8 per DS PM2138 v1.6 p.82; pin config verbatim",
         hw=10.16,
         pins=[
             ("1", "CS#",                  "input", "L"),
-            ("2", "SO/SIO1",              "output", "L"),
+            ("2", "SO/SIO1",              "bidirectional", "L"),
+            ("3", "WP#/SIO2",             "input", "L"),   # NC: internal PU (ds Note 1)
+            ("4", "GND",                  "power_in", "L"),
+            ("5", "SI/SIO0",              "input", "R"),
+            ("6", "SCLK",                 "input", "R"),
+            ("7", "RESET#/HOLD#/SIO3",    "input", "R"),   # NC: internal PU (ds Note 1)
+            ("8", "VCC",                  "power_in", "R"),
+        ],
+    ),
+    "MX25R6435F": dict(
+        prefix="U", value="MX25R6435FZBIH3",
+        fp="sgc_p1:USON-8_4x3mm_P0.8mm",
+        ds="https://www.macronix.com/en-us/products/NOR-Flash/Serial-NOR-Flash/Pages/spec.aspx?p=MX25R6435F",
+        desc="Macronix 64 Mb NOR flash (SGC RawRunStore), USON-8 4x3mm P0.8 per DS PM2138 v1.6 p.82; pin config verbatim",
+        hw=10.16,
+        pins=[
+            ("1", "CS#",                  "input", "L"),
+            ("2", "SO/SIO1",              "bidirectional", "L"),
             ("3", "WP#/SIO2",             "input", "L"),   # NC: internal PU (ds Note 1)
             ("4", "GND",                  "power_in", "L"),
             ("5", "SI/SIO0",              "input", "R"),
@@ -405,7 +422,7 @@ SYMBOL_PINS = {
     ),
     "MX25R1635F": dict(
         prefix="U", value="MX25R1635FZUIH0",
-        fp="sgc_p1:SOIC-8_5.23x5.23mm_P1.27mm",
+        fp="sgc_p1:USON-8_2x3mm_P0.5mm",
         ds="https://www.macronix.com/en-us/products/NOR-Flash/Serial-NOR-Flash/Pages/spec.aspx?p=MX25R1635F",
         desc="Macronix 16 Mb NOR flash = BHI260AP FW flash (Nicla U2); OD-5: add to BOM",
         hw=10.16,
@@ -560,7 +577,7 @@ E = ""  # empty footprint (custom, see README)
 PARTS = [
 
     # --- V2 LED STRIP RESERVE (JP 2026-10-31 b): all DNP v1 ---
-    dict(ref="U11", sym="TXS0102", x=198, y=258, dnp=True, nets={"1": "+3V3", "2": "SK6812_DATA", "3": "NC", "4": "GND", "5": "NC", "6": "LED_DIN_5V", "7": "+3V3", "8": "+5V"}),
+    dict(ref="U11", sym="TXS0102", x=198, y=258, dnp=True, nets={ "1": "NC", "2": "GND", "3": "+3V3", "4": "NC", "5": "SK6812_DATA", "6": "+3V3", "7": "+5V", "8": "LED_DIN_5V" }),
     dict(ref="U10", sym="MT3608", x=238, y=258, dnp=True, nets={"1": "BOOST_SW", "2": "GND", "3": "BOOST_FB", "4": "BOOST_EN", "5": "VBAT"}),
     dict(ref="L2", sym="L", x=270, y=258, fp="sgc_p1:L_0805_2012Metric", dnp=True, value="4.7uH 2A", nets={"1": "BOOST_SW", "2": "VBAT"}),  # 2026-11-03: L2 belongs VBAT->SW (was on the diode slot - spec bug)
     dict(ref="D2", sym="D_SCHOTTKY", x=272, y=240, dnp=True, fp="sgc_p1:D_SMA", value="SS34 (TBD-JP)", nets={"1": "+5V", "2": "BOOST_SW"}),
@@ -681,7 +698,7 @@ PARTS = [
     dict(ref="C15", sym="C", x=395, y=175, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="0.1uF", nets={"1": "V_PMID", "2": "GND"}), # IS31 decap (value TBD-JP, OD-17)
 
     # --- Flash (bottom-right) ---
-    dict(ref="U7", sym="MX25R6435F", x=300, y=225, fp="sgc_p1:SOIC-8_5.23x5.23mm_P1.27mm", dnp=False, nets={
+    dict(ref="U7", sym="MX25R6435F", x=300, y=225, fp="sgc_p1:USON-8_4x3mm_P0.8mm", dnp=False, nets={
         "1": "CS_FLASH", "2": "SPI2_MISO", "3": "NC", "4": "GND",
         "5": "SPI2_MOSI", "6": "SPI2_SCK", "7": "NC", "8": "+3V3"}),
     dict(ref="C8", sym="C", x=348, y=217, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+3V3", "2": "GND"}),
@@ -695,6 +712,8 @@ PARTS = [
         "1": "I2C1_SCL", "2": "I2C1_SDA", "3": "NC", "4": "GND", "5": "BUTTON",
         "6": "GND", "7": "+3V3", "8": "GND",
         "9": "LDC_CH0A", "10": "LDC_CH0B", "11": "LDC_CH1A", "12": "LDC_CH1B"}),
+    dict(ref="R43", sym="R", x=150, y=232, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="4.7k", nets={"1": "I2C1_SCL", "2": "+3V3"}),  # I2C1 pullup (LDC bus)
+    dict(ref="R44", sym="R", x=170, y=232, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="4.7k", nets={"1": "I2C1_SDA", "2": "+3V3"}),  # I2C1 pullup
 
 
     # =======================================================================
@@ -706,8 +725,7 @@ PARTS = [
     dict(ref="U12", sym="BMM350", x=400, y=100, fp="sgc_p1:Bosch_BMM350_WLCSP-9_1.28x1.28mm_P0.4mm", dnp=False, nets={
         "A1": "NC", "A2": "M3_SDA", "A3": "M3_SCL",
         "B1": "GND", "B2": "GND", "B3": "+3V3", "C1": "+3V3", "C2": "BMM350_CRST", "C3": "BMM350_BYP"}),  # ADSEL->GND legacy addr; INT unwired
-    dict(ref="U14", sym="TPS7A02", x=115, y=88, fp="sgc_p1:SOT-23-5_DBV", dnp=False, nets={
-        "1": "+3V3", "2": "GND", "3": "+3V3", "4": "V_PMID", "5": "NC"}),   # EN->IN tie: always on
+    dict(ref="U14", sym="TPS7A02", x=115, y=88, fp="sgc_p1:SOT-23-5_DBV", dnp=False, nets={ "1": "V_PMID", "2": "GND", "3": "V_PMID", "4": "NC", "5": "+3V3" }),   # EN->IN tie: always on
     dict(ref="C25", sym="C", x=138, y=88, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF",  nets={"1": "V_PMID", "2": "GND"}),  # LDO IN
     dict(ref="C26", sym="C", x=98,  y=88, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF",  nets={"1": "+3V3", "2": "GND"}),    # LDO OUT
     dict(ref="D8", sym="D_SCHOTTKY", x=90, y=55, fp="sgc_p1:D_SOD-323", dnp=False, value="PESD5V0S1BA", nets={"1": "USB_DP", "2": "GND"}),  # USB_DP ESD
@@ -793,7 +811,7 @@ SHEETS = [
      ["U1","Y1","C23"]),
     ("Sensors: BHI260AP cluster + RGB indicator",  "sch_sensors.kicad_sch",
      ["U8","U9","U12","U13","U5","D1","U6","R13","R14","R18","R29","R40",
-      "C10","C11","C12","C13","C14","C15","C20","C21","C22","C27","C28"]),
+      "C10","C11","C12","C13","C14","C15","C20","C21","C22","C27","C28", "R43", "R44"]),
     ("Storage: data flash + BHI FW flash",         "sch_storage.kicad_sch",
      ["U7","U2","C8","C9"]),
     ("5V boost + LED strip reserve (v2 DNP)",      "sch_boost_led.kicad_sch",
