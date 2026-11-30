@@ -5538,8 +5538,8 @@
 			)
 			(symbol "MT3608_0_1"
 				(rectangle
-					(start -7.62 -2.54)
-					(end 7.62 2.54)
+					(start -7.62 3.81)
+					(end 7.62 -3.81)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -6866,7 +6866,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 5.61 0)
+				(at 0 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -6876,7 +6876,7 @@
 				)
 			)
 			(property "Value" "TXS0102 (OD-9 TBD)"
-				(at 0 -6.01 0)
+				(at 0.762 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -6920,8 +6920,8 @@
 			)
 			(symbol "TXS0102_0_1"
 				(rectangle
-					(start -7.62 -2.54)
-					(end 7.62 2.54)
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -6987,7 +6987,7 @@
 					)
 				)
 				(pin power_in line
-					(at -2.54 -6.35 90)
+					(at -2.54 -7.62 90)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -8152,7 +8152,7 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 140.97) (xy 105.41 140.97)
+			(xy 107.95 142.24) (xy 105.41 142.24)
 		)
 		(stroke
 			(width 0)
@@ -8372,7 +8372,7 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 140.97) (xy 105.41 143.51)
+			(xy 105.41 142.24) (xy 105.41 144.78)
 		)
 		(stroke
 			(width 0)
@@ -8935,7 +8935,7 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 105.41 143.51 180)
+		(at 105.41 144.78 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8945,7 +8945,7 @@
 		)
 		(uuid "af67567f-a65c-48af-8bd6-36cd2b2dcd95")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 105.41 143.51 0)
+			(at 105.41 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9139,7 +9139,7 @@
 			)
 		)
 		(property "Value" "22pF"
-			(at 168.148 133.78 0)
+			(at 175.514 128.016 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9285,7 +9285,7 @@
 		(dnp yes)
 		(uuid "4cdccd0c-e67b-45a1-86f7-ba368e36f896")
 		(property "Reference" "L2"
-			(at 237.014 136.93 0)
+			(at 236.474 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9295,7 +9295,7 @@
 			)
 		)
 		(property "Value" "4.7uH 2A"
-			(at 239.014 148.65 0)
+			(at 246.38 142.494 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9364,7 +9364,7 @@
 		(dnp yes)
 		(uuid "542e340c-1a9d-42bd-a54a-101fa220c112")
 		(property "Reference" "U11"
-			(at 100.87 129.31 0)
+			(at 110.744 127.762 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9374,7 +9374,7 @@
 			)
 		)
 		(property "Value" "TXS0102 (OD-9 TBD)"
-			(at 102.87 141.03 0)
+			(at 113.03 125.222 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9617,7 +9617,7 @@
 		(dnp yes)
 		(uuid "752d0ca3-ba09-48a2-875c-5025d6b171c5")
 		(property "Reference" "U10"
-			(at 217.71 126.77 0)
+			(at 227.33 127.508 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9627,7 +9627,7 @@
 			)
 		)
 		(property "Value" "MT3608"
-			(at 219.71 138.49 0)
+			(at 227.076 124.714 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9792,7 +9792,7 @@
 			)
 		)
 		(property "Value" "SS34 (TBD-JP)"
-			(at 269.24 129.6 0)
+			(at 288.544 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9861,7 +9861,7 @@
 		(dnp yes)
 		(uuid "a4485121-265b-4caf-8008-217fc0007557")
 		(property "Reference" "R12"
-			(at 182.404 135.66 0)
+			(at 181.864 140.462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9871,7 +9871,7 @@
 			)
 		)
 		(property "Value" "10k 1%"
-			(at 184.404 147.38 0)
+			(at 191.516 141.224 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9950,7 +9950,7 @@
 			)
 		)
 		(property "Value" "22uF"
-			(at 135.128 127.43 0)
+			(at 141.478 122.174 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10106,7 +10106,7 @@
 			)
 		)
 		(property "Value" "75k 1%"
-			(at 185.674 134.68 0)
+			(at 192.532 128.016 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
