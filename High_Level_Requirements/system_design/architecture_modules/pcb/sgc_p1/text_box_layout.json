@@ -1,58 +1,37 @@
 {
  "sch_power.kicad_sch": [
   {
-   "match": "GAUGE (spec 4.2, AD-029): addr 0x36 fixed; VDD(3)=VBAT sense",
-   "x": 184.15,
-   "y": 139.7,
-   "w": 44.0,
-   "h": 20.8499
-  },
-  {
    "match": "CHARGER (spec 4.1/4.7): ISET 1.82k -> ICHG ~110 mA; ILIM 1k ",
    "x": 161.29,
    "y": 100.33,
    "w": 132.0,
    "h": 17.78
+  },
+  {
+   "match": "GAUGE (spec 4.2, AD-029): addr 0x36 fixed; VDD(3)=VBAT sense",
+   "x": 184.15,
+   "y": 139.7,
+   "w": 44.0,
+   "h": 20.8499
   }
  ],
  "sch_mcu.kicad_sch": [
-  {
-   "match": "I2C MAP (spec 2):\\ni2c0 power bus P0.15/P0.16 (PU 100k -> +1",
-   "x": 275.59,
-   "y": 115.57,
-   "w": 68.0,
-   "h": 12.7
-  },
   {
    "match": "SGC P1 - ANNA-B402 carrier, 22x55 mm 4-layer (0.8 mm, ENIG) ",
    "x": 161.29,
    "y": 69.85,
    "w": 165.0,
    "h": 8.89
+  },
+  {
+   "match": "I2C MAP (spec 2):\\ni2c0 power bus P0.15/P0.16 (PU 100k -> +1",
+   "x": 275.59,
+   "y": 115.57,
+   "w": 68.0,
+   "h": 12.7
   }
  ],
  "sch_sensors.kicad_sch": [
-  {
-   "match": "U6 LDC1612 = DNP v2 footprint (unpopulated v1, spec 1/4.6). ",
-   "x": 74.93,
-   "y": 246.38,
-   "w": 52.0,
-   "h": 8.0376
-  },
-  {
-   "match": "H08 ACTIVE (JP 2026-11-22): U12 BMM350 is POPULATED and feed",
-   "x": 237.49,
-   "y": 226.06,
-   "w": 60.0,
-   "h": 22.35
-  },
-  {
-   "match": "F41 LED STATUS = TEMPORAL ENCODING (JP 2026-11-22). Rhythm i",
-   "x": 78.74,
-   "y": 196.85,
-   "w": 100.0,
-   "h": 34.0
-  },
   {
    "match": "BHI CLUSTER (spec 4.4): BMP390L/BMM350/BME688 are sub-sensor",
    "x": 232.41,
@@ -66,6 +45,27 @@
    "y": 142.75,
    "w": 48.0,
    "h": 16.0
+  },
+  {
+   "match": "U6 LDC1612 = DNP v2 footprint (unpopulated v1, spec 1/4.6). ",
+   "x": 74.93,
+   "y": 246.38,
+   "w": 52.0,
+   "h": 8.0376
+  },
+  {
+   "match": "F41 LED STATUS = TEMPORAL ENCODING (JP 2026-11-22). Rhythm i",
+   "x": 78.74,
+   "y": 196.85,
+   "w": 100.0,
+   "h": 34.0
+  },
+  {
+   "match": "H08 ACTIVE (JP 2026-11-22): U12 BMM350 is POPULATED and feed",
+   "x": 237.49,
+   "y": 226.06,
+   "w": 60.0,
+   "h": 22.35
   }
  ],
  "sch_storage.kicad_sch": [
@@ -102,18 +102,18 @@
    "h": 14.0
   },
   {
-   "match": "J3 = ARM Cortex Debug 2x5 1.27 mm: 1 VTref(+1V8) 2 SWDIO 3 G",
-   "x": 231.14,
-   "y": 115.57,
-   "w": 92.0,
-   "h": 14.0
-  },
-  {
    "match": "BATTERY / POWER TREE (spec 4.8/5): Renata ICP622540PMT 600 m",
    "x": 19.05,
    "y": 124.46,
    "w": 110.0,
    "h": 19.05
+  },
+  {
+   "match": "J3 = ARM Cortex Debug 2x5 1.27 mm: 1 VTref(+1V8) 2 SWDIO 3 G",
+   "x": 231.14,
+   "y": 115.57,
+   "w": 92.0,
+   "h": 14.0
   }
  ]
 }

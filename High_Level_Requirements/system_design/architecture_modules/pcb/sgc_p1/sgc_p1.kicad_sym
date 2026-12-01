@@ -1166,7 +1166,7 @@
     (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a02.pdf" (at 0 0 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Description" "TI TPS7A02-3.3 fixed 3.3V LDO, DBV SOT-23-5, 25nA IQ (orderable TPS7A0218DBVR; 2026-12-01: DNP option, logic rail = BQ SYS @1.8V per JP). C2 USB-rail source: +1V8 always-on at POR (BQ25120A SYS buck cannot reach 3.3V). EN tied to rail = always on." (at 0 0 0)
+    (property "Description" "TI TPS7A02-1.8 fixed 1.8V LDO, DBV SOT-23-5, 25nA IQ (orderable TPS7A0218DBVR; 2026-12-01: DNP option, logic rail = BQ SYS @1.8V per JP). Source: +1V8 always-on at POR (BQ SYS default 1.8V, Nicla-proven). EN tied to rail = always on." (at 0 0 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (symbol "TPS7A02_0_1"

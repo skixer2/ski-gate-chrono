@@ -401,7 +401,7 @@ def main():
             tb_layout = json.load(_f)
 
     def _tbkey(t):
-        return t.replace("\\n", " ").replace(chr(10), " ")[:40].strip().lower()
+        return t.replace("\\n", " ").replace(chr(10), " ")[:24].strip().lower()
 
     tb_by_key = {}
     for _fn, _boxes in tb_layout.items():

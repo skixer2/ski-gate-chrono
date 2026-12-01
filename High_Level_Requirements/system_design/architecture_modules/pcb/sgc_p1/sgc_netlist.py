@@ -324,26 +324,6 @@ SYMBOL_PINS = {
             ("8", "VDD",     "power_in", "R"),
         ],
     ),
-    "BMM150": dict(
-        prefix="U", value="BMM150",
-        fp="", ds="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmm150-ds001.pdf",
-        desc="Bosch BMM150 geomagnetic sensor, 8-bump WLCSP; rides BHI260AP M3 I2C (Nicla U4 parity). G1. POPULATED and ACTIVE - feeds the 9-axis rotation-vector fusion, so H08 ferromagnetic keep-out APPLIES (JP 2026-11-22).",
-        hw=7.62,
-        pins=[
-            ("A1", "PS",   "input", "L"),
-            ("A3", "SCK",  "input", "L"),
-            ("A5", "CS",   "input", "L"),
-            ("B2", "VDDIO","power_in", "L"),
-            ("B4", "SDI",  "bidirectional", "L"),
-            ("C1", "SDO",  "output", "L"),
-            ("C5", "GND",  "power_in", "R"),
-            ("D2", "INT",  "output", "R"),
-            ("D4", "DRDY", "output", "R"),
-            ("E1", "GND",  "power_in", "R"),
-            ("E3", "GND",  "power_in", "R"),
-            ("E5", "VDD",  "power_in", "R"),
-        ],
-    ),
     "BMM350": dict(
         prefix="U", value="BMM350",
         fp="", ds="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmm350-ds001.pdf",
@@ -364,7 +344,7 @@ SYMBOL_PINS = {
     "TPS7A02": dict(
         prefix="U", value="TPS7A02-1.8",
         fp="", ds="https://www.ti.com/lit/ds/symlink/tps7a02.pdf",
-        desc="TI TPS7A02-3.3 fixed 3.3V LDO, DBV SOT-23-5, 25nA IQ (orderable TPS7A0218DBVR; 2026-12-01: DNP option, logic rail = BQ SYS @1.8V per JP). C2 USB-rail source: +1V8 always-on at POR (BQ25120A SYS buck cannot reach 3.3V). EN tied to rail = always on.",
+        desc="TI TPS7A02-1.8 fixed 1.8V LDO, DBV SOT-23-5, 25nA IQ (orderable TPS7A0218DBVR; 2026-12-01: DNP option, logic rail = BQ SYS @1.8V per JP). Source: +1V8 always-on at POR (BQ SYS default 1.8V, Nicla-proven). EN tied to rail = always on.",
         hw=7.62,
         pins=[
             ("1", "IN",  "power_in",  "L"),
@@ -717,7 +697,7 @@ PARTS = [
     # Ball-level wiring copied from ABX00050 sheet 6 (pdftotext -layout) and
     # BHI260AP BST-BHI260AP-DS000-02 pad table. NO nRF GPIO consumed by G1-G3.
     # =======================================================================
-    # --- G1 BMM150 magnetometer (CS routed to MCSB4 per Nicla "19 CS1" abx:791 - arbitration 2026-11-07: DS-A claim "Nicla ties CSB to GND" was WRONG, DS-B right; BHI MCSB4 internal pull-up sets BMM150 I2C addr with SDO=GND): rides BHI260AP M3 I2C (P0.02/P0.20/P0.21 on Nicla) ---
+    # --- G1 BMM350 magnetometer (CS routed to MCSB4 per Nicla "19 CS1" abx:791 - arbitration 2026-11-07: DS-A claim "Nicla ties CSB to GND" was WRONG, DS-B right; BHI MCSB4 internal pull-up sets BMM350 I2C addr with SDO=GND): rides BHI260AP M3 I2C (P0.02/P0.20/P0.21 on Nicla) ---
     dict(ref="U12", sym="BMM350", x=400, y=100, fp="sgc_p1:Bosch_BMM350_WLCSP-9_1.28x1.28mm_P0.4mm", dnp=False, nets={
         "A1": "NC", "A2": "M3_SDA", "A3": "M3_SCL",
         "B1": "GND", "B2": "GND", "B3": "+1V8", "C1": "+1V8", "C2": "BMM350_CRST", "C3": "BMM350_BYP"}),  # ADSEL->GND legacy addr; INT unwired
@@ -732,7 +712,7 @@ PARTS = [
     dict(ref="C28", sym="C", x=378, y=108, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100nF", nets={"1": "BMM350_BYP", "2": "GND"}),
     dict(ref="R18", sym="R", x=372, y=100, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="10k", nets={"1": "+1V8", "2": "M3_SCL"}),  # M3 I2C SCL pull-up (required for I2C mode)
     dict(ref="R29", sym="R", x=372, y=110, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="10k", nets={"1": "+1V8", "2": "M3_SDA"}),  # M3 I2C SDA pull-up (required for I2C mode)
-    dict(ref="C21", sym="C", x=400, y=112, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+1V8", "2": "GND"}),    # BMM150 decap (G5)
+    dict(ref="C21", sym="C", x=400, y=112, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+1V8", "2": "GND"}),    # BMM350 decap (G5)
 
     # --- G2 BME688 environment T/RH/P/gas: rides BHI260AP M1 SPI, CS = MCSB2 pad 18 ---
     dict(ref="U13", sym="BME690", x=400, y=140, fp="sgc_p1:Bosch_BME688_LGA-8_3x3mm_P0.8mm", dnp=True, nets={
@@ -829,11 +809,7 @@ NOTES = [
      "SGC P1 - ANNA-B402 carrier, 22x55 mm 4-layer (0.8 mm, ENIG) - rev A-WIP - 2026-10-29\n"
      "Generated from sgc_schematic_spec.md v0.1 (92b352e). Every pin/net traceable to the spec;\n"
      "TBD-JP items appear as notes only - nothing invented. Regenerate: python3 gen_symbols.py && python3 gen_schematic.py"),
-    (160, 72, 132, 17,
-     "ANTENNA KEEPOUT (SIM UBX-21000517 App.B p.70): no traces/vias in ANY layer in the antenna strip clearance area.\n"
-     "Internal antenna: ANT_INT(5)-ANT(6) bridge. Corner placement -> ANT_PCB(1) = GND pattern, ANT_GND1/2 (2,3) NC.\n"
-     "Stackup must be checked vs u-blox reference (certification). Keep U8/IS31 clear of antenna strip (IS31 ds EMI note)."),
-    (15, 104, 132, 26,
+        (15, 104, 132, 26,
      "CHARGER (spec 4.1/4.7): ISET 1.82k -> ICHG ~110 mA; ILIM 1k -> 200 mA; IPRETERM 4.99k -> 10%; VBATREG default 4.2 V.\n"
      "OD-8: /CD -> P0.08 (B402 pin 50, moved from P0.25 - P0.25 does not exist) + 100k PU to V_PMID (ship-mode capable).\n"
      "BQ INT -> 100k PU +1V8, NC on MCU (read FAULTS reg, AD-029); /PG TP only. /MR -> J6 pinhole + R42 100k PU (+1V8) (rev A addition JP 2026-11-21: hard power-cycle recovery, USB detached). RESET NC (Nicla P0.18->MR net dropped, C3).\n"
@@ -858,7 +834,7 @@ NOTES = [
      "i2c0 power bus P0.15/P0.16 (PU 100k -> +1V8): 0x36 MAX17048, 0x53 IS31FL3194, 0x6A BQ25120A.\n"
      "i2c1 sensor bus P0.22/P0.23: 0x2A LDC1612 (DNP v2), 0x52 RV-3028-C7 (DNP v2, /INT -> TP)."),
     (282, 100, 122, 22,
-     "BHI CLUSTER (spec 4.4): BMP390L/BMM150/BME688 are sub-sensors on BHI M1 master port - exact M1/M2/M3 wiring = COPY\n"
+     "BHI CLUSTER (spec 4.4): BMP390L/BMM350/BME688 are sub-sensors on BHI M1 master port - exact M1/M2/M3 wiring = COPY\n"
      "ABX00050 (Nicla) at capture (TBD-JP). BME688 DNP per OD-6 (footprint retained). H-IF SPI 16 MHz (app.overlay) on\n"
      "P0.03-05 despite Table 4 low-freq remark - risk R1: drop to 8/4 MHz if RF regressions. RESETN -> P0.13 (moved, C3/OD-7).\n"
      "HOSTBOOT(3) -> ANNA.51 (JP GO 2026-11-29, Nicla parity; R13 10k pulldown keeps flash-boot default); VREG(6) NC v1 (decoupling per Bosch ds - TBD-JP, not in spec 6); RESV1-3 NC (do not connect)."),
@@ -866,9 +842,7 @@ NOTES = [
      "LED (spec 4.3): U5 VCC/SDB -> V_PMID (OD-17: confirm SDB net on ABX00050 at capture); decap value TBD-JP.\n"
      "IS31 OUT1-3 are current sinks - verify SMLP34RGB2W3 common polarity at capture (spec text says anodes to OUTs)."),
     (352, 196, 48, 22,
-     "FLASH: U7 = RawRunStore 8 MB (flash layout per hardware doc). U2 = BHI FW flash (Arduino_BHY2 upload) -\n"
-     "OD-5: ADD U2 to BOM (Nicla parity, populated; missing from BOM v4.3). WP#/HOLD# NC -> internal PU (Macronix Note 1).\n"
-     "U7/U2 decap 100n = Nicla parity (TBD-JP keep, spec 6)."),
+     "FLASH: U7 = RawRunStore 8 MB (flash layout per hardware doc). 2026-12-01: U2 BHI FW flash purged (flash consolidation, single flash = U7).\nWP#/HOLD# NC -> internal PU (Macronix Note 1).\nU7 decap 100n = Nicla parity (spec 6). v2 WARNING: U6 LDC1612 VDD DS min 2.7V > +1V8 rail - rail rework required before any v2 repopulation."),
     (125, 185, 105, 46,
      "PERIPHERALS / v2 DNP (spec 2/4.3/4.6/4.8):\n"
      "SK6812-mini x5 strip: DIN <- P0.19 (B402 pin 38) through dual-supply level translator (VCCA +1V8 / VCCB +5V,\n"
@@ -907,7 +881,7 @@ NOTES = [
      "Implement with a per-state (period, duty) table; reset the pattern phase on state change so a\n"
      "mid-off glance cannot be misread as idle. Non-blocking: LED renders via sysworkq, never in ISR."),
     (196, 240, 60, 20,
-     "H08 ACTIVE (JP 2026-11-22): U12 BMM150 is POPULATED and feeds the BHY260AP rotation-vector\n"
+     "H08 ACTIVE (JP 2026-11-22): U12 BMM350 is POPULATED and feeds the BHI260AP rotation-vector\n"
      "(9-axis) fusion -> the logged quaternion depends on the magnetometer. NO permanent magnet,\n"
      "steel fastener or magnetic latch near U12. Magnetic connectors REJECTED. Magnetic-base probe\n"
      "fixtures (PCBite-type) PROHIBITED on the bench rig. Add a layout keep-out around U12 and keep\n"
