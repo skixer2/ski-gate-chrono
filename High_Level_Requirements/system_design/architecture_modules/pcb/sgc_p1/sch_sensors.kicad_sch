@@ -8032,7 +8032,7 @@
 		)
 		(uuid "888ad186-89a6-4e71-b0f5-d6313a22bc59")
 	)
-	(text_box "F41 LED STATUS = TEMPORAL ENCODING (JP 2026-11-22). Rhythm is the PRIMARY cue, colour secondary:\na blinking LED is identifiable in direct sun and at 5 m where a steady hue is not.\n  ARMED      : ORANGE 1 Hz, 50 % duty (500 ms on / 500 ms off)\n  SLEEP      : BLUE 0.5 Hz, 50 % duty (advertised waiting; System OFF after 1 h = no LED)\n  advertising: BLUE 0.5 Hz, 50 % duty\n  connected  : GREEN slow breathe\n  calib >=2  : GREEN double-flash\n  uncalib    : BLUE slow flow\n  LOGGING    : RED 4 Hz\n  low bat/err: YELLOW 8 Hz\nImplement with a per-state (period, duty) table; reset the pattern phase on state change so a\nmid-off glance cannot be misread as idle. Non-blocking: LED renders via sysworkq, never in ISR."
+	(text_box "F41 LED STATUS = TEMPORAL ENCODING (JP 2026-11-22). Rhythm is the PRIMARY cue, colour secondary:\na blinking LED is identifiable in direct sun and at 5 m where a steady hue is not.\n  ARMED      : ORANGE 1 Hz, 50 % duty (500 ms on / 500 ms off)\n  IDLE       : BLUE 0.5 Hz, 5 % duty (100 ms on / 2 s) - this IS the advertising state;\n               System OFF after 1 h unconnected = no LED (button wake only)\n  connected  : GREEN slow breathe\n  calib >=2  : GREEN double-flash\n  uncalib    : BLUE slow flow\n  LOGGING    : RED 4 Hz\n  low bat/err: YELLOW 8 Hz\nImplement with a per-state (period, duty) table; reset the pattern phase on state change so a\nmid-off glance cannot be misread as idle. Non-blocking: LED renders via sysworkq, never in ISR."
 		(exclude_from_sim no)
 		(at 101.93 127.29 0)
 		(size 100 30.19)
