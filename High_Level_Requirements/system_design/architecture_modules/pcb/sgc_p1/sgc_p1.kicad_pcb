@@ -4479,7 +4479,7 @@
 	(solder_paste_margin 0)
 	(thermal_bridge_angle 0)
 	(uuid "b9c1d2d0-2896-43b0-a0e7-e83166da4547")
-		(net 73 "VBAT")
+		(net 22 "GND")
 	)
 		(pad "3" smd rect
 	(at -1 0.25)

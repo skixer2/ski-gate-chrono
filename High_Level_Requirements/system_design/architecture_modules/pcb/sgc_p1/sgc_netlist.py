@@ -630,7 +630,7 @@ PARTS = [
 
     # --- Fuel gauge + battery (bottom-left) ---
     dict(ref="U4", sym="MAX17048", x=60, y=150, fp="sgc_p1:Maxim_TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.38mm_MAX17048", dnp=False, nets={
-        "1": "GND", "2": "VBAT", "3": "VBAT", "4": "GND", "5": "GAUGE_ALRT",
+        "1": "GND", "2": "GND", "3": "VBAT", "4": "GND", "5": "GAUGE_ALRT",  # p2 CELL: DS says NC for MAX17048
         "6": "GND", "7": "I2C0_SCL", "8": "I2C0_SDA", "EP": "GND"}),
     dict(ref="C7", sym="C", x=95, y=140, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="0.1uF", nets={"1": "VBAT", "2": "GND"}),   # gauge VDD bypass
     dict(ref="R6", sym="R", x=84, y=164, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="10k",    nets={"1": "+1V8", "2": "GAUGE_ALRT"}), # /ALRT PU
@@ -806,10 +806,10 @@ SHEETS = [
     ("MCU: ANNA-B402 + 32 kHz + SWD",              "sch_mcu.kicad_sch",
      ["U1","Y1","C23"]),
     ("Sensors: BHI260AP cluster + RGB indicator",  "sch_sensors.kicad_sch",
-     ["U8","U9","U12","U13","U5","D1","U6","R13","R14","R18","R29","R40",
-      "C10","C11","C12","C13","C14","C15","C20","C21","C22","C27","C28", "R43", "R44"]),
-    ("Storage: data flash + BHI FW flash",         "sch_storage.kicad_sch",
-     ["U7","U2","C8","C9"]),
+     ["U8","U9","U12","U13","U5","D1","U6","R13","R14","R18","R29",
+      "C10","C11","C12","C13","C14","C15","C20","C21","C22","C27","C28","C29", "R43", "R44"]),
+    ("Storage: data flash (SPI2)",                 "sch_storage.kicad_sch",
+     ["U7","C8"]),
     ("5V boost + LED strip reserve (v2 DNP)",      "sch_boost_led.kicad_sch",
      ["U10","U11","L2","D2","R11","R12","C17","C18","C19"]),
     ("Connectors: USB-C / battery / piezo / SWD",  "sch_connectors.kicad_sch",
@@ -852,7 +852,7 @@ NOTES = [
      "ESD D5 TBD-JP (OD-13: PESD5V0U2UT vs TPD4E05U06)."),
     (15, 176, 44, 16,
      "GAUGE (spec 4.2, AD-029): addr 0x36 fixed; VDD(3)=VBAT sense +0.1uF; CELL(2) NC->GND; CTG/QSTRT->GND.\n"
-     "ALRT(5) OD -> 10k PU +1V8 -> P0.21 (B402 pin 26). OD-12: verify MAX17048 VIH vs 1.8 V pull-ups at review."),
+     "ALRT(5) OD -> 10k PU +1V8 -> P0.21 (B402 pin 26). OD-12 RESOLVED (DS check): VDD 2.5-4.5 V -> on VBAT; VIH 1.4 V fixed -> 1.8 V bus OK; SDA/SCL/ALRT open-drain -> R6 10k PU +1V8 safe."),
     (240, 185, 68, 24,
      "I2C MAP (spec 2):\n"
      "i2c0 power bus P0.15/P0.16 (PU 100k -> +1V8): 0x36 MAX17048, 0x53 IS31FL3194, 0x6A BQ25120A.\n"
