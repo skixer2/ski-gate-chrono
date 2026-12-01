@@ -702,10 +702,6 @@ PARTS = [
         "1": "CS_FLASH", "2": "SPI2_MISO", "3": "NC", "4": "GND",
         "5": "SPI2_MOSI", "6": "SPI2_SCK", "7": "NC", "8": "+3V3"}),
     dict(ref="C8", sym="C", x=348, y=217, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+3V3", "2": "GND"}),
-    dict(ref="U2", sym="MX25R1635F", x=300, y=258, fp="sgc_p1:SOIC-8_5.23x5.23mm_P1.27mm", dnp=False, nets={
-        "1": "QSPI_CS", "2": "QSPI_IO1", "3": "QSPI_IO2", "4": "GND",
-        "5": "QSPI_IO0", "6": "QSPI_SCK", "7": "QSPI_IO3", "8": "+3V3"}),
-    dict(ref="C9", sym="C", x=348, y=250, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+3V3", "2": "GND"}),
 
     # --- LDC1612 v2 DNP footprint (sensor bus) ---
     dict(ref="U6", sym="LDC1612", x=160, y=245, fp="sgc_p1:WSON-12-1EP_4x4mm_P0.5mm_EP2.6x3mm", dnp=True, nets={

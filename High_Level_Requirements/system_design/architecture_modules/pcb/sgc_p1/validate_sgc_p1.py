@@ -277,7 +277,7 @@ def main():
     expected_ic = {"U12": "BMM350", "U13": "BME690", "Y1": "SIT1532",
                    "U1": "ANNA-B402", "U3": "BQ25120A", "U4": "MAX17048", "U5": "IS31FL3194",
                    "U6": "LDC1612", "U8": "BHI260AP", "U9": "BMP390", "U7": "MX25R6435F",
-                   "U2": "MX25R1635F"}
+                   }
     expected_j = {"J1": "USB4085", "J2": "JST-BAT-3", "J3": "SWD-2X5", "J4": "CON-3", "J5": "CON-2"}
     for ref, symname in expected_ic.items():
         if ref not in placed or placed[ref]["sym"] != symname:
