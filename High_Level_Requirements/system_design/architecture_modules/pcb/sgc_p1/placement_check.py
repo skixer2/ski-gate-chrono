@@ -67,7 +67,6 @@ P = {
  "R14": (13.3, 36.6, 0,  (-0.75, -0.35, 0.75, 0.35), set(), "HIRQ pu"),
  "R18": (8.7,  34.6, 0,  (-0.75, -0.35, 0.75, 0.35), set(), "M3 SCL pu"),
  "R29": (10.6, 34.6, 0,  (-0.75, -0.35, 0.75, 0.35), set(), "M3 SDA pu"),
- "R40": (13.3, 34.6, 0,  (-0.75, -0.35, 0.75, 0.35), set(), "M3_PS"),
  "R42": (8.6,  33.4, 0,  (-0.75, -0.35, 0.75, 0.35), set(), "QSPI pull"),
  "U2":  (4.0,  36.6, 90, (-2.2, -3.4, 2.2, 3.4),     set(), "MX25R1635F SOIC8"),
  "U7":  (17.9, 36.6, 90, (-2.2, -3.4, 2.2, 3.4),     set(), "MX25R6435F USON4x3"),
@@ -109,7 +108,7 @@ P = {
 
 ALL_REFS = set("""U11 U10 L2 D2 R15 R16 C24 R14 R13 C20 J5 R11 R12 C17 C18 C19 J4 J1 R7 R8 C16 U3
 C1 C2 C3 C4 C5 C6 L1 R1 R2 R3 R4 R5 R9 R10 U4 C7 R6 J2 J6 R42 U1 U8 C10 C11 C12 C13 U9 C14 U5
-D1 C15 U7 C8 U2 C9 U6 U12 R18 R29 C21 R40 U13 C22 Y1 C23 D5 R41 D6 D7 TP1 TP2 TP3 MH1 MH2 FID1 FID2 J3 C25 C26 C27 C28 D8 D9 R30 R31 R43 R44 U14""".split())
+D1 C15 U7 C8 U2 C9 U6 U12 R18 R29 C21 U13 C22 Y1 C23 D5 R41 D6 D7 TP1 TP2 TP3 MH1 MH2 FID1 FID2 J3 C25 C26 C27 C28 D8 D9 R30 R31 R43 R44 U14""".split())
 
 def rect(ref):
     x, y, rot, ext, ex, note = P[ref]
