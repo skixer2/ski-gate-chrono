@@ -8678,16 +8678,6 @@
 	)
 	(wire
 		(pts
-			(xy 342.9 212.09) (xy 345.44 212.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "69e04550-4cb5-4dec-8e6a-6d3afc9f64b4")
-	)
-	(wire
-		(pts
 			(xy 60.96 266.7) (xy 63.5 266.7)
 		)
 		(stroke
@@ -9018,16 +9008,6 @@
 	)
 	(wire
 		(pts
-			(xy 345.44 201.93) (xy 345.44 199.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b4aaa349-8547-4f63-8ffb-b45ebe13fe48")
-	)
-	(wire
-		(pts
 			(xy 323.85 161.29) (xy 318.77 161.29)
 		)
 		(stroke
@@ -9185,16 +9165,6 @@
 			(type default)
 		)
 		(uuid "bec4510d-c4d4-4a54-af57-bc928bdd6c47")
-	)
-	(wire
-		(pts
-			(xy 345.44 199.39) (xy 347.98 199.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bf77e82e-82eb-4777-acdd-375592809fc7")
 	)
 	(wire
 		(pts
@@ -9448,16 +9418,6 @@
 	)
 	(wire
 		(pts
-			(xy 345.44 212.09) (xy 345.44 209.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e00c58e5-00e3-48c5-9b46-bd57bdd75bcd")
-	)
-	(wire
-		(pts
 			(xy 349.25 39.37) (xy 346.71 39.37)
 		)
 		(stroke
@@ -9695,29 +9655,6 @@
 			(type default)
 		)
 		(uuid "ffac53a2-4b84-4c19-91c8-038ae7d9a782")
-	)
-	(global_label "+3V3"
-		(shape input)
-		(at 342.9 212.09 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "02f63fa7-63fa-4254-b34f-fa7b9e548f13")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 342.9 212.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(global_label "M1_CSB2"
 		(shape input)
@@ -11214,29 +11151,6 @@
 			)
 		)
 	)
-	(global_label "M3_PS"
-		(shape input)
-		(at 347.98 199.39 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7a5a3b44-26fd-400a-a12f-cbdc2f196050")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 347.98 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "GND"
 		(shape input)
 		(at 125.73 264.16 0)
@@ -12692,85 +12606,6 @@
 			(project "sgc_p1"
 				(path "/f404f08d-6c62-4ff5-98a1-9af1efaf34d5/de481eb9-e789-5231-b35c-c132b3cc681b"
 					(reference "D1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 345.44 205.74 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1795eaf6-03b0-4312-bacb-b92986bb42ce")
-		(property "Reference" "R40"
-			(at 342.424 200.43 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0R"
-			(at 349.25 205.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "sgc_p1:R_0402_1005Metric"
-			(at 345.44 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 345.44 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 345.44 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "627facc8-af62-426a-b34f-4020aeb3d90f")
-		)
-		(pin "1"
-			(uuid "4a5db5b2-a053-4659-93f4-095e863e03d1")
-		)
-		(instances
-			(project "sgc_p1"
-				(path "/f404f08d-6c62-4ff5-98a1-9af1efaf34d5/de481eb9-e789-5231-b35c-c132b3cc681b"
-					(reference "R40")
 					(unit 1)
 				)
 			)
