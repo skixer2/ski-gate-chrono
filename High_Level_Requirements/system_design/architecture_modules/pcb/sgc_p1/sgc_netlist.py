@@ -261,7 +261,7 @@ SYMBOL_PINS = {
             ("15", "QSPI_D1", "bidirectional","L"),
             ("16", "MCSB3",   "input", "L"),          # unused v1
             ("17", "GNDIO",   "power_in", "L"),
-            ("18", "MCSB2",   "input", "L"),          # BME688 CS (DNP, OD-6)
+            ("18", "MCSB2",   "input", "L"),          # BME690 CS (DNP, OD-6)
             ("19", "MCSB4",   "input", "L"),          # unused v1
             ("20", "QSPI_D2", "bidirectional","L"),
             ("21", "OCSB",    "input", "L"),          # unused v1
@@ -309,7 +309,7 @@ SYMBOL_PINS = {
         ],
     ),
     "BME690": dict(
-        prefix="U", value="BME688",
+        prefix="U", value="BME690",
         fp="", ds="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme688-ds000.pdf",
         desc="Bosch BME690 environmental (T/RH/P/gas/VOC), 8-pad LGA, BME688 successor (pin-compatible, DS001). DNP v1 (JP GO 2026-11-29): gas/VOC not required (F23 barometric = BMP390L only), so v1 BHy2 pack needs no BME68x driver. Footprint stays for a future weather variant. G2.",
         hw=7.62,
@@ -714,11 +714,12 @@ PARTS = [
     dict(ref="R29", sym="R", x=372, y=110, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="10k", nets={"1": "+1V8", "2": "M3_SDA"}),  # M3 I2C SDA pull-up (required for I2C mode)
     dict(ref="C21", sym="C", x=400, y=112, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+1V8", "2": "GND"}),    # BMM350 decap (G5)
 
-    # --- G2 BME688 environment T/RH/P/gas: rides BHI260AP M1 SPI, CS = MCSB2 pad 18 ---
-    dict(ref="U13", sym="BME690", x=400, y=140, fp="sgc_p1:Bosch_BME688_LGA-8_3x3mm_P0.8mm", dnp=True, nets={
+    # --- G2 BME690 environment T/RH/P/gas: rides BHI260AP M1 SPI, CS = MCSB2 pad 18 ---
+    dict(ref="U13", sym="BME690", x=400, y=140, fp="sgc_p1:Bosch_BME688_LGA-8_3x3mm_P0.8mm",  # 690 pin-compatible per DS001; VERIFY 690 dims before v2 stuffing (688 EOL)
+     dnp=True, nets={
         "1": "GND", "2": "M1_CSB2", "3": "M1_MOSI", "4": "M1_SCK",
         "5": "M1_MISO", "6": "+1V8", "7": "GND", "8": "+1V8"}),
-    dict(ref="C22", sym="C", x=400, y=152, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+1V8", "2": "GND"}),    # BME688 decap (G5)
+    dict(ref="C22", sym="C", x=400, y=152, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+1V8", "2": "GND"}),    # BME690 decap (G5)
     dict(ref="C29", sym="C", x=346, y=171, fp="sgc_p1:C_0402_1005Metric", dnp=True, value="100n", nets={"1": "+1V8", "2": "GND"}),  # BME690 decap (JP 2026-12-01, not populated)
 
     # --- G3 Y1 32.768 kHz MEMS XO (SIT1532AI) -> XL1 P0.00, XL2 P0.01 -> GND ---
@@ -834,8 +835,8 @@ NOTES = [
      "i2c0 power bus P0.15/P0.16 (PU 100k -> +1V8): 0x36 MAX17048, 0x53 IS31FL3194, 0x6A BQ25120A.\n"
      "i2c1 sensor bus P0.22/P0.23: 0x2A LDC1612 (DNP v2), 0x52 RV-3028-C7 (DNP v2, /INT -> TP)."),
     (282, 100, 122, 22,
-     "BHI CLUSTER (spec 4.4): BMP390L/BMM350/BME688 are sub-sensors on BHI M1 master port - exact M1/M2/M3 wiring = COPY\n"
-     "ABX00050 (Nicla) at capture (TBD-JP). BME688 DNP per OD-6 (footprint retained). H-IF SPI 16 MHz (app.overlay) on\n"
+     "BHI CLUSTER (spec 4.4): BMP390L/BMM350/BME690 are sub-sensors on BHI M1 master port - exact M1/M2/M3 wiring = COPY\n"
+     "ABX00050 (Nicla) at capture (TBD-JP). BME690 DNP per OD-6 (footprint retained). H-IF SPI 16 MHz (app.overlay) on\n"
      "P0.03-05 despite Table 4 low-freq remark - risk R1: drop to 8/4 MHz if RF regressions. RESETN -> P0.13 (moved, C3/OD-7).\n"
      "HOSTBOOT(3) -> ANNA.51 (JP GO 2026-11-29, Nicla parity; R13 10k pulldown keeps flash-boot default); VREG(6) NC v1 (decoupling per Bosch ds - TBD-JP, not in spec 6); RESV1-3 NC (do not connect)."),
     (352, 148, 48, 16,

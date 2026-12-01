@@ -1039,7 +1039,7 @@
     (property "Reference" "U" (at 0 9.42 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Value" "BME688" (at 0 -9.82 0)
+    (property "Value" "BME690" (at 0 -9.82 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Footprint" "" (at 0 0 0)
