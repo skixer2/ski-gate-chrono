@@ -497,7 +497,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "sgc_p1:+3V3"
+		(symbol "sgc_p1:+1V8"
 			(power global)
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -515,7 +515,7 @@
 					)
 				)
 			)
-			(property "Value" "+3V3"
+			(property "Value" "+1V8"
 				(at 0 3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -547,7 +547,7 @@
 					)
 				)
 			)
-			(property "Description" "Power symbol creates a global label with name '+3V3'"
+			(property "Description" "Power symbol creates a global label with name '+1V8'"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -558,7 +558,7 @@
 					)
 				)
 			)
-			(symbol "+3V3_0_1"
+			(symbol "+1V8_0_1"
 				(polyline
 					(pts
 						(xy -1.27 2.54) (xy 1.27 2.54)
@@ -584,7 +584,7 @@
 					)
 				)
 			)
-			(symbol "+3V3_1_1"
+			(symbol "+1V8_1_1"
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -6243,7 +6243,7 @@
 					)
 				)
 			)
-			(property "Description" "SiTime SiT1532 32.768 kHz MEMS XO, 4-pad 1.5x0.8 mm CSP (Nicla Y1 parity). Pinout FIXED 2026-11-07 per datasheet Table 2: 1+4=GND, 2=CLK_OUT, 3=VDD (old map invented an ST pin - would have shorted +3V3 to GND via pin 4; DS pass-2 catch, verified against the PDF)"
+			(property "Description" "SiTime SiT1532 32.768 kHz MEMS XO, 4-pad 1.5x0.8 mm CSP (Nicla Y1 parity). Pinout FIXED 2026-11-07 per datasheet Table 2: 1+4=GND, 2=CLK_OUT, 3=VDD (old map invented an ST pin - would have shorted +1V8 to GND via pin 4; DS pass-2 catch, verified against the PDF)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6741,7 +6741,7 @@
 					)
 				)
 			)
-			(property "Description" "TI TPS7A02-3.3 fixed 3.3V LDO, DBV SOT-23-5, 25nA IQ (orderable TPS7A0233DBVR, verify at PO). C2 USB-rail source: +3V3 always-on at POR (BQ25120A SYS buck cannot reach 3.3V). EN tied to rail = always on."
+			(property "Description" "TI TPS7A02-3.3 fixed 3.3V LDO, DBV SOT-23-5, 25nA IQ (orderable TPS7A0233DBVR, verify at PO). C2 USB-rail source: +1V8 always-on at POR (BQ25120A SYS buck cannot reach 3.3V). EN tied to rail = always on."
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6907,7 +6907,7 @@
 					)
 				)
 			)
-			(property "Description" "TI TXS0102-class dual-supply translator VCCA +3V3 / VCCB +5V for SK6812 DIN level. V2 LED reserve, DNP v1"
+			(property "Description" "TI TXS0102-class dual-supply translator VCCA +1V8 / VCCB +5V for SK6812 DIN level. V2 LED reserve, DNP v1"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -9840,7 +9840,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 349.25 165.1 0)
 		(fields_autoplaced yes)
@@ -9909,7 +9909,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 350.52 95.25 0)
 		(fields_autoplaced yes)
@@ -10001,7 +10001,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 290.83 163.83 0)
 		(fields_autoplaced yes)
@@ -10047,7 +10047,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 260.35 153.67 180)
 		(fields_autoplaced yes)
@@ -10093,7 +10093,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 58.42 276.86 180)
 		(fields_autoplaced yes)
@@ -10139,7 +10139,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 351.79 45.72 0)
 		(fields_autoplaced yes)
@@ -10277,7 +10277,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 269.24 50.8 180)
 		(fields_autoplaced yes)
@@ -10323,7 +10323,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 351.79 78.74 0)
 		(fields_autoplaced yes)
@@ -10415,7 +10415,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 349.25 161.29 0)
 		(fields_autoplaced yes)
@@ -10461,7 +10461,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 250.19 191.77 0)
 		(fields_autoplaced yes)
@@ -10530,7 +10530,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 226.06 44.45 0)
 		(fields_autoplaced yes)
@@ -10737,7 +10737,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 290.83 200.66 0)
 		(fields_autoplaced yes)
@@ -10760,7 +10760,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 157.48 77.47 180)
 		(fields_autoplaced yes)
@@ -10806,7 +10806,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 313.69 185.42 0)
 		(fields_autoplaced yes)
@@ -10852,7 +10852,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 48.26 274.32 180)
 		(fields_autoplaced yes)
@@ -10875,7 +10875,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 290.83 198.12 0)
 		(fields_autoplaced yes)
@@ -10944,7 +10944,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 351.79 62.23 0)
 		(fields_autoplaced yes)
@@ -11933,7 +11933,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 314.96 48.26 0)
 		(fields_autoplaced yes)
@@ -12025,7 +12025,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 290.83 167.64 0)
 		(fields_autoplaced yes)
@@ -12048,7 +12048,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 125.73 261.62 0)
 		(fields_autoplaced yes)
@@ -12094,7 +12094,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 314.96 83.82 0)
 		(fields_autoplaced yes)
@@ -12117,7 +12117,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 349.25 156.21 0)
 		(fields_autoplaced yes)
@@ -12163,7 +12163,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 351.79 29.21 0)
 		(fields_autoplaced yes)
@@ -12186,7 +12186,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 246.38 185.42 0)
 		(fields_autoplaced yes)
@@ -12324,7 +12324,7 @@
 			)
 		)
 	)
-	(global_label "+3V3"
+	(global_label "+1V8"
 		(shape input)
 		(at 269.24 63.5 180)
 		(fields_autoplaced yes)
@@ -12450,7 +12450,7 @@
 		)
 	)
 	(symbol
-		(lib_id "sgc_p1:+3V3")
+		(lib_id "sgc_p1:+1V8")
 		(at 157.48 74.93 0)
 		(unit 1)
 		(body_style 1)
@@ -12471,7 +12471,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "+1V8"
 			(at 157.48 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)

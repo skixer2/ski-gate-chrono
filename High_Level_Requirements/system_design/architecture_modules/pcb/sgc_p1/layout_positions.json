@@ -908,15 +908,6 @@
    "mx": false,
    "my": false
   },
-  "sensors:R40": {
-   "at": "345.44 205.74 0",
-   "fields": {
-    "Reference": "342.424 200.43 0",
-    "Value": "349.25 205.74 0"
-   },
-   "mx": false,
-   "my": false
-  },
   "sensors:R43": {
    "at": "50.8 267.97 0",
    "fields": {
@@ -1012,24 +1003,6 @@
    "fields": {
     "Reference": "214.408 145.45 0",
     "Value": "223.52 149.86 0"
-   },
-   "mx": false,
-   "my": false
-  },
-  "storage:C9": {
-   "at": "220.98 201.93 0",
-   "fields": {
-    "Reference": "218.218 197.52 0",
-    "Value": "227.076 201.422 0"
-   },
-   "mx": false,
-   "my": false
-  },
-  "storage:U2": {
-   "at": "190.5 191.77 0",
-   "fields": {
-    "Reference": "178.34 183.92 0",
-    "Value": "180.34 200.72 0"
    },
    "mx": false,
    "my": false

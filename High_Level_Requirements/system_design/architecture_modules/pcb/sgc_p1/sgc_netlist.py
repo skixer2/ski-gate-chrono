@@ -13,7 +13,7 @@ bmp390.txt (BST-BMP390-DS002-07), is31fl3194.txt, ldc1612.txt, usb4085.txt.
 Anything the spec marks TBD-JP is NEVER invented — it appears as a schematic text note.
 
 Net naming:
-  power nets:  GND, +3V3 (VSYS rail), VBAT, V_PMID, VBUS_USB  -> drawn with power symbols
+  power nets:  GND, +1V8 (VSYS rail), VBAT, V_PMID, VBUS_USB  -> drawn with power symbols
   signal nets: named global labels
   'NC'         -> no-connect flag on the pin
 """
@@ -47,7 +47,7 @@ SYMBOL_PINS = {
         ]),
     "TXS0102": dict(
         prefix="U", value="TXS0102 (OD-9 TBD)", fp="sgc_p1:VSSOP-8_2.3x2mm_P0.5mm",
-        ds="https://www.ti.com/lit/ds/symlink/txs0102.pdf", desc="TI TXS0102-class dual-supply translator VCCA +3V3 / VCCB +5V for SK6812 DIN level. V2 LED reserve, DNP v1", hw=7.62,
+        ds="https://www.ti.com/lit/ds/symlink/txs0102.pdf", desc="TI TXS0102-class dual-supply translator VCCA +1V8 / VCCB +5V for SK6812 DIN level. V2 LED reserve, DNP v1", hw=7.62,
         pins=[
             ("1",  "B2","bidirectional", "L"),
             ("2",  "GND","power_in", "L"),
@@ -362,9 +362,9 @@ SYMBOL_PINS = {
         ],
     ),
     "TPS7A02": dict(
-        prefix="U", value="TPS7A02-3.3",
+        prefix="U", value="TPS7A02-1.8",
         fp="", ds="https://www.ti.com/lit/ds/symlink/tps7a02.pdf",
-        desc="TI TPS7A02-3.3 fixed 3.3V LDO, DBV SOT-23-5, 25nA IQ (orderable TPS7A0233DBVR, verify at PO). C2 USB-rail source: +3V3 always-on at POR (BQ25120A SYS buck cannot reach 3.3V). EN tied to rail = always on.",
+        desc="TI TPS7A02-3.3 fixed 3.3V LDO, DBV SOT-23-5, 25nA IQ (orderable TPS7A0218DBVR; 2026-12-01: DNP option, logic rail = BQ SYS @1.8V per JP). C2 USB-rail source: +1V8 always-on at POR (BQ25120A SYS buck cannot reach 3.3V). EN tied to rail = always on.",
         hw=7.62,
         pins=[
             ("1", "IN",  "power_in",  "L"),
@@ -377,7 +377,7 @@ SYMBOL_PINS = {
     "SIT1532": dict(
         prefix="Y", value="SIT1532AI-J4-DCC-32.768E",
         fp="", ds="https://www.sitime.com/datasheet/SiT1532",
-        desc="SiTime SiT1532 32.768 kHz MEMS XO, 4-pad 1.5x0.8 mm CSP (Nicla Y1 parity). Pinout FIXED 2026-11-07 per datasheet Table 2: 1+4=GND, 2=CLK_OUT, 3=VDD (old map invented an ST pin - would have shorted +3V3 to GND via pin 4; DS pass-2 catch, verified against the PDF)",
+        desc="SiTime SiT1532 32.768 kHz MEMS XO, 4-pad 1.5x0.8 mm CSP (Nicla Y1 parity). Pinout FIXED 2026-11-07 per datasheet Table 2: 1+4=GND, 2=CLK_OUT, 3=VDD (old map invented an ST pin - would have shorted +1V8 to GND via pin 4; DS pass-2 catch, verified against the PDF)",
         hw=5.08,
         pins=[
             ("1", "GND", "power_in", "L"),
@@ -515,7 +515,7 @@ SYMBOL_PINS = {
         desc="ARM Cortex Debug 10-pin; OD-2: Tag-Connect TC2050 footprint alternative",
         hw=7.62,
         pins=[
-            ("1",  "VTREF", "passive", "L"),   # +3V3 sense
+            ("1",  "VTREF", "passive", "L"),   # +1V8 sense
             ("2",  "SWDIO", "bidirectional", "L"),
             ("3",  "GND",   "passive", "L"),
             ("4",  "SWDCLK","input", "L"),
@@ -558,7 +558,7 @@ PASSIVE_LEN = {"R": 3.81, "C": 2.91, "L": 3.81}
 POWER_SYMBOLS = {
     # name -> (netname == value, arrow style)  graphics: bar above (rail) / GND bars below
     "GND":      "gnd",
-    "+3V3":     "rail",
+    "+1V8":     "rail",
     "VBAT":     "rail",
     "V_PMID":   "rail",
     "VBUS_USB": "rail",
@@ -577,15 +577,15 @@ E = ""  # empty footprint (custom, see README)
 PARTS = [
 
     # --- V2 LED STRIP RESERVE (JP 2026-10-31 b): all DNP v1 ---
-    dict(ref="U11", sym="TXS0102", x=198, y=258, dnp=True, nets={ "1": "NC", "2": "GND", "3": "+3V3", "4": "NC", "5": "SK6812_DATA", "6": "+3V3", "7": "+5V", "8": "LED_DIN_5V" }),
+    dict(ref="U11", sym="TXS0102", x=198, y=258, dnp=True, nets={ "1": "NC", "2": "GND", "3": "+1V8", "4": "NC", "5": "SK6812_DATA", "6": "+1V8", "7": "+5V", "8": "LED_DIN_5V" }),
     dict(ref="U10", sym="MT3608", x=238, y=258, dnp=True, nets={"1": "BOOST_SW", "2": "GND", "3": "BOOST_FB", "4": "BOOST_EN", "5": "VBAT"}),
     dict(ref="L2", sym="L", x=270, y=258, fp="sgc_p1:L_0805_2012Metric", dnp=True, value="4.7uH 2A", nets={"1": "BOOST_SW", "2": "VBAT"}),  # 2026-11-03: L2 belongs VBAT->SW (was on the diode slot - spec bug)
     dict(ref="D2", sym="D_SCHOTTKY", x=272, y=240, dnp=True, fp="sgc_p1:D_SMA", value="SS34 (TBD-JP)", nets={"1": "+5V", "2": "BOOST_SW"}),
     dict(ref="R15", sym="R", x=190, y=62, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="24k 1%", nets={"1": "VBUS_USB", "2": "TS_NTC"}),  # TS R_HI (DS solve 2026-11-08: cold 0C at 39.95% vs V_COLD 39.8%)
     dict(ref="R16", sym="R", x=190, y=72, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="36k 1%", nets={"1": "TS_NTC", "2": "GND"}),  # TS R_LO (hot 45C at 15.1% vs V_HOT 15.0%)
-    dict(ref="C24", sym="C", x=232, y=118, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF", nets={"1": "+3V3", "2": "GND"}),  # U1 VCC local (DS pass-2: Nicla C17 parity + u-blox SIM VCC caps mandate)
+    dict(ref="C24", sym="C", x=232, y=118, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF", nets={"1": "+1V8", "2": "GND"}),  # U1 VCC local (DS pass-2: Nicla C17 parity + u-blox SIM VCC caps mandate)
     dict(ref="R14", sym="R", x=266.7, y=36.83, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="10k",
-         nets={"1": "+3V3", "2": "BHI_HIRQ"}),  # 0.25.x JP 2026-11-07: BHI HIRQ pull-up (Nicla R21 parity, DS review flag)
+         nets={"1": "+1V8", "2": "BHI_HIRQ"}),  # 0.25.x JP 2026-11-07: BHI HIRQ pull-up (Nicla R21 parity, DS review flag)
         dict(ref="R13", sym="R", x=287.02, y=40.64, dnp=False, fp="sgc_p1:R_0402_1005Metric", value="10k 1%", nets={"1": "HOSTBOOT", "2": "GND"}),
     dict(ref="C20", sym="C", x=287.02, y=50.8, dnp=False, fp="sgc_p1:C_0402_1005Metric", value="220n", nets={"1": "VREG", "2": "GND"}),
     dict(ref="J5", sym="CON-2", x=109.22, y=246.38, dnp=False, fp="sgc_p1:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal", value="JST-SH-2 piezo (TBD-JP)", nets={"1": "BUTTON_RAW", "2": "GND"}),  # 2026-11-03: boost rectifier added
@@ -608,32 +608,32 @@ PARTS = [
     # --- Charger subsystem (top-left) ---
     dict(ref="U3", sym="BQ25120A", x=120, y=58, fp="sgc_p1:Texas_DSBGA-25_YFP0025_1.6x1.6mm_Layout5x5_P0.4mm", dnp=False, nets={
         "A1": "GND", "A2": "VBUS_IN", "A3": "V_PMID", "A4": "SW_NODE", "A5": "GND",
-        "B1": "VBAT", "B2": "VBAT", "B3": "V_PMID", "B4": "+3V3", "B5": "+3V3",
+        "B1": "VBAT", "B2": "VBAT", "B3": "V_PMID", "B4": "+1V8", "B5": "+1V8",
         "C1": "ISET_R", "C2": "ILIM_R", "C3": "TS_NTC",
-        "C4": "+3V3", "C5": "LSLDO_C",
+        "C4": "+1V8", "C5": "LSLDO_C",
         "D1": "IPRETERM_R", "D2": "BQ_INT", "D3": "NC", "D4": "NC", "D5": "GND",
         "E1": "BQ_MR", "E2": "BQ_CD", "E3": "GND", "E4": "I2C0_SDA", "E5": "I2C0_SCL"}),
     dict(ref="C1", sym="C", x=152, y=42, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF",   nets={"1": "VBUS_IN", "2": "GND"}),   # BQ IN bypass (>=1uF)
     dict(ref="C2", sym="C", x=152, y=52, fp="sgc_p1:C_0603_1608Metric", dnp=False, value="4.7uF", nets={"1": "V_PMID", "2": "GND"}),    # PMID >=3uF, Nicla C10
-    dict(ref="C3", sym="C", x=152, y=62, fp="sgc_p1:C_0603_1608Metric", dnp=False, value="10uF",  nets={"1": "+3V3", "2": "GND"}),      # SYS >=4.7uF, Nicla C15
+    dict(ref="C3", sym="C", x=152, y=62, fp="sgc_p1:C_0603_1608Metric", dnp=False, value="10uF",  nets={"1": "+1V8", "2": "GND"}),      # SYS >=4.7uF, Nicla C15
     dict(ref="C4", sym="C", x=152, y=72, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF",   nets={"1": "VBAT", "2": "GND"}),      # BAT bypass
-    dict(ref="C5", sym="C", x=152, y=82, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF",   nets={"1": "+3V3", "2": "GND"}),      # VINLS (-> SYS per C4 rule)
+    dict(ref="C5", sym="C", x=152, y=82, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF",   nets={"1": "+1V8", "2": "GND"}),      # VINLS (-> SYS per C4 rule)
     dict(ref="C6", sym="C", x=152, y=92, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF",   nets={"1": "LSLDO_C", "2": "GND"}),   # LS/LDO stability
-    dict(ref="L1", sym="L", x=150, y=30, fp="sgc_p1:L_0603_1608Metric",  dnp=False, value="2.2uH", nets={"1": "SW_NODE", "2": "+3V3"}),   # Nicla MLZ1608A2R2WT000
+    dict(ref="L1", sym="L", x=150, y=30, fp="sgc_p1:L_0603_1608Metric",  dnp=False, value="2.2uH", nets={"1": "SW_NODE", "2": "+1V8"}),   # Nicla MLZ1608A2R2WT000
     dict(ref="R1", sym="R", x=168, y=48, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="1.82k 1%", nets={"1": "ISET_R", "2": "GND"}),      # ICHG ~110 mA (OD-15)
     dict(ref="R2", sym="R", x=168, y=58, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="1k 1%",    nets={"1": "ILIM_R", "2": "GND"}),       # ILIM 200 mA
     dict(ref="R3", sym="R", x=168, y=68, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="4.99k 1%", nets={"1": "IPRETERM_R", "2": "GND"}),  # term/prechg 10%
-    dict(ref="R4", sym="R", x=168, y=80, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="100k",     nets={"1": "+3V3", "2": "BQ_CD"}),       # CD PU +3V3 (JP GO 2026-11-08: V_PMID overdrove U1.50 abs-max via 100k; +3V3 keeps cold-boot-active guarantee - BQ POR = load switch on - and correct ship persistence)
-    dict(ref="R5", sym="R", x=168, y=92, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="100k",     nets={"1": "+3V3", "2": "BQ_INT"}),       # BQ INT PU
-    dict(ref="R9", sym="R", x=184, y=48, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="4.7k 1%",     nets={"1": "+3V3", "2": "I2C0_SDA"}),     # i2c0 PU (Nicla parity)
-    dict(ref="R10",sym="R", x=184, y=60, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="4.7k 1%",     nets={"1": "+3V3", "2": "I2C0_SCL"}),
+    dict(ref="R4", sym="R", x=168, y=80, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="100k",     nets={"1": "+1V8", "2": "BQ_CD"}),       # CD PU +1V8 (JP GO 2026-11-08: V_PMID overdrove U1.50 abs-max via 100k; +1V8 keeps cold-boot-active guarantee - BQ POR = load switch on - and correct ship persistence)
+    dict(ref="R5", sym="R", x=168, y=92, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="100k",     nets={"1": "+1V8", "2": "BQ_INT"}),       # BQ INT PU
+    dict(ref="R9", sym="R", x=184, y=48, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="4.7k 1%",     nets={"1": "+1V8", "2": "I2C0_SDA"}),     # i2c0 PU (Nicla parity)
+    dict(ref="R10",sym="R", x=184, y=60, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="4.7k 1%",     nets={"1": "+1V8", "2": "I2C0_SCL"}),
 
     # --- Fuel gauge + battery (bottom-left) ---
     dict(ref="U4", sym="MAX17048", x=60, y=150, fp="sgc_p1:Maxim_TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.38mm_MAX17048", dnp=False, nets={
         "1": "GND", "2": "VBAT", "3": "VBAT", "4": "GND", "5": "GAUGE_ALRT",
         "6": "GND", "7": "I2C0_SCL", "8": "I2C0_SDA", "EP": "GND"}),
     dict(ref="C7", sym="C", x=95, y=140, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="0.1uF", nets={"1": "VBAT", "2": "GND"}),   # gauge VDD bypass
-    dict(ref="R6", sym="R", x=84, y=164, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="10k",    nets={"1": "+3V3", "2": "GAUGE_ALRT"}), # /ALRT PU
+    dict(ref="R6", sym="R", x=84, y=164, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="10k",    nets={"1": "+1V8", "2": "GAUGE_ALRT"}), # /ALRT PU
     dict(ref="J2", sym="JST-BAT-3", x=35, y=200, fp="sgc_p1:JST_ACH_BM03B-ACHSS-GAN-ETF_1x03-1MP_P1.20mm_Vertical", dnp=False, nets={
         "1": "VBAT", "2": "TS_NTC", "3": "GND"}),
 
@@ -645,18 +645,18 @@ PARTS = [
         "1": "BQ_MR", "2": "GND"}),
     dict(ref="R42", sym="R", x=55, y=225, fp="sgc_p1:R_0402_1005Metric",
          dnp=False, value="100k",
-         nets={"1": "+3V3", "2": "BQ_MR"}),   # /MR active-low, 100k pull-up
+         nets={"1": "+1V8", "2": "BQ_MR"}),   # /MR active-low, 100k pull-up
 
     # --- ANNA-B402 (center) ---
     dict(ref="U1", sym="ANNA-B402", x=225, y=132, fp="sgc_p1:ANNA-B402_UBL", dnp=False, nets={
         "1": "GND",        # ANT_PCB -> GND pattern (corner placement, spec 4.9)
         "2": "NC", "3": "NC",
         "4": "GND", "5": "ANT", "6": "ANT", "7": "GND", "8": "GND",
-        "9": "+3V3",
+        "9": "+1V8",
         "10": "UART_TX_TP", "11": "BHI_HIRQ", "12": "RESET_N", "13": "NC",
-        "14": "USER_SPI_SCK", "15": "NC", "16": "SWO",
+        "14": "USER_SPI_SCK", "15": "VBUS_SENSE", "16": "SWO",
         "17": "32K_XL1", "18": "GND",        # XL2 -> GND w/ external clock (spec 3.2)
-        "19": "SPI2_SCK", "20": "BUTTON", "21": "VBUS_SENSE",  # USB VBUS detect via R30/R31 (option C)
+        "19": "SPI2_SCK", "20": "BUTTON", "21": "VBUS_USB",  # USB VBUS detect via R30/R31 (option C)
         "22": "UART_RX_TP", "23": "NC", "24": "SPI2_MISO", "25": "SPI2_MOSI",
         "26": "GAUGE_ALRT", "27": "CS_BHI",
         "28": "UWB_PWR", "29": "UWB_CS", "30": "USER_SPI_MISO", "31": "USER_SPI_MOSI",
@@ -671,23 +671,23 @@ PARTS = [
     # --- Sensor cluster (right) ---
     dict(ref="U8", sym="BHI260AP", x=330, y=65, fp="sgc_p1:Bosch_BHI260AP_LGA-44_P0.4mm_2ring", dnp=False, nets={"3": "HOSTBOOT", "6": "VREG", 
         "1": "M3_SDA", "2": "M3_SCL", "4": "QSPI_IO0", "5": "QSPI_SCK",
-        "7": "+3V3", "8": "QSPI_IO3", "9": "BHI_RESET", "10": "BHI_HIRQ",
-        "11": "SPI2_MOSI", "12": "+3V3", "13": "NC", "14": "QSPI_CS", "15": "QSPI_IO1",
+        "7": "+1V8", "8": "QSPI_IO3", "9": "BHI_RESET", "10": "BHI_HIRQ",
+        "11": "SPI2_MOSI", "12": "+1V8", "13": "NC", "14": "QSPI_CS", "15": "QSPI_IO1",
         "16": "NC", "17": "GND", "18": "M1_CSB2", "19": "M3_CS", "20": "QSPI_IO2",
         "21": "NC", "22": "NC", "23": "NC", "24": "NC",
-        "25": "GND", "26": "GND", "27": "GND", "28": "+3V3",
+        "25": "GND", "26": "GND", "27": "GND", "28": "+1V8",
         "29": "M1_SCK", "30": "NC", "31": "NC", "32": "SPI2_MISO", "33": "SPI2_SCK",
         "34": "CS_BHI", "35": "NC", "36": "GND", "37": "NC", "38": "M1_CSB1",
-        "39": "NC", "40": "NC", "41": "NC", "42": "+3V3",
+        "39": "NC", "40": "NC", "41": "NC", "42": "+1V8",
         "43": "M1_MISO", "44": "M1_MOSI"}),
-    dict(ref="C10", sym="C", x=385, y=40, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF",  nets={"1": "+3V3", "2": "GND"}),  # BHI bank C5
-    dict(ref="C11", sym="C", x=385, y=52, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+3V3", "2": "GND"}),  # BHI bank C6
-    dict(ref="C12", sym="C", x=385, y=64, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+3V3", "2": "GND"}),  # BHI bank C7
-    dict(ref="C13", sym="C", x=385, y=76, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+3V3", "2": "GND"}),  # BHI bank C12/C13
+    dict(ref="C10", sym="C", x=385, y=40, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF",  nets={"1": "+1V8", "2": "GND"}),  # BHI bank C5
+    dict(ref="C11", sym="C", x=385, y=52, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+1V8", "2": "GND"}),  # BHI bank C6
+    dict(ref="C12", sym="C", x=385, y=64, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+1V8", "2": "GND"}),  # BHI bank C7
+    dict(ref="C13", sym="C", x=385, y=76, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+1V8", "2": "GND"}),  # BHI bank C12/C13
     dict(ref="U9", sym="BMP390", x=330, y=130, fp="sgc_p1:Bosch_BMP390_LGA-10_2x2mm", dnp=False, nets={
-        "1": "+3V3", "2": "M1_SCK", "3": "GND", "4": "M1_MOSI", "5": "M1_MISO",
-        "6": "M1_CSB1", "7": "NC", "8": "GND", "9": "GND", "10": "+3V3"}),
-    dict(ref="C14", sym="C", x=365, y=132, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+3V3", "2": "GND"}), # BMP390 decap
+        "1": "+1V8", "2": "M1_SCK", "3": "GND", "4": "M1_MOSI", "5": "M1_MISO",
+        "6": "M1_CSB1", "7": "NC", "8": "GND", "9": "GND", "10": "+1V8"}),
+    dict(ref="C14", sym="C", x=365, y=132, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+1V8", "2": "GND"}), # BMP390 decap
 
     # --- RGB LED + driver (right-bottom) ---
     dict(ref="U5", sym="IS31FL3194", x=315, y=175, fp="sgc_p1:Lumissil_WLCSP-8_0.99x1.59mm_P0.4mm_IS31FL3194", dnp=False, nets={
@@ -700,16 +700,16 @@ PARTS = [
     # --- Flash (bottom-right) ---
     dict(ref="U7", sym="MX25R6435F", x=300, y=225, fp="sgc_p1:USON-8_4x3mm_P0.8mm", dnp=False, nets={
         "1": "CS_FLASH", "2": "SPI2_MISO", "3": "NC", "4": "GND",
-        "5": "SPI2_MOSI", "6": "SPI2_SCK", "7": "NC", "8": "+3V3"}),
-    dict(ref="C8", sym="C", x=348, y=217, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+3V3", "2": "GND"}),
+        "5": "SPI2_MOSI", "6": "SPI2_SCK", "7": "NC", "8": "+1V8"}),
+    dict(ref="C8", sym="C", x=348, y=217, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+1V8", "2": "GND"}),
 
     # --- LDC1612 v2 DNP footprint (sensor bus) ---
     dict(ref="U6", sym="LDC1612", x=160, y=245, fp="sgc_p1:WSON-12-1EP_4x4mm_P0.5mm_EP2.6x3mm", dnp=True, nets={
         "1": "I2C1_SCL", "2": "I2C1_SDA", "3": "NC", "4": "GND", "5": "BUTTON",
-        "6": "GND", "7": "+3V3", "8": "GND",
+        "6": "GND", "7": "+1V8", "8": "GND",
         "9": "LDC_CH0A", "10": "LDC_CH0B", "11": "LDC_CH1A", "12": "LDC_CH1B"}),
-    dict(ref="R43", sym="R", x=150, y=232, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="4.7k", nets={"1": "I2C1_SCL", "2": "+3V3"}),  # I2C1 pullup (LDC bus)
-    dict(ref="R44", sym="R", x=170, y=232, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="4.7k", nets={"1": "I2C1_SDA", "2": "+3V3"}),  # I2C1 pullup
+    dict(ref="R43", sym="R", x=150, y=232, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="4.7k", nets={"1": "I2C1_SCL", "2": "+1V8"}),  # I2C1 pullup (LDC bus)
+    dict(ref="R44", sym="R", x=170, y=232, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="4.7k", nets={"1": "I2C1_SDA", "2": "+1V8"}),  # I2C1 pullup
 
 
     # =======================================================================
@@ -720,30 +720,31 @@ PARTS = [
     # --- G1 BMM150 magnetometer (CS routed to MCSB4 per Nicla "19 CS1" abx:791 - arbitration 2026-11-07: DS-A claim "Nicla ties CSB to GND" was WRONG, DS-B right; BHI MCSB4 internal pull-up sets BMM150 I2C addr with SDO=GND): rides BHI260AP M3 I2C (P0.02/P0.20/P0.21 on Nicla) ---
     dict(ref="U12", sym="BMM350", x=400, y=100, fp="sgc_p1:Bosch_BMM350_WLCSP-9_1.28x1.28mm_P0.4mm", dnp=False, nets={
         "A1": "NC", "A2": "M3_SDA", "A3": "M3_SCL",
-        "B1": "GND", "B2": "GND", "B3": "+3V3", "C1": "+3V3", "C2": "BMM350_CRST", "C3": "BMM350_BYP"}),  # ADSEL->GND legacy addr; INT unwired
-    dict(ref="U14", sym="TPS7A02", x=115, y=88, fp="sgc_p1:SOT-23-5_DBV", dnp=False, nets={ "1": "V_PMID", "2": "GND", "3": "V_PMID", "4": "NC", "5": "+3V3" }),   # EN->IN tie: always on
+        "B1": "GND", "B2": "GND", "B3": "+1V8", "C1": "+1V8", "C2": "BMM350_CRST", "C3": "BMM350_BYP"}),  # ADSEL->GND legacy addr; INT unwired
+    dict(ref="U14", sym="TPS7A02", x=115, y=88, fp="sgc_p1:SOT-23-5_DBV", dnp=True, nets={ "1": "V_PMID", "2": "GND", "3": "V_PMID", "4": "NC", "5": "+1V8" }),   # EN->IN tie: always on
     dict(ref="C25", sym="C", x=138, y=88, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF",  nets={"1": "V_PMID", "2": "GND"}),  # LDO IN
-    dict(ref="C26", sym="C", x=98,  y=88, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF",  nets={"1": "+3V3", "2": "GND"}),    # LDO OUT
+    dict(ref="C26", sym="C", x=98,  y=88, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF",  nets={"1": "+1V8", "2": "GND"}),    # LDO OUT
     dict(ref="D8", sym="D_SCHOTTKY", x=90, y=55, fp="sgc_p1:D_SOD-323", dnp=False, value="PESD5V0S1BA", nets={"1": "USB_DP", "2": "GND"}),  # USB_DP ESD
     dict(ref="D9", sym="D_SCHOTTKY", x=90, y=65, fp="sgc_p1:D_SOD-323", dnp=False, value="PESD5V0S1BA", nets={"1": "USB_DM", "2": "GND"}),  # USB_DM ESD
     dict(ref="R30", sym="R", x=75, y=30, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="100k", nets={"1": "VBUS_USB", "2": "VBUS_SENSE"}),  # VBUS divider hi
     dict(ref="R31", sym="R", x=85, y=30, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="100k", nets={"1": "VBUS_SENSE", "2": "GND"}),       # VBUS divider lo
     dict(ref="C27", sym="C", x=378, y=88, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="2.2uF", nets={"1": "BMM350_CRST", "2": "GND"}),
     dict(ref="C28", sym="C", x=378, y=108, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100nF", nets={"1": "BMM350_BYP", "2": "GND"}),
-    dict(ref="R18", sym="R", x=372, y=100, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="10k", nets={"1": "+3V3", "2": "M3_SCL"}),  # M3 I2C SCL pull-up (required for I2C mode)
-    dict(ref="R29", sym="R", x=372, y=110, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="10k", nets={"1": "+3V3", "2": "M3_SDA"}),  # M3 I2C SDA pull-up (required for I2C mode)
-    dict(ref="C21", sym="C", x=400, y=112, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+3V3", "2": "GND"}),    # BMM150 decap (G5)
+    dict(ref="R18", sym="R", x=372, y=100, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="10k", nets={"1": "+1V8", "2": "M3_SCL"}),  # M3 I2C SCL pull-up (required for I2C mode)
+    dict(ref="R29", sym="R", x=372, y=110, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="10k", nets={"1": "+1V8", "2": "M3_SDA"}),  # M3 I2C SDA pull-up (required for I2C mode)
+    dict(ref="C21", sym="C", x=400, y=112, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+1V8", "2": "GND"}),    # BMM150 decap (G5)
 
     # --- G2 BME688 environment T/RH/P/gas: rides BHI260AP M1 SPI, CS = MCSB2 pad 18 ---
     dict(ref="U13", sym="BME690", x=400, y=140, fp="sgc_p1:Bosch_BME688_LGA-8_3x3mm_P0.8mm", dnp=True, nets={
         "1": "GND", "2": "M1_CSB2", "3": "M1_MOSI", "4": "M1_SCK",
-        "5": "M1_MISO", "6": "+3V3", "7": "GND", "8": "+3V3"}),
-    dict(ref="C22", sym="C", x=400, y=152, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+3V3", "2": "GND"}),    # BME688 decap (G5)
+        "5": "M1_MISO", "6": "+1V8", "7": "GND", "8": "+1V8"}),
+    dict(ref="C22", sym="C", x=400, y=152, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+1V8", "2": "GND"}),    # BME688 decap (G5)
+    dict(ref="C29", sym="C", x=346, y=171, fp="sgc_p1:C_0402_1005Metric", dnp=True, value="100n", nets={"1": "+1V8", "2": "GND"}),  # BME690 decap (JP 2026-12-01, not populated)
 
     # --- G3 Y1 32.768 kHz MEMS XO (SIT1532AI) -> XL1 P0.00, XL2 P0.01 -> GND ---
     dict(ref="Y1", sym="SIT1532", x=395, y=60, fp="sgc_p1:SIT1532_CSP-4_1p5x0p8mm", dnp=False, nets={
-        "1": "GND", "2": "32K_XL1", "3": "+3V3", "4": "GND"}),
-    dict(ref="C23", sym="C", x=395, y=72, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+3V3", "2": "GND"}),    # Y1 decap
+        "1": "GND", "2": "32K_XL1", "3": "+1V8", "4": "GND"}),
+    dict(ref="C23", sym="C", x=395, y=72, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+1V8", "2": "GND"}),    # Y1 decap
 
     # --- G4 D3 VBUS series protection (Nicla D3 PMEG4005EPK parity) ---
     dict(ref="D5", sym="D_SCHOTTKY", x=100, y=40, fp="sgc_p1:D_SOD-1608_DFN1608D-2", dnp=False, value="PMEG4005EPK",
@@ -754,7 +755,7 @@ PARTS = [
     # R41 limits the fault current into the B402 pin; D6/D7 clamp overshoot to both rails.
     dict(ref="R41", sym="R", x=109.22, y=236, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="100k", nets={"1": "BUTTON_RAW", "2": "BUTTON"}),
     dict(ref="D6", sym="D_SCHOTTKY", x=118, y=232, fp="sgc_p1:D_SOD-323", dnp=False, value="BAT42WS (clamp)",
-         nets={"1": "+3V3", "2": "BUTTON_RAW"}),    # K->rail: clamps positive spike
+         nets={"1": "+1V8", "2": "BUTTON_RAW"}),    # K->rail: clamps positive spike
     dict(ref="D7", sym="D_SCHOTTKY", x=118, y=240, fp="sgc_p1:D_SOD-323", dnp=False, value="BAT42WS (clamp)",
          nets={"1": "BUTTON_RAW", "2": "GND"}),     # K=signal, A=GND: clamps NEGATIVE spikes (was reversed until 2026-11-07 - DS pass-2 catch)
 
@@ -788,7 +789,7 @@ PARTS = [
     dict(ref="FID1", sym="FIDUCIAL", x=82, y=248, dnp=False, nets={"1": "NC"}),
     dict(ref="FID2", sym="FIDUCIAL", x=118, y=246, dnp=False, nets={"1": "NC"}),
     dict(ref="J3", sym="SWD-2X5", x=60, y=258, fp="sgc_p1:PinHeader_2x05_P1.27mm_Vertical", dnp=False, nets={
-        "1": "+3V3", "2": "SWDIO", "3": "GND", "4": "SWDCLK", "5": "GND",
+        "1": "+1V8", "2": "SWDIO", "3": "GND", "4": "SWDCLK", "5": "GND",
         "6": "SWO", "7": "NC", "8": "NC", "9": "GND", "10": "RESET_N"}),
 ]
 
@@ -835,9 +836,9 @@ NOTES = [
     (15, 104, 132, 26,
      "CHARGER (spec 4.1/4.7): ISET 1.82k -> ICHG ~110 mA; ILIM 1k -> 200 mA; IPRETERM 4.99k -> 10%; VBATREG default 4.2 V.\n"
      "OD-8: /CD -> P0.08 (B402 pin 50, moved from P0.25 - P0.25 does not exist) + 100k PU to V_PMID (ship-mode capable).\n"
-     "BQ INT -> 100k PU +3V3, NC on MCU (read FAULTS reg, AD-029); /PG TP only. /MR -> J6 pinhole + R42 100k PU (+3V3) (rev A addition JP 2026-11-21: hard power-cycle recovery, USB detached). RESET NC (Nicla P0.18->MR net dropped, C3).\n"
+     "BQ INT -> 100k PU +1V8, NC on MCU (read FAULTS reg, AD-029); /PG TP only. /MR -> J6 pinhole + R42 100k PU (+1V8) (rev A addition JP 2026-11-21: hard power-cycle recovery, USB detached). RESET NC (Nicla P0.18->MR net dropped, C3).\n"
      "LS/LDO unused (C4): LSCTRL->GND, VINLS->SYS, LS/LDO 1uF. TS: R_HI (VBUS->TS) + R_LO (TS->GND) + pack NTC - values TBD-JP (OD-4).\n"
-     "i2c0 pull-ups 100k to +3V3 (Nicla parity; BQ ds suggests 10k - spec chose Nicla parity). USB-IF inrush note OD-14."),
+     "i2c0 pull-ups 100k to +1V8 (Nicla parity; BQ ds suggests 10k - spec chose Nicla parity). USB-IF inrush note OD-14."),
     (15, 60, 78, 20,
      "HARD RESET PINHOLE (rev A, JP 2026-11-21): J6 shorts BQ25120A /MR (E1) to GND for >64 ms ->\n"
      "the PMIC restarts its rails = a TRUE power cycle, which is the only thing that clears a\n"
@@ -851,10 +852,10 @@ NOTES = [
      "ESD D5 TBD-JP (OD-13: PESD5V0U2UT vs TPD4E05U06)."),
     (15, 176, 44, 16,
      "GAUGE (spec 4.2, AD-029): addr 0x36 fixed; VDD(3)=VBAT sense +0.1uF; CELL(2) NC->GND; CTG/QSTRT->GND.\n"
-     "ALRT(5) OD -> 10k PU +3V3 -> P0.21 (B402 pin 26). OD-12: verify MAX17048 VIH vs 1.8 V pull-ups at review."),
+     "ALRT(5) OD -> 10k PU +1V8 -> P0.21 (B402 pin 26). OD-12: verify MAX17048 VIH vs 1.8 V pull-ups at review."),
     (240, 185, 68, 24,
      "I2C MAP (spec 2):\n"
-     "i2c0 power bus P0.15/P0.16 (PU 100k -> +3V3): 0x36 MAX17048, 0x53 IS31FL3194, 0x6A BQ25120A.\n"
+     "i2c0 power bus P0.15/P0.16 (PU 100k -> +1V8): 0x36 MAX17048, 0x53 IS31FL3194, 0x6A BQ25120A.\n"
      "i2c1 sensor bus P0.22/P0.23: 0x2A LDC1612 (DNP v2), 0x52 RV-3028-C7 (DNP v2, /INT -> TP)."),
     (282, 100, 122, 22,
      "BHI CLUSTER (spec 4.4): BMP390L/BMM150/BME688 are sub-sensors on BHI M1 master port - exact M1/M2/M3 wiring = COPY\n"
@@ -870,13 +871,13 @@ NOTES = [
      "U7/U2 decap 100n = Nicla parity (TBD-JP keep, spec 6)."),
     (125, 185, 105, 46,
      "PERIPHERALS / v2 DNP (spec 2/4.3/4.6/4.8):\n"
-     "SK6812-mini x5 strip: DIN <- P0.19 (B402 pin 38) through dual-supply level translator (VCCA +3V3 / VCCB +5V,\n"
+     "SK6812-mini x5 strip: DIN <- P0.19 (B402 pin 38) through dual-supply level translator (VCCA +1V8 / VCCB +5V,\n"
      "TXB0102/TXS0102-class - part TBD-JP, OD-9). Strip supply +5V from MT3608 boost (EN -> P0.17 = B402 pin 49, moved\n"
      "from P0.24 - does not exist; OD-9b: keep P0.19 vs move to full-drive GPIO - decide after R2 bench).\n"
      "Boost BOM (hw doc 7.3): L 4.7uH/2A, Cin 10uF, Cout 22uF, Rfb 75k/10k, Cff 22pF. NOT drawn - capture at layout.\n"
      "32k: Y1 SIT1532AI (OD-10 default FIT) -> XL1 (pin 17); XL2 (18) -> GND; Y1 decap TBD-JP. LFRC-only = EVK alternative.\n"
      "UART console TP: TX P0.20 (pin 10) / RX P0.09 (pin 22, NFC1 - no NFC coil on board). TP set per OD-3:\n"
-     "+3V3, +5V, VBAT, V_PMID, GND, BQ INT, SWD row, UART row, ALRT, LED-data.\n"
+     "+1V8, +5V, VBAT, V_PMID, GND, BQ INT, SWD row, UART row, ALRT, LED-data.\n"
      "DNP v2 (footprints retained): LDC1612 U6 + 14mm coil (ADDR=GND -> 0x2A; INTB -> BUTTON net per OD-11; CLKIN tie\n"
      "GND if internal osc - v2), RV-3028-C7 @0x52 (/INT -> TP, no GPIO steal).\n"
      "NO BEEPER (JP 2026-11-22): BZ1 removed entirely - no footprint, no GPIO. The old note named P0.09,\n"
@@ -884,11 +885,11 @@ NOTES = [
      "nRF P0.24/P0.25 DO NOT EXIST on B402 (spec C1/C2 pin moves). Module USB (pins 21/34/35) unused - NC."),
     (15, 216, 110, 30,
      "BATTERY / POWER TREE (spec 4.8/5): Renata ICP622540PMT 600 mAh 3.7 V LiPo, 3-wire NTC pack, JST-3 user-replaceable\n"
-     "(connector PN TBD-JP, OD-4; pinout per ABX00050 = VBAT/NTC/GND). VSYS is the +3V3 rail (buck default 1.8 V, 300 mA).\n"
+     "(connector PN TBD-JP, OD-4; pinout per ABX00050 = VBAT/NTC/GND). VSYS is the +1V8 rail (buck default 1.8 V, 300 mA).\n"
      "VBAT -> MAX17048 VDD only. V_PMID -> IS31FL3194. Charge 110 mA + system ~25 mA + LED ~23 mA bat-side = 158 mA < ILIM 200 mA.\n"
      "Session ~48 mAh -> ~12.5 sessions (hw doc 7); gauge adds ~3 uA (AD-029). Battery capacity 600 mAh per docs (OD-4 confirm)."),
     (15, 274, 92, 14,
-     "J3 = ARM Cortex Debug 2x5 1.27 mm: 1 VTref(+3V3) 2 SWDIO 3 GND 4 SWDCLK 5 GND 6 SWO 7 KEY-NC 8 TDI-NC 9 GND 10 nRESET(=RESET_N, B402 pin 12 - nothing else on pin 12 except TP).\n"
+     "J3 = ARM Cortex Debug 2x5 1.27 mm: 1 VTref(+1V8) 2 SWDIO 3 GND 4 SWDCLK 5 GND 6 SWO 7 KEY-NC 8 TDI-NC 9 GND 10 nRESET(=RESET_N, B402 pin 12 - nothing else on pin 12 except TP).\n"
      "OD-2: Tag-Connect TC2050 footprint alternative (castellated pads). SWO = B402 pin 16 (optional)."),
     (196, 240, 52, 16,
      "U6 LDC1612 = DNP v2 footprint (unpopulated v1, spec 1/4.6). Coil = 14 mm spiral on CH0 (footprint retained, v2)."),
@@ -922,22 +923,22 @@ NOTES = [
 POWER_ANCHORS = [
     ("VBUS_USB", 30, 35),   # zone A (USB/charger)
     ("VBUS_IN",  42, 40),   # zone A (post-D3)
-    ("+3V3", 204, 32),
+    ("+1V8", 204, 32),
     ("VBAT", 204, 52),
     ("V_PMID", 204, 68),
     ("GND", 30, 134),
-    ("+3V3", 95, 157),      # zone B (gauge/battery)
+    ("+1V8", 95, 157),      # zone B (gauge/battery)
     ("VBAT", 25, 192),
     ("GND", 115, 133),
-    ("+3V3", 200, 180),     # zone C (B402)
+    ("+1V8", 200, 180),     # zone C (B402)
     ("GND", 250, 180),
-    ("+3V3", 405, 38),      # zone D (sensors)
+    ("+1V8", 405, 38),      # zone D (sensors)
     ("GND", 405, 96),
     ("V_PMID", 400, 168),   # zone E (LED/flash)
     ("GND", 405, 230),
-    ("+3V3", 405, 245),
+    ("+1V8", 405, 245),
     ("GND", 230, 258),      # zone F (LDC v2)
-    ("+3V3", 25, 245),      # zone G (SWD)
+    ("+1V8", 25, 245),      # zone G (SWD)
     ("GND", 22, 262),
 ]
 

@@ -58,6 +58,7 @@ P = {
  "U9":  (5.8,  41.4, 0,  (-1.0, -1.0, 1.0, 1.0),     set(), "BMP390"),
  "U12": (17.8, 42.2, 0,  (-0.7, -0.7, 0.7, 0.7), set(), "BMM350, >=10mm to coil zone"),
  "U13": (7.0,  44.4, 0,  (-1.5, -1.5, 1.5, 1.5),     set(), "BME688, vent to top"),
+ "C29": (5.0, 36.6, 0,  (-0.75, -0.35, 0.75, 0.35),   set(), "DNP BME690 decap"),
  "C10": (4.3,  43.4, 0,  (-0.75, -0.35, 0.75, 0.35), set(), ""),
  "C11": (14.3, 41.3, 0,  (-0.75, -0.35, 0.75, 0.35), set(), ""),
  "C12": (15.7, 42.4, 0,  (-0.75, -0.35, 0.75, 0.35), set(), "BHI bank"),
@@ -106,7 +107,7 @@ P = {
 
 ALL_REFS = set("""U11 U10 L2 D2 R15 R16 C24 R14 R13 C20 J5 R11 R12 C17 C18 C19 J4 J1 R7 R8 C16 U3
 C1 C2 C3 C4 C5 C6 L1 R1 R2 R3 R4 R5 R9 R10 U4 C7 R6 J2 J6 R42 U1 U8 C10 C11 C12 C13 U9 C14 U5
-D1 C15 U7 C8 U6 U12 R18 R29 C21 U13 C22 Y1 C23 D5 R41 D6 D7 TP1 TP2 TP3 MH1 MH2 FID1 FID2 J3 C25 C26 C27 C28 D8 D9 R30 R31 R43 R44 U14""".split())
+D1 C15 U7 C8 U6 U12 R18 R29 C21 U13 C22 Y1 C23 D5 R41 D6 D7 TP1 TP2 TP3 MH1 MH2 FID1 FID2 J3 C25 C26 C27 C28 D8 D9 R30 R31 R43 R44  C29U14""".split())
 
 def rect(ref):
     x, y, rot, ext, ex, note = P[ref]
