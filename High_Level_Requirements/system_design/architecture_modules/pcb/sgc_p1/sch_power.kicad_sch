@@ -7954,7 +7954,7 @@
 	)
 	(text_box "CHARGER (spec 4.1/4.7): ISET 1.82k -> ICHG ~110 mA; ILIM 1k -> 200 mA; IPRETERM 4.99k -> 10%; VBATREG default 4.2 V.\nOD-8: /CD -> P0.08 (B402 pin 50, moved from P0.25 - P0.25 does not exist) + 100k PU to V_PMID (ship-mode capable).\nBQ INT -> 100k PU +3V3, NC on MCU (read FAULTS reg, AD-029); /PG TP only. /MR -> J6 pinhole + R42 100k PU (+3V3) (rev A addition JP 2026-11-21: hard power-cycle recovery, USB detached). RESET NC (Nicla P0.18->MR net dropped, C3).\nLS/LDO unused (C4): LSCTRL->GND, VINLS->SYS, LS/LDO 1uF. TS: R_HI (VBUS->TS) + R_LO (TS->GND) + pack NTC - values TBD-JP (OD-4).\ni2c0 pull-ups 100k to +3V3 (Nicla parity; BQ ds suggests 10k - spec chose Nicla parity). USB-IF inrush note OD-14."
 		(exclude_from_sim no)
-		(at 160.02 100.33 0)
+		(at 46.21 144.78 0)
 		(size 132 17.11)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -7972,9 +7972,9 @@
 		)
 		(uuid "1a350e3a-8a04-4749-a913-df7960203702")
 	)
-	(text_box "SGC P1 - ANNA-B402 carrier, 22x55 mm 4-layer (0.8 mm, ENIG) - rev A-WIP - 2026-10-29\nGenerated from sgc_schematic_spec.md v0.1 (92b352e). Every pin/net traceable to the spec;\nTBD-JP items appear as notes only - nothing invented. Regenerate: python3 gen_symbols.py && python3 gen_schematic.py"
+	(text_box "SGC P1 - ANNA-B402 carrier, 22x55 mm 4-layer (0.8 mm, ENIG) - rev A-WIP - 2026-10-29\nGenerated from sgc_schematic_spec.md v0.1 (92b352e). Every pin/net traceable to the spec;\nTBD-JP items appear as notes only - nothing invented. Regen (ONLY after preserve harvest; JP owns text-box moves): python3 gen_symbols.py && python3 preserve_layout.py preserve && python3 gen_schematic.py"
 		(exclude_from_sim no)
-		(at 140 14 0)
+		(at 46.21 144.78 0)
 		(size 165 12)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -7994,7 +7994,7 @@
 	)
 	(text_box "GAUGE (spec 4.2, AD-029): addr 0x36 fixed; VDD(3)=VBAT sense +0.1uF; CELL(2) NC->GND; CTG/QSTRT->GND.\nALRT(5) OD -> 10k PU +3V3 -> P0.21 (B402 pin 26). OD-12: verify MAX17048 VIH vs 1.8 V pull-ups at review."
 		(exclude_from_sim no)
-		(at 181.61 144.78 0)
+		(at 46.21 144.78 0)
 		(size 44 16)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -8012,7 +8012,7 @@
 		)
 		(uuid "6a32c40d-a290-4520-8da5-25c43442b5a2")
 	)
-	(text_box "BATTERY / POWER TREE (spec 4.8/5): Renata ICP622540PMT 600 mAh 3.7 V LiPo, 3-wire NTC pack, JST-3 user-replaceable\n(connector PN TBD-JP, OD-4; pinout per ABX00050 = VBAT/NTC/GND). VSYS is the +3V3 rail (buck default 1.8 V, 300 mA).\nVBAT -> MAX17048 VDD only. V_PMID -> IS31FL3194. Charge 110 mA + system ~25 mA + LED ~23 mA bat-side = 158 mA < ILIM 200 mA.\nSession ~48 mAh -> ~12.5 sessions (hw doc 7); gauge adds ~3 uA (AD-029). Battery capacity 600 mAh per docs (OD-4 confirm)."
+	(text_box "BATTERY / POWER TREE (spec 4.8/5): Renata ICP622540PMT 600 mAh 3.7 V LiPo, 3-wire NTC pack, JST-3 user-replaceable\n(connector PN TBD-JP, OD-4; pinout per ABX00050 = VBAT/NTC/GND). VSYS is the +3V3 rail (buck default 1.8 V, 300 mA).\nVBAT -> MAX17048 VDD only. V_PMID -> IS31FL3194. Charge 110 mA + system ~25 mA + LED ~23 mA bat-side = 158 mA < ILIM 200 mA.\nSession ~48 mAh -> ~12.5 sessions (hw doc 7); gauge adds ~3 uA (AD-029). Battery capacity 600 mAh per docs (OD-4 confirm).\n  +3V3 LDO: U14 TPS7A0233DBVR from V_PMID, always-on (EN->IN), 25 nA IQ - the +3V3 source at POR (added 2026-11-30)."
 		(exclude_from_sim no)
 		(at 46.21 144.78 0)
 		(size 110 19.05)

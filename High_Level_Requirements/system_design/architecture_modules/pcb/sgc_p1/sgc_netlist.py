@@ -737,7 +737,7 @@ PARTS = [
     dict(ref="R18", sym="R", x=372, y=100, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="10k", nets={"1": "+3V3", "2": "M3_SCL"}),  # M3 I2C SCL pull-up (required for I2C mode)
     dict(ref="R29", sym="R", x=372, y=110, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="10k", nets={"1": "+3V3", "2": "M3_SDA"}),  # M3 I2C SDA pull-up (required for I2C mode)
     dict(ref="C21", sym="C", x=400, y=112, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="100n", nets={"1": "+3V3", "2": "GND"}),    # BMM150 decap (G5)
-    dict(ref="R40", sym="R", x=400, y=120, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="0R", nets={"1": "M3_PS", "2": "+3V3"}),       # PS -> VDDIO = I2C mode (Nicla VDDIO)
+    dict(ref="R40", sym="R", x=400, y=120, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="0R", nets={"1": "M3_PS", "2": "+3V3"}),       # PS -> VDDIO = I2C mode - BMM150-era leftover: BMM350 has NO PS pin, R40+M3_PS orphan, candidate for removal (JP 2026-12-01) VDDIO)
 
     # --- G2 BME688 environment T/RH/P/gas: rides BHI260AP M1 SPI, CS = MCSB2 pad 18 ---
     dict(ref="U13", sym="BME690", x=400, y=140, fp="sgc_p1:Bosch_BME688_LGA-8_3x3mm_P0.8mm", dnp=True, nets={

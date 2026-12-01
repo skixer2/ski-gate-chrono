@@ -7952,7 +7952,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text_box "I2C MAP (spec 2):\ni2c0 power bus P0.15/P0.16 (PU 100k -> +3V3): 0x36 MAX17048, 0x53 IS31FL3194, 0x6A BQ25120A.\ni2c1 sensor bus P0.22/P0.23: 0x2A LDC1612 (DNP v2), 0x52 RV-3028-C7 (DNP v2, /INT -> TP)."
+	(text_box "I2C MAP (spec 2):\ni2c0 power bus P0.15/P0.16 (PU 100k -> +3V3): 0x36 MAX17048, 0x53 IS31FL3194, 0x6A BQ25120A.\ni2c1 sensor bus P0.22/P0.23: 0x2A LDC1612 (DNP v2), 0x52 RV-3028-C7 (DNP v2, /INT -> TP). PU: R43/R44 4.7k -> +3V3 (2026-11-30)."
 		(exclude_from_sim no)
 		(at 276.17 111.34 0)
 		(size 68 14.39)

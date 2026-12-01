@@ -7954,7 +7954,7 @@
 	)
 	(text_box "J3 = ARM Cortex Debug 2x5 1.27 mm: 1 VTref(+3V3) 2 SWDIO 3 GND 4 SWDCLK 5 GND 6 SWO 7 KEY-NC 8 TDI-NC 9 GND 10 nRESET(=RESET_N, B402 pin 12 - nothing else on pin 12 except TP).\nOD-2: Tag-Connect TC2050 footprint alternative (castellated pads). SWO = B402 pin 16 (optional)."
 		(exclude_from_sim no)
-		(at 236.93 114.27 0)
+		(at 22.23 16.48 0)
 		(size 92 14)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -7974,7 +7974,7 @@
 	)
 	(text_box "HARD RESET PINHOLE (rev A, JP 2026-11-21): J6 shorts BQ25120A /MR (E1) to GND for >64 ms ->\nthe PMIC restarts its rails = a TRUE power cycle, which is the only thing that clears a\nwedged MCU (SoftDevice/mbed hang); a soft reset cannot. R42 100k pulls /MR high.\nAssumption (JP): USB DETACHED - on VBUS the board stays powered, so this only restarts the PMIC.\nA soft reset button is deliberately NOT added.\nUART CONSOLE: TP1 = TX (P0.20) / TP2 = RX (P0.09) / TP3 = GND, 1.0 mm pads for a pogo probe.\nPOGO JIG: MH1/MH2 1.6 mm NPTH + FID1/FID2 fiducials flank the console pads. Hole pair is ASYMMETRIC on purpose (MH1 17 mm / MH2 13 mm from pad centroid) so a 180-deg flipped jig cannot seat. Pad pitch shown 5.08 mm for legibility; final PCB spacing + hole datum to be set in layout against the printed jig (JP prints it)."
 		(exclude_from_sim no)
-		(at 311.89 30.1523 0)
+		(at 22.23 16.48 0)
 		(size 78 34.6177)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -7992,7 +7992,7 @@
 		)
 		(uuid "5b9c7d37-1067-4274-b98a-253ecd77b575")
 	)
-	(text_box "USB-C: VBUS 10uF bulk at connector; D+/D- NC; shell stitched to GND.\nESD D5 TBD-JP (OD-13: PESD5V0U2UT vs TPD4E05U06)."
+	(text_box "USB-C: VBUS 10uF bulk at connector; D+/D- -> U1 pads 34/35 (ESD D8/D9 SOD-323); shell stitched to GND.\nVBUS_SENSE: R30/R31 divider -> U1 pad 21 (USB option C, 2026-11-30)."
 		(exclude_from_sim no)
 		(at 22.23 16.48 0)
 		(size 40 14)

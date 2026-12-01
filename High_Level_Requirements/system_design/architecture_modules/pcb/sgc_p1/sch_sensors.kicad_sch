@@ -7954,7 +7954,7 @@
 	)
 	(text_box "U6 LDC1612 = DNP v2 footprint (unpopulated v1, spec 1/4.6). Coil = 14 mm spiral on CH0 (footprint retained, v2)."
 		(exclude_from_sim no)
-		(at 83.89 243.81 0)
+		(at 101.93 127.29 0)
 		(size 52 8.92)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -7974,7 +7974,7 @@
 	)
 	(text_box "LED (spec 4.3): U5 VCC/SDB -> V_PMID (OD-17: confirm SDB net on ABX00050 at capture); decap value TBD-JP.\nIS31 OUT1-3 are current sinks - verify SMLP34RGB2W3 common polarity at capture (spec text says anodes to OUTs)."
 		(exclude_from_sim no)
-		(at 104.14 194.31 0)
+		(at 101.93 127.29 0)
 		(size 48 16)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -7994,7 +7994,7 @@
 	)
 	(text_box "H08 ACTIVE (JP 2026-11-22): U12 BMM150 is POPULATED and feeds the BHY260AP rotation-vector\n(9-axis) fusion -> the logged quaternion depends on the magnetometer. NO permanent magnet,\nsteel fastener or magnetic latch near U12. Magnetic connectors REJECTED. Magnetic-base probe\nfixtures (PCBite-type) PROHIBITED on the bench rig. Add a layout keep-out around U12 and keep\nthe pogo/probe hardware non-magnetic. H08 was previously annotated N/A - that was stale."
 		(exclude_from_sim no)
-		(at 245.11 217.17 0)
+		(at 101.93 127.29 0)
 		(size 60 22.35)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -8014,7 +8014,7 @@
 	)
 	(text_box "BHI CLUSTER (spec 4.4): BMP390L/BMM150/BME688 are sub-sensors on BHI M1 master port - exact M1/M2/M3 wiring = COPY\nABX00050 (Nicla) at capture (TBD-JP). BME688 DNP per OD-6 (footprint retained). H-IF SPI 16 MHz (app.overlay) on\nP0.03-05 despite Table 4 low-freq remark - risk R1: drop to 8/4 MHz if RF regressions. RESETN -> P0.13 (moved, C3/OD-7).\nHOSTBOOT(3) -> ANNA.51 (JP GO 2026-11-29, Nicla parity; R13 10k pulldown keeps flash-boot default); VREG(6) NC v1 (decoupling per Bosch ds - TBD-JP, not in spec 6); RESV1-3 NC (do not connect)."
 		(exclude_from_sim no)
-		(at 254 113.03 0)
+		(at 101.93 127.29 0)
 		(size 122 16.84)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -8032,7 +8032,7 @@
 		)
 		(uuid "888ad186-89a6-4e71-b0f5-d6313a22bc59")
 	)
-	(text_box "F41 LED STATUS = TEMPORAL ENCODING (JP 2026-11-22). Rhythm is the PRIMARY cue, colour secondary:\na blinking LED is identifiable in direct sun and at 5 m where a steady hue is not.\n  ARMED      : ORANGE 1 Hz, 50 % duty (500 ms on / 500 ms off)\n  SLEEP      : BLUE 100 ms pulse every 2 s (5 %)\n  advertising: BLUE 0.5 Hz\n  connected  : GREEN slow breathe\n  calib >=2  : GREEN double-flash\n  uncalib    : BLUE slow flow\n  LOGGING    : RED 4 Hz\n  low bat/err: YELLOW 8 Hz\nImplement with a per-state (period, duty) table; reset the pattern phase on state change so a\nmid-off glance cannot be misread as idle. Non-blocking: LED renders via sysworkq, never in ISR."
+	(text_box "F41 LED STATUS = TEMPORAL ENCODING (JP 2026-11-22). Rhythm is the PRIMARY cue, colour secondary:\na blinking LED is identifiable in direct sun and at 5 m where a steady hue is not.\n  ARMED      : ORANGE 1 Hz, 50 % duty (500 ms on / 500 ms off)\n  SLEEP      : BLUE 100 ms pulse every 2 s (0.5 Hz, 5 % duty)\n  advertising: BLUE 0.5 Hz\n  connected  : GREEN slow breathe\n  calib >=2  : GREEN double-flash\n  uncalib    : BLUE slow flow\n  LOGGING    : RED 4 Hz\n  low bat/err: YELLOW 8 Hz\nImplement with a per-state (period, duty) table; reset the pattern phase on state change so a\nmid-off glance cannot be misread as idle. Non-blocking: LED renders via sysworkq, never in ISR."
 		(exclude_from_sim no)
 		(at 101.93 127.29 0)
 		(size 100 30.19)

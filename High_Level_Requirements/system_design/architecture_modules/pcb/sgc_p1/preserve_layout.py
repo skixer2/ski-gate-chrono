@@ -20,6 +20,9 @@ JSON_PATH = os.path.join(HERE, "layout_positions.json")
 SHEETS = ["sch_power.kicad_sch", "sch_mcu.kicad_sch", "sch_sensors.kicad_sch",
           "sch_storage.kicad_sch", "sch_boost_led.kicad_sch", "sch_connectors.kicad_sch"]
 ROOT = "sgc_p1.kicad_sch"
+DQ = chr(34)
+TB_TOKEN = "(text_box " + DQ
+UD_TOKEN = "(uuid " + DQ
 
 def first_field(s, tag):
     i = s.find("(" + tag + " ")
@@ -78,6 +81,24 @@ def harvest():
         if at and size and ni >= 0:
             nm = chunk[ni + 13:chunk.find(chr(34), ni + 13)]
             data["sheets"][nm] = {"at": at, "size": size}
+    for fname in SHEETS:
+        path = os.path.join(HERE, fname)
+        if not os.path.exists(path):
+            continue
+        sheet = fname.replace("sch_", "").replace(".kicad_sch", "")
+        t = open(path, encoding="utf-8").read()
+        k = 0
+        while True:
+            i = t.find(TB_TOKEN, k)
+            if i < 0: break
+            u = t.find(UD_TOKEN, i)
+            if u < 0: k = i + 10; continue
+            uuid = t[u + 6:t.find(DQ, u + 6)]
+            a = t.find("(at ", i, u)
+            at = t[a + 4:t.find(")", a)].strip() if a >= 0 else None
+            if at:
+                data.setdefault("textboxes", {})[sheet + ":" + uuid] = {"at": at}
+            k = u + 10
     json.dump(data, open(JSON_PATH, "w", encoding="utf-8"), indent=1, sort_keys=True)
     print("preserved:", len(data["symbols"]), "symbols,", len(data["sheets"]), "sheet boxes ->", os.path.basename(JSON_PATH))
 
@@ -143,6 +164,40 @@ def apply():
     if changed:
         open(os.path.join(HERE, ROOT), "w", encoding="utf-8").write("(sheet".join(parts))
     print("applied:", fixed, "restored placements")
+    tb = data.get("textboxes", {})
+    if tb:
+        for fname in SHEETS:
+            path = os.path.join(HERE, fname)
+            if not os.path.exists(path):
+                continue
+            sheet = fname.replace("sch_", "").replace(".kicad_sch", "")
+            t = open(path, encoding="utf-8").read()
+            reps = []
+            k = 0
+            while True:
+                i = t.find(TB_TOKEN, k)
+                if i < 0:
+                    break
+                u = t.find(UD_TOKEN, i)
+                if u < 0:
+                    k = i + 10
+                    continue
+                uuid = t[u + 6:t.find(DQ, u + 6)]
+                saved = tb.get(sheet + ":" + uuid)
+                if saved:
+                    a = t.find("(at ", i, u)
+                    if a >= 0:
+                        at_end = t.find(")", a)
+                        cur = t[a + 4:at_end].strip()
+                        if cur != saved["at"]:
+                            reps.append((a + 4, at_end, saved["at"]))
+                k = u + 10
+            if reps:
+                for st, en, val in sorted(reps, reverse=True):
+                    t = t[:st] + val + t[en:]
+                open(path, "w", encoding="utf-8").write(t)
+                print("text boxes re-positioned on", fname)
+
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
