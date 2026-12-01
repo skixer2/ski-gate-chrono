@@ -387,9 +387,34 @@ def main():
     # built from root_uuid, never from root_path alone.
     root_path = "/"
 
-    # ---- notes -> sheet of the nearest part ----
+    # ---- notes: JP text-box layout wins (text_box_layout.json) ----
+    # 2026-12-01: sheet assignment used to be "nearest part" from raw NOTES tuple
+    # coords, and every regen wrote the tuple geometry verbatim - stomping JP's
+    # manual moves/resizes and sending boxes to wrong pages whenever SHEETS
+    # membership changed (R40/C9/U2 removals). Now JP geometry is harvested from
+    # his sheets into text_box_layout.json (text-prefix matched) and applied
+    # verbatim; nearest-part stays only as fallback for brand-new notes.
+    tb_path = os.path.join(HERE, "text_box_layout.json")
+    tb_layout = {}
+    if os.path.exists(tb_path):
+        with open(tb_path, encoding="utf-8") as _f:
+            tb_layout = json.load(_f)
+
+    def _tbkey(t):
+        return t.replace("\\n", " ").replace(chr(10), " ")[:40].strip().lower()
+
+    tb_by_key = {}
+    for _fn, _boxes in tb_layout.items():
+        for _b in _boxes:
+            tb_by_key[_tbkey(_b["match"])] = (_fn, _b)
+
     notes_by_file = {fn: [] for _, fn, _ in SHEETS}
     for (nx, ny, nw, nh, text) in NOTES:
+        _hit = tb_by_key.get(_tbkey(text))
+        if _hit:
+            _fn, _b = _hit
+            notes_by_file[_fn].append((_b["x"], _b["y"], _b["w"], _b["h"], text))
+            continue
         best, bd = None, float("inf")
         for _, fn, refs in SHEETS:
             for r in refs:

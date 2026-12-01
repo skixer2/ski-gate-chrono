@@ -26,15 +26,6 @@
   }
  },
  "symbols": {
-  "boost_led:#PWR13": {
-   "at": "143.51 160.02 0",
-   "fields": {
-    "Reference": "143.51 160.02 0",
-    "Value": "143.51 156.21 0"
-   },
-   "mx": false,
-   "my": false
-  },
   "boost_led:#PWR14": {
    "at": "152.4 160.02 0",
    "fields": {
@@ -54,10 +45,19 @@
    "my": false
   },
   "boost_led:#PWR16": {
-   "at": "132.08 165.1 0",
+   "at": "138.43 165.1 0",
    "fields": {
-    "Reference": "132.08 165.1 0",
-    "Value": "135.128 167.386 0"
+    "Reference": "138.43 165.1 0",
+    "Value": "141.478 167.386 0"
+   },
+   "mx": false,
+   "my": false
+  },
+  "boost_led:#PWR17": {
+   "at": "173.99 165.1 0",
+   "fields": {
+    "Reference": "173.99 165.1 0",
+    "Value": "178.054 168.656 0"
    },
    "mx": false,
    "my": false
@@ -143,15 +143,6 @@
    "mx": false,
    "my": false
   },
-  "connectors:#PWR17": {
-   "at": "214.63 29.21 0",
-   "fields": {
-    "Reference": "214.63 29.21 0",
-    "Value": "214.63 25.4 0"
-   },
-   "mx": false,
-   "my": false
-  },
   "connectors:#PWR18": {
    "at": "161.29 29.21 0",
    "fields": {
@@ -193,6 +184,15 @@
    "fields": {
     "Reference": "223.52 34.29 0",
     "Value": "226.568 36.83 0"
+   },
+   "mx": false,
+   "my": false
+  },
+  "connectors:#PWR23": {
+   "at": "68 25 0",
+   "fields": {
+    "Reference": "68 25 0",
+    "Value": "68 21.19 0"
    },
    "mx": false,
    "my": false
@@ -306,10 +306,10 @@
    "my": false
   },
   "connectors:J4": {
-   "at": "275.59 265.43 0",
+   "at": "281.94 196.85 0",
    "fields": {
-    "Reference": "265.97 258.85 0",
-    "Value": "267.97 273.11 0"
+    "Reference": "272.32 190.27 0",
+    "Value": "274.32 204.53 0"
    },
    "mx": false,
    "my": false
@@ -467,6 +467,15 @@
    "mx": false,
    "my": false
   },
+  "mcu:#PWR08": {
+   "at": "20 25 0",
+   "fields": {
+    "Reference": "20 25 0",
+    "Value": "20 21.19 0"
+   },
+   "mx": false,
+   "my": false
+  },
   "mcu:C23": {
    "at": "166.37 152.4 0",
    "fields": {
@@ -567,10 +576,10 @@
    "my": false
   },
   "power:C26": {
-   "at": "93.98 114.3 0",
+   "at": "142.24 120.65 0",
    "fields": {
-    "Reference": "88.646 114.554 0",
-    "Value": "98.806 116.078 0"
+    "Reference": "136.906 120.904 0",
+    "Value": "147.066 122.428 0"
    },
    "mx": false,
    "my": false
@@ -728,15 +737,6 @@
    "mx": false,
    "my": false
   },
-  "sensors:#PWR08": {
-   "at": "143.51 74.93 0",
-   "fields": {
-    "Reference": "143.51 74.93 0",
-    "Value": "143.51 71.12 0"
-   },
-   "mx": false,
-   "my": false
-  },
   "sensors:#PWR09": {
    "at": "157.48 74.93 0",
    "fields": {
@@ -751,6 +751,15 @@
    "fields": {
     "Reference": "129.54 80.01 0",
     "Value": "132.334 82.804 0"
+   },
+   "mx": false,
+   "my": false
+  },
+  "sensors:#PWR11": {
+   "at": "32 25 0",
+   "fields": {
+    "Reference": "32 25 0",
+    "Value": "32 21.19 0"
    },
    "mx": false,
    "my": false
@@ -837,19 +846,19 @@
    "my": false
   },
   "sensors:C27": {
-   "at": "430 90 0",
+   "at": "325.12 209.55 0",
    "fields": {
-    "Reference": "427.238 85.59 0",
-    "Value": "429.238 95.51 0"
+    "Reference": "328.422 207.452 0",
+    "Value": "331.216 210.058 0"
    },
    "mx": false,
    "my": false
   },
   "sensors:C28": {
-   "at": "430 110 0",
+   "at": "304.8 212.09 0",
    "fields": {
-    "Reference": "427.238 105.59 0",
-    "Value": "429.238 115.51 0"
+    "Reference": "300.228 210.566 0",
+    "Value": "299.212 214.63 0"
    },
    "mx": false,
    "my": false
@@ -980,20 +989,20 @@
    "mx": false,
    "my": false
   },
-  "storage:#PWR11": {
-   "at": "215.9 168.91 0",
-   "fields": {
-    "Reference": "215.9 168.91 0",
-    "Value": "215.9 165.1 0"
-   },
-   "mx": false,
-   "my": false
-  },
   "storage:#PWR12": {
    "at": "169.07 167.64 0",
    "fields": {
     "Reference": "169.07 167.64 0",
-    "Value": "173.482 169.418 0"
+    "Value": "168.91 163.322 0"
+   },
+   "mx": false,
+   "my": false
+  },
+  "storage:#PWR13": {
+   "at": "124.46 137.16 0",
+   "fields": {
+    "Reference": "124.46 137.16 0",
+    "Value": "127.508 139.954 0"
    },
    "mx": false,
    "my": false
@@ -1019,22 +1028,22 @@
  },
  "textboxes": {
   "boost_led:": {
-   "at": "123.19 59.69 0"
+   "at": "123.19 54.61 0"
   },
   "connectors:": {
-   "at": "22.23 16.48 0"
+   "at": "19.05 124.46 0"
   },
   "mcu:": {
-   "at": "276.17 111.34 0"
+   "at": "161.29 69.85 0"
   },
   "power:": {
-   "at": "46.21 144.78 0"
+   "at": "161.29 100.33 0"
   },
   "sensors:": {
-   "at": "101.93 127.29 0"
+   "at": "99.32 142.75 0"
   },
   "storage:": {
-   "at": "167.9 101.19 0"
+   "at": "167.64 97.79 0"
   }
  }
 }

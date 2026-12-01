@@ -13,7 +13,7 @@
 # New refs added in the netlist keep the generator's default position.
 # Refs removed from the netlist keep their saved entry (harmless, ignored).
 # PCB placement is NOT affected by any of this - it comes from PLACEMENT_PLAN.md / placement_check.py.
-import json, sys, os
+import json, re, sys, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JSON_PATH = os.path.join(HERE, "layout_positions.json")
@@ -42,7 +42,43 @@ def field_at(chunk, fname):
         return None
     return chunk[a + 4:chunk.find(")", a)].strip()
 
+TB_RX = re.compile(r'\(text_box\s+"((?:[^"\\]|\\.)*)"')
+
+def harvest_text_boxes():
+    """Update text_box_layout.json from CURRENT sheets - JP's manual box
+    moves/resizes survive the next regen (matched by text prefix, same key
+    gen_schematic.py uses to re-apply geometry). 2026-12-01."""
+    layout = {}
+    for fname in SHEETS:
+        path = os.path.join(HERE, fname)
+        if not os.path.exists(path):
+            continue
+        t = open(path, encoding="utf-8").read()
+        boxes = []
+        for m in TB_RX.finditer(t):
+            i = m.start(); depth = 0; j = i
+            while j < len(t):
+                if t[j] == "(": depth += 1
+                elif t[j] == ")":
+                    depth -= 1
+                    if depth == 0: break
+                j += 1
+            blk = t[i:j+1]
+            ma = re.search(r"\(at\s+([\d.-]+)\s+([\d.-]+)", blk)
+            ms = re.search(r"\(size\s+([\d.-]+)\s+([\d.-]+)", blk)
+            if not (ma and ms):
+                continue
+            boxes.append({"match": m.group(1)[:60], "x": float(ma.group(1)), "y": float(ma.group(2)),
+                          "w": float(ms.group(1)), "h": float(ms.group(2))})
+        if boxes:
+            layout[fname] = boxes
+    out = os.path.join(HERE, "text_box_layout.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(layout, f, indent=1, ensure_ascii=False)
+    print("text boxes:", sum(len(v) for v in layout.values()), "in", len(layout), "sheets ->", os.path.basename(out))
+
 def harvest():
+    harvest_text_boxes()
     data = {"symbols": {}, "sheets": {}}
     for fname in SHEETS:
         path = os.path.join(HERE, fname)
