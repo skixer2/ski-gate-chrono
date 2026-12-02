@@ -1,0 +1,29 @@
+name: SGC tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  host-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Store-layout founding suite (host C)
+        run: |
+          cd High_Level_Requirements/system_design/architecture_modules/module_design/implementation/Firmware_Zephyr/apps/03_pull_proto
+          sh run_host_tests.sh
+
+  cloud-api-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install sgc_api
+        working-directory: High_Level_Requirements/system_design/architecture_modules/module_design/implementation/sgc_api
+        run: pip install -e .
+      - name: Pytest (fresh migrated DB per test)
+        working-directory: High_Level_Requirements/system_design/architecture_modules/module_design/implementation/sgc_api
+        run: pytest tests -q
