@@ -24,7 +24,7 @@ jobs:
           python-version: "3.12"
       - name: Install sgc_api
         working-directory: High_Level_Requirements/system_design/architecture_modules/module_design/implementation/sgc_api
-        run: pip install -e ".[test]"
+        run: pip install -e ".[dev]"
       - name: Pytest (fresh migrated DB per test)
         working-directory: High_Level_Requirements/system_design/architecture_modules/module_design/implementation/sgc_api
         run: pytest tests -q
