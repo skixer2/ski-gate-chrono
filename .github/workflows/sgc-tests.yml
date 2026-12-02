@@ -3,6 +3,7 @@ name: SGC tests
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   host-unit-tests:
