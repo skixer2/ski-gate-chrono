@@ -126,7 +126,7 @@ class SheetCtx:
         s.instances = [SymbolProjectInstance(name=PROJECT,
                        paths=[SymbolProjectPath(sheetInstancePath=root_path, reference=ref, unit=1)])]
         self.symbols.append(s)
-        self.parts_layout[ref] = {"sym": s, "props": s.properties, "at": (at[0], at[1]),
+        self.parts_layout[ref] = {"sym": s, "props": s.properties, "at": (at[0], at[1]), "net": net,
                                   "wires": [], "labels": [], "ncs": [],
                                   "prop_offsets": [(pp.position.X - at[0], pp.position.Y - at[1]) for pp in s.properties]}
 
@@ -187,7 +187,7 @@ class SheetCtx:
 
     def emit_power_anchors(self, nets, root_path, x_off=0.0):
         """One anchor per power net used on this sheet, left margin column."""
-        rails = [n for n in nets if n != "GND"]
+        rails = sorted(n for n in nets if n != "GND")  # set iteration is hash-randomized: unsorted = rail/position swaps between runs (2026-12-02 incident)
         y = 25.0
         for n in rails:
             self.power_sym(n, (18.0 + x_off, y), root_path)
@@ -268,7 +268,13 @@ def apply_saved_positions(ctx, sheet_key, saved):
     catch any label/pin mismatch)."""
     moved = 0
     for ref, rec in ctx.parts_layout.items():
-        sv = saved["symbols"].get(sheet_key + ":" + ref)
+        sv = None
+        if ref.startswith("#PWR") and rec.get("net"):
+            # Rail-keyed FIRST: #PWR numbering depends on emission order; JP's
+            # saved positions must follow the RAIL, never the volatile ref number.
+            sv = saved["symbols"].get("%s:PWR:%s" % (sheet_key, rec["net"]))
+        if sv is None:
+            sv = saved["symbols"].get(sheet_key + ":" + ref)
         if not sv:
             continue
         flds = sv.get("fields") or {}

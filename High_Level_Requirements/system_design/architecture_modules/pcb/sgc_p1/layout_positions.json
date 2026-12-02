@@ -107,6 +107,26 @@
    "mx": false,
    "my": false
   },
+  "boost_led:PWR:+1V8": {
+   "at": "140.97 160.02 0",
+   "mx": false,
+   "my": false
+  },
+  "boost_led:PWR:+5V": {
+   "at": "162.56 160.02 0",
+   "mx": false,
+   "my": false
+  },
+  "boost_led:PWR:GND": {
+   "at": "173.99 165.1 0",
+   "mx": false,
+   "my": false
+  },
+  "boost_led:PWR:VBAT": {
+   "at": "152.4 160.02 0",
+   "mx": false,
+   "my": false
+  },
   "boost_led:R11": {
    "at": "186.69 128.27 0",
    "fields": {
@@ -350,6 +370,36 @@
    "mx": false,
    "my": false
   },
+  "connectors:PWR:+1V8": {
+   "at": "172.72 29.21 0",
+   "mx": false,
+   "my": false
+  },
+  "connectors:PWR:+5V": {
+   "at": "182.88 29.21 0",
+   "mx": false,
+   "my": false
+  },
+  "connectors:PWR:GND": {
+   "at": "68 25 0",
+   "mx": false,
+   "my": false
+  },
+  "connectors:PWR:VBAT": {
+   "at": "199.39 27.94 0",
+   "mx": false,
+   "my": false
+  },
+  "connectors:PWR:VBUS_IN": {
+   "at": "223.52 34.29 0",
+   "mx": false,
+   "my": false
+  },
+  "connectors:PWR:VBUS_USB": {
+   "at": "161.29 29.21 0",
+   "mx": false,
+   "my": false
+  },
   "connectors:R15": {
    "at": "71.12 157.48 0",
    "fields": {
@@ -482,6 +532,21 @@
     "Reference": "163.608 147.99 0",
     "Value": "171.45 152.654 0"
    },
+   "mx": false,
+   "my": false
+  },
+  "mcu:PWR:+1V8": {
+   "at": "185.42 113.03 0",
+   "mx": false,
+   "my": false
+  },
+  "mcu:PWR:GND": {
+   "at": "20 25 0",
+   "mx": false,
+   "my": false
+  },
+  "mcu:PWR:VBUS_USB": {
+   "at": "184.15 99.06 0",
    "mx": false,
    "my": false
   },
@@ -635,6 +700,31 @@
     "Reference": "168.148 68.072 0",
     "Value": "173.99 67.564 0"
    },
+   "mx": false,
+   "my": false
+  },
+  "power:PWR:+1V8": {
+   "at": "93.98 43.18 0",
+   "mx": false,
+   "my": false
+  },
+  "power:PWR:GND": {
+   "at": "111.76 48.26 0",
+   "mx": false,
+   "my": false
+  },
+  "power:PWR:VBAT": {
+   "at": "68.58 43.18 0",
+   "mx": false,
+   "my": false
+  },
+  "power:PWR:VBUS_IN": {
+   "at": "80.01 43.18 0",
+   "mx": false,
+   "my": false
+  },
+  "power:PWR:V_PMID": {
+   "at": "102.87 43.18 0",
    "mx": false,
    "my": false
   },
@@ -881,6 +971,21 @@
    "mx": false,
    "my": false
   },
+  "sensors:PWR:+1V8": {
+   "at": "138.43 74.93 0",
+   "mx": false,
+   "my": false
+  },
+  "sensors:PWR:GND": {
+   "at": "168.91 80.01 0",
+   "mx": false,
+   "my": false
+  },
+  "sensors:PWR:V_PMID": {
+   "at": "157.48 74.93 0",
+   "mx": false,
+   "my": false
+  },
   "sensors:R13": {
    "at": "241.3 46.99 0",
    "fields": {
@@ -1013,6 +1118,16 @@
     "Reference": "214.408 145.45 0",
     "Value": "223.52 149.86 0"
    },
+   "mx": false,
+   "my": false
+  },
+  "storage:PWR:+1V8": {
+   "at": "169.07 167.64 0",
+   "mx": false,
+   "my": false
+  },
+  "storage:PWR:GND": {
+   "at": "180.34 172.72 0",
    "mx": false,
    "my": false
   },

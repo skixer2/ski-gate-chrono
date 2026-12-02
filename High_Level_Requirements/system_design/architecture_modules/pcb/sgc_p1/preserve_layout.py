@@ -102,6 +102,12 @@ def harvest():
             mx = "(mirror x" in head
             my = "(mirror y" in head
             data["symbols"][sheet + ":" + ref] = {"at": at, "mx": mx, "my": my}
+            if ref.startswith("#PWR"):
+                li = head.find('(lib_id "')
+                if li >= 0:
+                    rail = head[li + 9:head.find(chr(34), li + 9)].split(":")[-1]
+                    # stable rail key: survives #PWR renumbering between generator runs
+                    data["symbols"][sheet + ":PWR:" + rail] = {"at": at, "mx": mx, "my": my}
             flds = {}
             for fname in ("Reference", "Value"):
                 fa = field_at(chunk, fname)
