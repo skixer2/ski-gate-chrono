@@ -5147,5 +5147,8 @@
 	)
 	)
 	)
+	(zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (uuid "20af2a00-a939-52f1-9fbd-a3aa0e7765b2") (hatch edge 0.508) (connect_pads (clearance 0)) (min_thickness 0.254) (keepout (tracks not_allowed) (vias not_allowed) (copperpour allowed) (footprints not_allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 145.16 62.87) (xy 147.16 62.87) (xy 147.16 58.46) (xy 145.16 58.46))))
+	(zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (uuid "e438913b-56a5-5338-9b13-b81530b4752c") (hatch edge 0.508) (connect_pads (clearance 0)) (min_thickness 0.254) (keepout (tracks not_allowed) (vias not_allowed) (copperpour not_allowed) (footprints not_allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 143.66 62.87) (xy 144.16 62.87) (xy 144.16 58.46) (xy 143.66 58.46))))
+	(zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (uuid "0b6eab47-e9e5-5014-bc81-a68b835939c5") (hatch edge 0.508) (connect_pads (clearance 0)) (min_thickness 0.254) (keepout (tracks not_allowed) (vias not_allowed) (copperpour not_allowed) (footprints not_allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 143.56 63.41) (xy 146.86 63.41) (xy 146.86 62.87) (xy 143.56 62.87))))
 (embedded_fonts no)
 )

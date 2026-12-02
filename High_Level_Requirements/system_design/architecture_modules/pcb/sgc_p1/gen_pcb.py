@@ -62,6 +62,34 @@ def line_delta(st):
                 d -= 1
     return d
 
+# ANNA-B402 antenna reference design keepouts (UBX-21000517 App.B.1, Figs 33-34, corner design).
+# Local frame: pads ring at +-2.84; antenna edge = pins 1-6 side (local -x); pin 1 corner (-2.84, -2.84).
+# Top-GND profile from edge: copper 0-2.0 mm (counterpoise); VOID 0.5 mm slit at 3.0-3.5 mm; GND beyond 3.5 mm.
+# Corner slit: 0.66 mm wide x 3.6 mm long, hugging the pin-1-side edge line (local y = -2.84).
+ANT_ZONES = [
+    ("zone:U1cp",    (-4.84, -2.57, -2.84,  1.84), True),   # counterpoise band: GND pour allowed, no tracks/vias/footprints
+    ("zone:U1slit",  (-6.34, -2.57, -5.84,  1.84), False),  # 0.5 mm void slit (3.0-3.5 mm from antenna edge)
+    ("zone:U1slitV", (-6.44, -3.11, -3.14, -2.57), False),  # corner slit 0.66 x 3.6 mm along pin-1 edge
+]
+
+def emit_zones():
+    if "U1" not in P:
+        return []
+    bx, by, rot = P["U1"][0], P["U1"][1], P["U1"][2]
+    assert rot == 0, "ANT keepout zones assume U1 rot 0, got %r" % (rot,)
+    out = []
+    for name, (x0, y0, x1, y1), pour_ok in ANT_ZONES:
+        keep = "(keepout (tracks not_allowed) (vias not_allowed) (copperpour %s) (footprints %s))" % (
+            "allowed" if pour_ok else "not_allowed", "not_allowed")
+        pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        poly = " ".join("(xy %g %g)" % (OFF_X + bx + px, OFF_Y + (H - by) - py) for px, py in pts)
+        out.append((TB + "(zone (net 0) (net_name %s) (layers %sF.Cu%s %sIn1.Cu%s %sIn2.Cu%s %sB.Cu%s) (uuid %s%s%s) (hatch edge 0.508) (connect_pads (clearance 0)) (min_thickness 0.254) %s (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts %s)))") % (
+            Q + Q,
+            Q, Q, Q, Q, Q, Q, Q, Q,
+            Q, det_uuid(name), Q,
+            keep, poly))
+    return out
+
 def emit_footprint(ref, part, spec, net_idx):
     fp = part.get("fp") or spec.get("fp") or ""
     assert fp.startswith("sgc_p1:"), "ref %s: footprint %r is not project-local" % (ref, fp)
@@ -248,6 +276,7 @@ def main():
         out.append(block)
         if un:
             total_un[ref] = un
+    out.extend(emit_zones())
     out.append("(embedded_fonts no)")
     out.append(")")
     path = os.path.join(HERE, "sgc_p1.kicad_pcb")

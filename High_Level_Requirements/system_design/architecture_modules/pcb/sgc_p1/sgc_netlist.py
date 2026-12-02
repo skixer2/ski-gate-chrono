@@ -831,9 +831,9 @@ NOTES = [
      "GAUGE (spec 4.2, AD-029): addr 0x36 fixed; VDD(3)=VBAT sense +0.1uF; CELL(2) NC->GND; CTG/QSTRT->GND.\n"
      "ALRT(5) OD -> 10k PU +1V8 -> P0.21 (B402 pin 26). OD-12 RESOLVED (DS check): VDD 2.5-4.5 V -> on VBAT; VIH 1.4 V fixed -> 1.8 V bus OK; SDA/SCL/ALRT open-drain -> R6 10k PU +1V8 safe."),
     (160, 72, 132, 17,
-     "ANTENNA KEEPOUT (SIM UBX-21000517 App.B p.70): no traces/vias in ANY layer in the antenna strip clearance area.\n"
-     "Internal antenna: ANT_INT(5)-ANT(6) bridge. Corner placement -> ANT_PCB(1) = GND pattern, ANT_GND1/2 (2,3) NC.\n"
-     "Stackup must be checked vs u-blox reference (certification). Keep U8/IS31 clear of antenna strip (IS31 ds EMI note)."),
+     "ANTENNA KEEPOUT (SIM UBX-21000517 App.B.1 Figs 33-34, corner design): zones DRAWN on PCB (all 4 Cu layers).\n"
+     "Profile from antenna edge (pads 1-6 side, faces board-left, x < 8.16): GND pour OK 0-2.0 mm; VOID slit 0.5 mm at 3.0-3.5 mm; GND resumes 3.5 mm+. Corner slit 0.66 x 3.6 mm along pad-1 edge.\n"
+     "No tracks/vias/footprints in zones. ANT_INT(5)-ANT(6) bridge; ANT_PCB(1) = GND pattern; ANT_GND1/2 (2,3) NC. Caps approach from module right (x > 14.3) or below (y < 47.9)."),
     (240, 185, 68, 24,
      "I2C MAP (spec 2):\n"
      "i2c0 power bus P0.15/P0.16 (PU 100k -> +1V8): 0x36 MAX17048, 0x53 IS31FL3194, 0x6A BQ25120A.\n"

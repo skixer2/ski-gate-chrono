@@ -1,11 +1,18 @@
 {
  "sch_power.kicad_sch": [
   {
+   "match": "GAUGE (spec 4.2, AD-029): addr 0x36 fixed; VDD(3)=VBAT sense",
+   "x": 184.15,
+   "y": 139.7,
+   "w": 44.0,
+   "h": 20.8499
+  },
+  {
    "match": "ANTENNA KEEPOUT (SIM UBX-21000517 App.B p.70): no traces/via",
    "x": 139.78,
    "y": 233.19,
    "w": 132.0,
-   "h": 17.0
+   "h": 9.38
   },
   {
    "match": "CHARGER (spec 4.1/4.7): ISET 1.82k -> ICHG ~110 mA; ILIM 1k ",
@@ -13,13 +20,6 @@
    "y": 100.33,
    "w": 132.0,
    "h": 17.78
-  },
-  {
-   "match": "GAUGE (spec 4.2, AD-029): addr 0x36 fixed; VDD(3)=VBAT sense",
-   "x": 184.15,
-   "y": 139.7,
-   "w": 44.0,
-   "h": 20.8499
   }
  ],
  "sch_mcu.kicad_sch": [
@@ -40,13 +40,6 @@
  ],
  "sch_sensors.kicad_sch": [
   {
-   "match": "LED (spec 4.3): U5 VCC/SDB -> V_PMID (OD-17: confirm SDB net",
-   "x": 99.32,
-   "y": 142.75,
-   "w": 48.0,
-   "h": 16.0
-  },
-  {
    "match": "F41 LED STATUS = TEMPORAL ENCODING (JP 2026-11-22). Rhythm i",
    "x": 78.74,
    "y": 196.85,
@@ -54,11 +47,18 @@
    "h": 34.0
   },
   {
-   "match": "BHI CLUSTER (spec 4.4): BMP390L/BMM150/BME688 are sub-sensor",
-   "x": 282.0,
-   "y": 100.0,
+   "match": "BHI CLUSTER (spec 4.4): BMP390L/BMM350/BME690 are sub-sensor",
+   "x": 233.6,
+   "y": 112.62,
    "w": 122.0,
    "h": 22.0
+  },
+  {
+   "match": "LED (spec 4.3): U5 VCC/SDB -> V_PMID (OD-17: confirm SDB net",
+   "x": 99.32,
+   "y": 142.75,
+   "w": 48.0,
+   "h": 16.0
   },
   {
    "match": "U6 LDC1612 = DNP v2 footprint (unpopulated v1, spec 1/4.6). ",
@@ -79,7 +79,7 @@
  ],
  "sch_boost_led.kicad_sch": [
   {
-   "match": "H08 ACTIVE (JP 2026-11-22): U12 BMM150 is POPULATED and feed",
+   "match": "H08 ACTIVE (JP 2026-11-22): U12 BMM350 is POPULATED and feed",
    "x": 196.0,
    "y": 240.0,
    "w": 60.0,
@@ -95,18 +95,18 @@
  ],
  "sch_connectors.kicad_sch": [
   {
-   "match": "USB-C: VBUS 10uF bulk at connector; D+/D- NC; shell stitched",
-   "x": 66.04,
-   "y": 80.01,
-   "w": 40.0,
-   "h": 14.0
-  },
-  {
    "match": "HARD RESET PINHOLE (rev A, JP 2026-11-21): J6 shorts BQ25120",
    "x": 311.89,
    "y": 31.4223,
    "w": 78.0,
    "h": 34.6177
+  },
+  {
+   "match": "J3 = ARM Cortex Debug 2x5 1.27 mm: 1 VTref(+1V8) 2 SWDIO 3 G",
+   "x": 231.14,
+   "y": 115.57,
+   "w": 92.0,
+   "h": 14.0
   },
   {
    "match": "BATTERY / POWER TREE (spec 4.8/5): Renata ICP622540PMT 600 m",
@@ -116,10 +116,10 @@
    "h": 19.05
   },
   {
-   "match": "J3 = ARM Cortex Debug 2x5 1.27 mm: 1 VTref(+1V8) 2 SWDIO 3 G",
-   "x": 231.14,
-   "y": 115.57,
-   "w": 92.0,
+   "match": "USB-C: VBUS 10uF bulk at connector; D+/D- NC; shell stitched",
+   "x": 66.04,
+   "y": 80.01,
+   "w": 40.0,
    "h": 14.0
   }
  ]
