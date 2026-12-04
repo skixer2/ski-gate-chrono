@@ -10640,7 +10640,7 @@
 				)
 			)
 		)
-		(property "Value" "JST-3 battery (PN TBD-JP, OD-4)"
+		(property "Value" "SM03B-SRSS-TB"
 			(at 35 172.12 0)
 			(show_name no)
 			(do_not_autoplace no)
