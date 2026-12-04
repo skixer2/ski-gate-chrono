@@ -446,7 +446,7 @@ SYMBOL_PINS = {
         ],
     ),
     "JST-BAT-3": dict(
-        prefix="J", value="JST-3 battery (PN TBD-JP, OD-4)",
+        prefix="J", value="SM03B-SRSS-TB battery (PN confirmed JP 2026-12-04, side entry)",
         fp="", ds="",
         desc="Battery connector VBAT/GND/NTC (3-wire pack, per ABX00050 pinout); PN per OD-4",
         hw=5.08,
@@ -605,7 +605,7 @@ PARTS = [
         "6": "GND", "7": "I2C0_SCL", "8": "I2C0_SDA", "EP": "GND"}),
     dict(ref="C7", sym="C", x=95, y=140, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="0.1uF", nets={"1": "VBAT", "2": "GND"}),   # gauge VDD bypass
     dict(ref="R6", sym="R", x=84, y=164, fp="sgc_p1:R_0402_1005Metric",  dnp=False, value="10k",    nets={"1": "+1V8", "2": "GAUGE_ALRT"}), # /ALRT PU
-    dict(ref="J2", sym="JST-BAT-3", x=35, y=200, fp="sgc_p1:JST_ACH_BM03B-ACHSS-GAN-ETF_1x03-1MP_P1.20mm_Vertical", dnp=False, nets={
+    dict(ref="J2", sym="JST-BAT-3", x=35, y=200, fp="sgc_p1:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal", dnp=False, nets={
         "1": "VBAT", "2": "TS_NTC", "3": "GND"}),
 
     # --- Rev A addition (JP 2026-11-21): hard power-cycle pinhole -------------
