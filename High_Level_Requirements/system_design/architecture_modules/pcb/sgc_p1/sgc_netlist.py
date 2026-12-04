@@ -557,10 +557,6 @@ E = ""  # empty footprint (custom, see README)
 PARTS = [
 
     # --- V2 LED STRIP RESERVE (JP 2026-10-31 b): all DNP v1 ---
-    dict(ref="U11", sym="TXS0102", x=198, y=258, dnp=True, nets={ "1": "NC", "2": "GND", "3": "+1V8", "4": "NC", "5": "SK6812_DATA", "6": "+1V8", "7": "+5V", "8": "LED_DIN_5V" }),
-    dict(ref="U10", sym="MT3608", x=238, y=258, dnp=True, nets={"1": "BOOST_SW", "2": "GND", "3": "BOOST_FB", "4": "BOOST_EN", "5": "VBAT"}),
-    dict(ref="L2", sym="L", x=270, y=258, fp="sgc_p1:L_0805_2012Metric", dnp=True, value="4.7uH 2A", nets={"1": "BOOST_SW", "2": "VBAT"}),  # 2026-11-03: L2 belongs VBAT->SW (was on the diode slot - spec bug)
-    dict(ref="D2", sym="D_SCHOTTKY", x=272, y=240, dnp=True, fp="sgc_p1:D_SMA", value="SS34 (TBD-JP)", nets={"1": "+5V", "2": "BOOST_SW"}),
     dict(ref="R15", sym="R", x=190, y=62, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="24k 1%", nets={"1": "VBUS_USB", "2": "TS_NTC"}),  # TS R_HI (DS solve 2026-11-08: cold 0C at 39.95% vs V_COLD 39.8%)
     dict(ref="R16", sym="R", x=190, y=72, fp="sgc_p1:R_0402_1005Metric", dnp=False, value="36k 1%", nets={"1": "TS_NTC", "2": "GND"}),  # TS R_LO (hot 45C at 15.1% vs V_HOT 15.0%)
     dict(ref="C24", sym="C", x=232, y=118, fp="sgc_p1:C_0402_1005Metric", dnp=False, value="1uF", nets={"1": "+1V8", "2": "GND"}),  # U1 VCC local (DS pass-2: Nicla C17 parity + u-blox SIM VCC caps mandate)
@@ -569,12 +565,7 @@ PARTS = [
         dict(ref="R13", sym="R", x=287.02, y=40.64, dnp=False, fp="sgc_p1:R_0402_1005Metric", value="10k 1%", nets={"1": "HOSTBOOT", "2": "GND"}),
     dict(ref="C20", sym="C", x=287.02, y=50.8, dnp=False, fp="sgc_p1:C_0402_1005Metric", value="220n", nets={"1": "VREG", "2": "GND"}),
     dict(ref="J5", sym="CON-2", x=109.22, y=246.38, dnp=False, fp="sgc_p1:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal", value="JST-SH-2 piezo (TBD-JP)", nets={"1": "BUTTON_RAW", "2": "GND"}),  # 2026-11-03: boost rectifier added
-    dict(ref="R11", sym="R", x=190, y=276, fp="sgc_p1:R_0402_1005Metric", dnp=True, value="75k 1%", nets={"1": "+5V", "2": "BOOST_FB"}),
-    dict(ref="R12", sym="R", x=206, y=276, fp="sgc_p1:R_0402_1005Metric", dnp=True, value="10k 1%", nets={"1": "BOOST_FB", "2": "GND"}),
-    dict(ref="C17", sym="C", x=222, y=276, fp="sgc_p1:C_0603_1608Metric", dnp=True, value="10uF", nets={"1": "VBAT", "2": "GND"}),
-    dict(ref="C18", sym="C", x=238, y=276, fp="sgc_p1:C_0805_2012Metric", dnp=True, value="22uF", nets={"1": "+5V", "2": "GND"}),
-    dict(ref="C19", sym="C", x=254, y=276, fp="sgc_p1:C_0402_1005Metric", dnp=True, value="22pF", nets={"1": "+5V", "2": "BOOST_FB"}),
-    dict(ref="J4", sym="CON-3", x=278, y=276, dnp=True, nets={"1": "+5V", "2": "LED_DIN_5V", "3": "GND"}),
+    # LED strip chain (U10 MT3608 boost, U11 TXS0102, L2, D2, R11/R12/C17/C18/C19, J4 CON-3) REMOVED from v1 - JP dietrofront 2026-12-04, deferred to board v2
     # --- USB-C + CC resistors + bulk cap (left edge, top) ---
     dict(ref="J1",  sym="USB4085",    x=52,  y=55,  fp="sgc_p1:USB_C_Receptacle_GCT_USB4085", dnp=False, nets={
         "A1": "GND", "A4": "VBUS_USB", "A5": "CC1", "A6": "USB_DP", "A7": "USB_DM", "A8": "NC",
@@ -641,10 +632,10 @@ PARTS = [
         "26": "GAUGE_ALRT", "27": "CS_BHI",
         "28": "UWB_PWR", "29": "UWB_CS", "30": "USER_SPI_MISO", "31": "USER_SPI_MOSI",
         "32": "NC", "33": "CS_FLASH", "34": "USB_DP", "35": "USB_DM",
-        "36": "I2C0_SCL", "37": "I2C1_SDA", "38": "SK6812_DATA", "39": "I2C1_SCL",
+        "36": "I2C0_SCL", "37": "I2C1_SDA", "38": "NC", "39": "I2C1_SCL",  # 38 was SK6812_DATA (LED strip v2 - removed v1)
         "40": "I2C0_SDA", "41": "SWDCLK", "42": "SWDIO",
         "43": "GND", "44": "GND", "45": "GND", "46": "GND",
-        "47": "NC", "48": "NC", "49": "BOOST_EN", "50": "BQ_CD", "51": "HOSTBOOT",  # Nicla parity: force BHI boot-from-host (JP GO 2026-11-29)
+        "47": "NC", "48": "NC", "49": "NC", "50": "BQ_CD", "51": "HOSTBOOT",  # 49 was BOOST_EN (LED strip v2 - removed v1); Nicla parity: force BHI boot-from-host (JP GO 2026-11-29)
         "52": "BHI_RESET",
         "53": "GND", "54": "GND", "55": "GND", "56": "GND"}),
 
@@ -791,10 +782,9 @@ SHEETS = [
       "C10","C11","C12","C13","C14","C15","C20","C21","C22","C27","C28","C29", "R43", "R44"]),
     ("Storage: data flash (SPI2)",                 "sch_storage.kicad_sch",
      ["U7","C8"]),
-    ("5V boost + LED strip reserve (v2 DNP)",      "sch_boost_led.kicad_sch",
-     ["U10","U11","L2","D2","R11","R12","C17","C18","C19"]),
+    ("LED strip reserve (removed v1, deferred v2)", "sch_boost_led.kicad_sch", []),
     ("Connectors: USB-C / battery / piezo / SWD",  "sch_connectors.kicad_sch",
-     ["J1","J2","J3","J5","J4","J6","R42","TP1","TP2","TP3","MH1","MH2","FID1","FID2","R7","R8","C16","D5","R41","D6","D7",
+     ["J1","J2","J3","J5","J6","R42","TP1","TP2","TP3","MH1","MH2","FID1","FID2","R7","R8","C16","D5","R41","D6","D7",
       "R15","R16","C24","D8","D9","R30","R31"]),
 ]
 
@@ -850,10 +840,8 @@ NOTES = [
      "FLASH: U7 = RawRunStore 8 MB (flash layout per hardware doc). 2026-12-01: U2 BHI FW flash purged (flash consolidation, single flash = U7).\nWP#/HOLD# NC -> internal PU (Macronix Note 1).\nU7 decap 100n = Nicla parity (spec 6). v2 WARNING: U6 LDC1612 VDD DS min 2.7V > +1V8 rail - rail rework required before any v2 repopulation."),
     (125, 185, 105, 46,
      "PERIPHERALS / v2 DNP (spec 2/4.3/4.6/4.8):\n"
-     "SK6812-mini x5 strip: DIN <- P0.19 (B402 pin 38) through dual-supply level translator (VCCA +1V8 / VCCB +5V,\n"
-     "TXB0102/TXS0102-class - part TBD-JP, OD-9). Strip supply +5V from MT3608 boost (EN -> P0.17 = B402 pin 49, moved\n"
-     "from P0.24 - does not exist; OD-9b: keep P0.19 vs move to full-drive GPIO - decide after R2 bench).\n"
-     "Boost BOM (hw doc 7.3): L 4.7uH/2A, Cin 10uF, Cout 22uF, Rfb 75k/10k, Cff 22pF. NOT drawn - capture at layout.\n"
+     "LED strip chain (SK6812 x5 + MT3608 boost + TXS0102 shifter + J4 CON-3) REMOVED from v1 - JP dietrofront\n"
+     "2026-12-04, deferred to board v2. Single LED = D1 + IS31FL3194 only. ANNA pin 38 (P0.19) + pin 49 reserved.\n"
      "32k: Y1 SIT1532AI (OD-10 default FIT) -> XL1 (pin 17); XL2 (18) -> GND; Y1 decap TBD-JP. LFRC-only = EVK alternative.\n"
      "UART console TP: TX P0.20 (pin 10) / RX P0.09 (pin 22, NFC1 - no NFC coil on board). TP set per OD-3:\n"
      "+1V8, +5V, VBAT, V_PMID, GND, BQ INT, SWD row, UART row, ALRT, LED-data.\n"

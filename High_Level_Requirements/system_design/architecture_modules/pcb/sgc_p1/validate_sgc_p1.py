@@ -278,7 +278,7 @@ def main():
                    "U1": "ANNA-B402", "U3": "BQ25120A", "U4": "MAX17048", "U5": "IS31FL3194",
                    "U6": "LDC1612", "U8": "BHI260AP", "U9": "BMP390", "U7": "MX25R6435F",
                    }
-    expected_j = {"J1": "USB4085", "J2": "JST-BAT-3", "J3": "SWD-2X5", "J4": "CON-3", "J5": "CON-2"}
+    expected_j = {"J1": "USB4085", "J2": "JST-BAT-3", "J3": "SWD-2X5", "J5": "CON-2", "J6": "PINHOLE-2"}  # J4 LED strip removed v1 (JP dietrofront 2026-12-04, v2 reserve)
     for ref, symname in expected_ic.items():
         if ref not in placed or placed[ref]["sym"] != symname:
             err(f"census: {ref} ({symname}) missing/mismatched")
@@ -296,7 +296,7 @@ def main():
     if (n_c, n_r, n_l, n_d) != (exp_c, exp_r, exp_l, exp_d):
         err(f"census: passives C/R/L/D placed = {n_c}/{n_r}/{n_l}/{n_d}, data says {exp_c}/{exp_r}/{exp_l}/{exp_d}")
     # datasheet pin counts
-    expected_pins = {"ANNA-B402": 56, "BQ25120A": 25, "MAX17048": 9, "IS31FL3194": 8, "LDC1612": 12, "BHI260AP": 44, "BMP390": 10, "MX25R6435F": 8, "MX25R1635F": 8, "USB4085": 20, "MT3608": 5, "TXS0102": 8, "SK6812": 4, "CON-3": 3, "JST-BAT-3": 3, "SWD-2X5": 10, "D_SCHOTTKY": 2, "BME690": 8, "BMM350": 9, "TPS7A02": 5, "SIT1532": 4}
+    expected_pins = {"ANNA-B402": 56, "BQ25120A": 25, "MAX17048": 9, "IS31FL3194": 8, "LDC1612": 12, "BHI260AP": 44, "BMP390": 10, "MX25R6435F": 8, "MX25R1635F": 8, "USB4085": 20, "JST-BAT-3": 3, "SWD-2X5": 10, "D_SCHOTTKY": 2, "BME690": 8, "BMM350": 9, "TPS7A02": 5, "SIT1532": 4, "PINHOLE-2": 2}  # MT3608/TXS0102/SK6812/CON-3 removed v1 (LED strip deferred v2)
     for name, n in expected_pins.items():
         got = len(SYMBOL_PINS[name]["pins"])
         if got != n:
