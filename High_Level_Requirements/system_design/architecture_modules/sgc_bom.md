@@ -1,5 +1,8 @@
 # SGC — Bill of Materials (v4.3 — MAX17048 fuel gauge)
 
+> **⚠️ 2026-12-04 (JP dietrofront) — LED strip chain REMOVED from board v1, deferred to board v2.** SK6812 ×5, MT3608 +5V boost, TXS0102 level shifter, J4 CON-3 and their nets (LED_DIN_5V / SK6812_DATA / BOOST_*) are out of the v1 schematic and PCB. Board v1 keeps the single RGB LED (D1 + IS31FL3194). ANNA pins 38 (P0.19) and 49 reserved for v2. Mentions below describe the v2 reserve or historical design.
+
+
 *2026-10-28 — v4.3: **MAX17048G+T10 fuel gauge added** as active line #10 (+ gauge
 passives #11) — v2 custom PCB only (AD-029); the BQ25120A band-gauge is demoted to
 fallback on gauge-equipped boards. SGC-additions subtotal $37.60 / $29.19 / $19.57
@@ -57,7 +60,7 @@ benefits at half the price and still in active production from Langir.
 | 1 | **Arming button** | Langir 16 mm piezo (IP68/IP69K, momentary NO) | $12.00 | $9.00 | $7.00 |
 | 2 | **UHF RFID module** | Impinj E310 — **⚠️ v2 UNPOPULATED** | $0 | $0 | $0 |
 | 3 | **UWB tag** | Qorvo DW3000 — **⚠️ v2 UNPOPULATED** | $0 | $0 | $0 |
-| 4 | **RGB LED strip** | 5× SK6812-mini (2×2mm), daisy-chained | $2.50 | $1.50 | $1.00 |
+| 4 | **RGB LED strip** | 5× SK6812-mini (2×2mm), daisy-chained | $2.50 | $1.50 | $1.00 | **→ DEFERRED to board v2 (JP 2026-12-04): removed from v1 BOM/PCB/schematic.**
 | 5 | **Beeper** | Piezo surface transducer (10×10mm) — ⚠️ DNP/optional (footprint retained) | $0 | $0 | $0 |
 | 6 | **USB-C charging** | GCT USB4085-GF-A + CC pull-downs + ESD + IP67 cap | $1.50 | $1.00 | $0.70 |
 | 7 | **Passives + power** | Caps, resistors, P-MOSFET ×2 (v2), pull-ups | $2.80 | $1.85 | $1.35 |

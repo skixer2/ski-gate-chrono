@@ -1,5 +1,8 @@
 # SGC — PCB Layout Design (v3.1 — Nicla Sense ME Replica)
 
+> **⚠️ 2026-12-04 (JP dietrofront) — LED strip chain REMOVED from board v1, deferred to board v2.** SK6812 ×5, MT3608 +5V boost, TXS0102 level shifter, J4 CON-3 and their nets (LED_DIN_5V / SK6812_DATA / BOOST_*) are out of the v1 schematic and PCB. Board v1 keeps the single RGB LED (D1 + IS31FL3194). ANNA pins 38 (P0.19) and 49 reserved for v2. Mentions below describe the v2 reserve or historical design.
+
+
 *2026-08-12 — v3.1: Arming = Langir 16 mm piezo button on P0.02 (edge interrupt). LDC1612 + coil marked v2-only (DNP in v1). See sgc_architecture_hardware.md v2.2 + sgc_bom.md v4.0.*
 *2026-06-16 — v3.0: Complete redesign. Custom PCB = strict Nicla Sense ME replica.
 All Nicla internal connections replicated exactly. SGC peripherals added using only

@@ -1,5 +1,8 @@
 # SGC — Wiring Netlist (v4.2 — Nicla Sense ME Replica)
 
+> **⚠️ 2026-12-04 (JP dietrofront) — LED strip chain REMOVED from board v1, deferred to board v2.** SK6812 ×5, MT3608 boost, TXS0102 shifter, J4 CON-3 out of v1. Single LED = D1 + IS31FL3194. Mentions below = v2 reserve / historical.
+
+
 *2026-08-13 — v4.2: Flash U7 swapped to MX25R6435F (8 MB, pin-compatible; size
 auto-detected in firmware). USB-C charging added (J2 GCT USB4085 + CC pull-downs);
 Qi receiver removed from active design (footprints remain DNP).*

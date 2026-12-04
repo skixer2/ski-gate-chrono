@@ -660,3 +660,9 @@ the 2-cell MAX17049's second-cell input) and ties to GND. Schematic notes:
 **Docs:** sgc_architecture_hardware.md v2.5 (§2 maps + §7 new subsection),
 sgc_bom.md v4.3 (lines #10/#11; device totals $62.60/$44.19/$27.07),
 sgc_production_strategy.md v1.7 (cost + margin deltas).
+
+## 2026-12-04 — Dietrofront: LED strip removed from board v1 (JP)
+- SK6812 ×5 strip, MT3608 +5V boost, TXS0102 shifter, J4 CON-3 + support passives (R11/R12/C17/C18/C19, L2, D2) removed from v1 netlist/schematic/PCB.
+- Reason: complexity (DC-DC + big connector + placement) not justified for v1; single LED D1 + IS31FL3194 covers the indicator function.
+- Deferred to board v2. If revived: J4 = JST-SM 3-pin family (NeoPixel/WS2812 standard, JP GO 2026-12-04); exact board-side PN TBD.
+- ANNA-B402 pins 38 (P0.19) and 49 (BOOST_EN) reserved, NC on v1.

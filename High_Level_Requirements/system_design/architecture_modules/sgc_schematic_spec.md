@@ -1,5 +1,8 @@
 # SGC — P1 Custom Board Schematic Specification (v0.1)
 
+> **⚠️ 2026-12-04 (JP dietrofront) — LED strip chain REMOVED from board v1, deferred to board v2.** SK6812 ×5, MT3608 +5V boost, TXS0102 level shifter, J4 CON-3 and their nets (LED_DIN_5V / SK6812_DATA / BOOST_*) are out of the v1 schematic and PCB. Board v1 keeps the single RGB LED (D1 + IS31FL3194). ANNA pins 38 (P0.19) and 49 reserved for v2. Mentions below describe the v2 reserve or historical design.
+
+
 *Doc: `sgc_schematic_spec.md` · v0.1 · 2026-10-29 · **JP GO 2026-10-29 06:56 UTC** ("design schematics so I can create the layout and ask for quotes")*
 *Owner: Lead Systems Coordinator · Status: for JP review → schematic capture · No firmware code changed in this pass (pin moves flagged for the Zephyr overlay/config in §3.3).*
 

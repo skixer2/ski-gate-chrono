@@ -1,5 +1,8 @@
 # SGC — PCB Layout Guide (v1 Pole-Mount)
 
+> **⚠️ 2026-12-04 (JP dietrofront) — LED strip chain REMOVED from board v1, deferred to board v2.** SK6812 ×5, MT3608 +5V boost, TXS0102 level shifter, J4 CON-3 and their nets (LED_DIN_5V / SK6812_DATA / BOOST_*) are out of the v1 schematic and PCB. Board v1 keeps the single RGB LED (D1 + IS31FL3194). ANNA pins 38 (P0.19) and 49 reserved for v2. Mentions below describe the v2 reserve or historical design.
+
+
 *2026-08-12 — Companion to `sgc_pcb.kicad_pro`, `symbols/sgc_pcb_symbols.kicad_sym`, and
 `sgc_pcb_netlist.md`. This is the step-by-step recipe to turn the SGC netlist into a
 fabrication-ready 4-layer board in **KiCad 8**.*

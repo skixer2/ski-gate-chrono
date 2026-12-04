@@ -1,5 +1,8 @@
 # SGC — Production Strategy (v1.7 — Pole-Mount)
 
+> **⚠️ 2026-12-04 (JP dietrofront) — LED strip chain REMOVED from board v1, deferred to board v2.** SK6812 ×5, MT3608 +5V boost, TXS0102 level shifter, J4 CON-3 and their nets (LED_DIN_5V / SK6812_DATA / BOOST_*) are out of the v1 schematic and PCB. Board v1 keeps the single RGB LED (D1 + IS31FL3194). ANNA pins 38 (P0.19) and 49 reserved for v2. Mentions below describe the v2 reserve or historical design.
+
+
 *2026-10-28 — v1.7: **MAX17048 fuel gauge added to the v2 custom PCB** (AD-029) —
 ~+$2.5–2.8 per device (~€2.5–3) at EMS volumes; §1/§9/§10 cost + margin rows carry
 the adder. P0 Nicla prototypes unchanged — the Nicla has no gauge IC, so battery %
