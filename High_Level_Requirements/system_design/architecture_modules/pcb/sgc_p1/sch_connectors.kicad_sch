@@ -10650,7 +10650,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sgc_p1:JST_ACH_BM03B-ACHSS-GAN-ETF_1x03-1MP_P1.20mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_SH_BM03B-SRSS-TB_1x03-1MP_P1.00mm_Vertical"
 			(at 40.08 164.44 0)
 			(hide yes)
 			(show_name no)
