@@ -80,7 +80,7 @@ def emit_zones():
     out = []
     for name, (x0, y0, x1, y1), pour_ok in ANT_ZONES:
         keep = "(keepout (tracks not_allowed) (vias not_allowed) (copperpour %s) (footprints %s))" % (
-            "allowed" if pour_ok else "not_allowed", "not_allowed")
+            "allowed" if pour_ok else "not_allowed", "allowed" if pour_ok else "not_allowed")  # footprints follow pour_ok: U1's own pads live in the counterpoise band (u-blox ref) - JP GO 2026-12-04
         pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
         poly = " ".join("(xy %g %g)" % (OFF_X + bx + px, OFF_Y + (H - by) - py) for px, py in pts)
         out.append((TB + "(zone (net 0) (net_name %s) (layers %sF.Cu%s %sIn1.Cu%s %sIn2.Cu%s %sB.Cu%s) (uuid %s%s%s) (hatch edge 0.508) (connect_pads (clearance 0)) (min_thickness 0.254) %s (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts %s)))") % (
