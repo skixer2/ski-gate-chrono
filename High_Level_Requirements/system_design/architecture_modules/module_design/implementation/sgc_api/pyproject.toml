@@ -20,6 +20,7 @@ dependencies = [
     "pydantic-settings>=2.2,<3.0",
     "pyjwt>=2.8,<3.0",
     "argon2-cffi>=23.1,<26.0",
+    "opentelemetry-api>=1.44,<1.46",  # fastapi 0.165 native telemetry calls get_logger with the 1.45.x signature; 1.46.0 broke it (CI red 2026-12-04)
 ]
 
 [project.optional-dependencies]
