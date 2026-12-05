@@ -15,7 +15,7 @@
 	(pad "C2" smd circle (at 0.000 0.400) (size 0.25 0.25) (layers "F.Cu" "F.Paste" "F.Mask"))
 	(pad "C3" smd circle (at 0.400 0.400) (size 0.25 0.25) (layers "F.Cu" "F.Paste" "F.Mask"))
 	(fp_text reference "REF**" (at 0 -1.28) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.1))))
-	(fp_text value "Bosch_BMM350_WLCSP-9_1.28x1.28mm_P0.4mm" (at 0 1.28) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.1))))
+	(fp_text value "Bosch_BMM350_WLCSP-9_1.28x1.28mm_P0.4mm" (hide yes) (at 0 1.28) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.1))))
 	(fp_rect (start -0.64 -0.64) (end 0.64 0.64) (layer "F.Fab") (stroke (width 0.05) (type solid)))
 	(fp_rect (start -0.8 -0.8) (end 0.8 0.8) (layer "F.CrtYd") (stroke (width 0.05) (type solid)))
 	(fp_circle (center -0.64 -0.4) (end -0.59 -0.4) (layer "F.SilkS") (stroke (width 0.05) (type solid)))
