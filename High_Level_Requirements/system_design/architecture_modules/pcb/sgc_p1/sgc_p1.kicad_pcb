@@ -4887,7 +4887,7 @@
 			(net "GND")
 			(uuid "0ab0e897-5d63-4ef1-9ee6-3700773a5942")
 		)
-		(pad "SH" thru_hole oval
+		(pad "S1" thru_hole oval
 			(at -1.35 0.98 180)
 			(size 0.9 2.4)
 			(drill oval 0.6 2.1)
@@ -4896,7 +4896,7 @@
 			(net "GND")
 			(uuid "cefc21b4-897a-4704-b79f-b03cac7e6196")
 		)
-		(pad "SH" thru_hole oval
+		(pad "S2" thru_hole oval
 			(at -1.35 4.36 180)
 			(size 0.9 1.7)
 			(drill oval 0.6 1.4)
@@ -4905,7 +4905,7 @@
 			(net "GND")
 			(uuid "b2b1cf48-5ba1-49a6-b657-dbfc4b173eb0")
 		)
-		(pad "SH" thru_hole oval
+		(pad "S3" thru_hole oval
 			(at 7.3 0.98 180)
 			(size 0.9 2.4)
 			(drill oval 0.6 2.1)
@@ -4914,7 +4914,7 @@
 			(net "GND")
 			(uuid "c2db037b-000a-48fc-8842-ed285004ea8a")
 		)
-		(pad "SH" thru_hole oval
+		(pad "S4" thru_hole oval
 			(at 7.3 4.36 180)
 			(size 0.9 1.7)
 			(drill oval 0.6 1.4)
@@ -6700,28 +6700,28 @@
 			(layer "F.Cu")
 			(uuid "bdc968d7-813a-41fd-96df-91dfc4b0492a")
 		)
-		(pad "" smd roundrect
+		(pad "4" smd roundrect
 			(at -0.65 -0.75)
 			(size 1.05 1.21)
 			(layers "F.Paste")
 			(roundrect_rratio 0.238095)
 			(uuid "d5531288-0fec-4ca1-9145-18247d90d6aa")
 		)
-		(pad "" smd roundrect
+		(pad "4" smd roundrect
 			(at -0.65 0.75)
 			(size 1.05 1.21)
 			(layers "F.Paste")
 			(roundrect_rratio 0.238095)
 			(uuid "5b344e15-b80b-48c0-97ed-a0e01de1fbc6")
 		)
-		(pad "" smd roundrect
+		(pad "4" smd roundrect
 			(at 0.65 -0.75)
 			(size 1.05 1.21)
 			(layers "F.Paste")
 			(roundrect_rratio 0.238095)
 			(uuid "2343297d-c634-4c18-b6eb-e77a22b847ad")
 		)
-		(pad "" smd roundrect
+		(pad "4" smd roundrect
 			(at 0.65 0.75)
 			(size 1.05 1.21)
 			(layers "F.Paste")
@@ -6823,7 +6823,7 @@
 			(net "LDC_CH1B")
 			(uuid "1cff13dd-c430-48af-9cfd-1f9440959c36")
 		)
-		(pad "13" smd rect
+		(pad "4" smd rect
 			(at 0 0)
 			(size 2.6 3)
 			(property pad_prop_heatsink)
@@ -13792,12 +13792,11 @@
 			)
 		)
 	)
-	(footprint "Rohm_PicoLEDF_1010_1x1mm_SMLP34RGBN1W3"
-		(layer "F.Cu")
-		(uuid "d12c9fd3-f18e-5c33-9296-fbf1e2b07389")
-		(at 150 61)
-		(descr "Rohm SMLP34RGBN1W3 PicoLED RGB 1.0x1.0mm 4-terminal top-view; lands 0.45x0.45 pitch 0.85 per DS 2025.3 Rev.004 p13 mask; pad numbers keep gen_pcb mapping 1=COM anode 2=R 3=B 4=G; positions per DS Figure.1 p6 bottom view projected on board top view: 1=TR 2=BR 3=BL 4=TL; corner marks on the 3 cathode pads per DS")
-		(property "Reference" "D1"
+	(footprint "sgc_p1:Rohm_PicoLEDF_1010_1x1mm_SMLP34RGBN1W3"
+	(layer "F.Cu")
+	(uuid e905d2b5-a906-5c38-83c5-5507c25a679e)
+	(at 150.0000 61.0000)
+(property "Reference" "D1"
 			(at 0 1.5 0)
 			(layer "F.SilkS")
 			(uuid "6132e86c-1023-5381-a55e-1626f0b3153a")
@@ -13808,7 +13807,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+(property "Value" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "33317db0-d9f3-42ec-b6ff-3a3b36009d3f")
@@ -13818,7 +13817,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13829,7 +13828,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+(property "Description" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13840,120 +13839,39 @@
 				)
 			)
 		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.65 -0.65)
-			(end -0.65 -0.45)
-			(stroke
-				(width 0.06)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "3edcb87f-dad5-45ef-ad34-1050f8498a62")
-		)
-		(fp_line
-			(start -0.65 -0.65)
-			(end -0.45 -0.65)
-			(stroke
-				(width 0.06)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "fe955447-0798-4aca-8386-69705fe5ffd6")
-		)
-		(fp_line
-			(start -0.65 0.65)
-			(end -0.65 0.45)
-			(stroke
-				(width 0.06)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "bfc58f9c-f96d-4506-9c92-87e2f41bb67d")
-		)
-		(fp_line
-			(start -0.65 0.65)
-			(end -0.45 0.65)
-			(stroke
-				(width 0.06)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "8d5c41b0-e3f9-47a3-868d-3a6f30fb8f2d")
-		)
-		(fp_line
-			(start 0.65 0.65)
-			(end 0.45 0.65)
-			(stroke
-				(width 0.06)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "c5f31bcd-4346-4963-8ba7-5466f8311ecf")
-		)
-		(fp_line
-			(start 0.65 0.65)
-			(end 0.65 0.45)
-			(stroke
-				(width 0.06)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "4c99052f-64b2-4f63-9a83-c08823591e02")
-		)
-		(fp_rect
-			(start -0.65 -0.65)
-			(end 0.65 0.65)
-			(stroke
-				(width 0.05)
-				(type dash)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "d541644b-1b1a-4959-8f4e-641eadd256bb")
-		)
-		(fp_rect
-			(start -0.5 -0.5)
-			(end 0.5 0.5)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "7e8c7af2-a920-4d5b-bb49-75250e043dfe")
-		)
-		(pad "1" smd rect
-			(at 0.425 -0.425)
-			(size 0.45 0.45)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "V_PMID")
-			(uuid "ad4ffb13-0d2d-4ab1-b31a-9b801513ef4b")
-		)
-		(pad "2" smd rect
-			(at 0.425 0.425)
-			(size 0.45 0.45)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "LED_R")
-			(uuid "eac3905d-addb-49c0-9166-61fcba6e2950")
-		)
-		(pad "3" smd rect
-			(at -0.425 0.425)
-			(size 0.45 0.45)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "LED_B")
-			(uuid "ab14b1bb-d564-41bd-aeb0-010c6cb191c6")
-		)
-		(pad "4" smd rect
-			(at -0.425 -0.425)
-			(size 0.45 0.45)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "LED_G")
-			(uuid "a2a27ab3-0863-4721-addb-ceff1d6f47af")
-		)
-		(embedded_fonts no)
-	)
+	(version 20241229)
+	(generator zio)
+	(descr "Rohm SMLP34RGBN1W3 PicoLED RGB 1.0x1.0mm 4-terminal top-view; lands 0.45x0.45 pitch 0.85 per DS 2025.3 Rev.004 p13 mask; pad numbers keep gen_pcb mapping 1=COM anode 2=R 3=B 4=G; positions per DS Figure.1 p6 bottom view projected on board top view: 1=TR 2=BR 3=BL 4=TL; corner marks on the 3 cathode pads per DS")
+	(attr smd)
+	(layer "F.Cu")
+	(fp_text reference "REF**" (at 0 -1.1) (layer "F.Fab") (effects (font (size 0.4 0.4) (thickness 0.08))))
+	(fp_text value "Rohm_PicoLEDF_1010_1x1mm_SMLP34RGBN1W3" (at 0 1.1) (layer "F.Fab") (effects (font (size 0.4 0.4) (thickness 0.08))))
+	(fp_rect (start -0.5 -0.5) (end 0.5 0.5) (stroke (width 0.05) (type default)) (fill none) (layer "F.Fab"))
+	(fp_rect (start -0.65 -0.65) (end 0.65 0.65) (stroke (width 0.05) (type dash)) (fill none) (layer "F.CrtYd"))
+	(fp_line (start -0.65 -0.65) (end -0.45 -0.65) (stroke (width 0.06) (type default)) (layer "F.SilkS"))
+	(fp_line (start -0.65 -0.65) (end -0.65 -0.45) (stroke (width 0.06) (type default)) (layer "F.SilkS"))
+	(fp_line (start 0.65 0.65) (end 0.45 0.65) (stroke (width 0.06) (type default)) (layer "F.SilkS"))
+	(fp_line (start 0.65 0.65) (end 0.65 0.45) (stroke (width 0.06) (type default)) (layer "F.SilkS"))
+	(fp_line (start -0.65 0.65) (end -0.45 0.65) (stroke (width 0.06) (type default)) (layer "F.SilkS"))
+	(fp_line (start -0.65 0.65) (end -0.65 0.45) (stroke (width 0.06) (type default)) (layer "F.SilkS"))
+	(pad "COM" smd rect
+		(at 0.425 -0.425)
+		(size 0.45 0.45)
+		(layers "F.Cu" "F.Paste" "F.Mask") (net 0 "") (uuid 6eb1a3de-6023-5f31-8323-7577174de633))
+	(pad "R" smd rect
+		(at 0.425 0.425)
+		(size 0.45 0.45)
+		(layers "F.Cu" "F.Paste" "F.Mask") (net 0 "") (uuid 15865b32-95f3-5ed5-91f3-c8404fb95df6))
+	(pad "B" smd rect
+		(at -0.425 0.425)
+		(size 0.45 0.45)
+		(layers "F.Cu" "F.Paste" "F.Mask") (net 0 "") (uuid d49b9ad0-f0c9-5761-8b51-93b2fa451d81))
+	(pad "G" smd rect
+		(at -0.425 -0.425)
+		(size 0.45 0.45)
+		(layers "F.Cu" "F.Paste" "F.Mask") (net 0 "") (uuid a7c235aa-011f-5f97-ba09-c333dd90190c))
+)
+
 	(footprint "Maxim_TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.38mm_MAX17048"
 		(layer "F.Cu")
 		(uuid "d6f293f9-8387-465f-9602-5d7cf1cb13c1")
@@ -14290,7 +14208,7 @@
 			(layer "F.Fab")
 			(uuid "bcf80985-b74b-4b4a-a5e9-5c99f41ade9a")
 		)
-		(pad "" smd circle
+		(pad "1" smd circle
 			(at 0 0)
 			(size 1 1)
 			(layers "F.Cu" "F.Mask")
@@ -14981,7 +14899,7 @@
 			(layer "F.Cu")
 			(uuid "9a8a519c-4849-47cc-9867-94c6436b722f")
 		)
-		(pad "" np_thru_hole circle
+		(pad "1" np_thru_hole circle
 			(at 0 0)
 			(size 1.6 1.6)
 			(drill 1.6)
@@ -15759,7 +15677,7 @@
 			(layer "F.Fab")
 			(uuid "184618fd-a6e1-42e3-bd5f-c9ed113eafcb")
 		)
-		(pad "" smd circle
+		(pad "1" smd circle
 			(at 0 0)
 			(size 1 1)
 			(layers "F.Cu" "F.Mask")
@@ -15842,7 +15760,7 @@
 			(layer "F.Cu")
 			(uuid "d4069c0a-9387-428e-a7ec-8652a33019dc")
 		)
-		(pad "" np_thru_hole circle
+		(pad "1" np_thru_hole circle
 			(at 0 0)
 			(size 1.6 1.6)
 			(drill 1.6)
@@ -16201,4 +16119,49 @@
 		)
 	)
 	(embedded_fonts no)
+  (zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (uuid 20af2a00-a939-52f1-9fbd-a3aa0e7765b2)
+    (hatch edge 0.508)
+    (connect_pads (clearance 0))
+    (min_thickness 0.25)
+    (keepout (tracks not_allowed) (vias not_allowed) (pads allowed))
+    (fill (thermal_gap 0.5) (thermal_bridge_width 0.5))
+    (polygon
+      (pts
+        (xy 140.6600 62.8562)
+        (xy 142.6600 62.8562)
+        (xy 142.6600 58.4462)
+        (xy 140.6600 58.4462)
+      )
+    )
+  )
+  (zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (uuid e438913b-56a5-5338-9b13-b81530b4752c)
+    (hatch edge 0.508)
+    (connect_pads (clearance 0))
+    (min_thickness 0.25)
+    (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed))
+    (fill (thermal_gap 0.5) (thermal_bridge_width 0.5))
+    (polygon
+      (pts
+        (xy 139.1600 62.8562)
+        (xy 139.6600 62.8562)
+        (xy 139.6600 58.4462)
+        (xy 139.1600 58.4462)
+      )
+    )
+  )
+  (zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (uuid 0b6eab47-e9e5-5014-bc81-a68b835939c5)
+    (hatch edge 0.508)
+    (connect_pads (clearance 0))
+    (min_thickness 0.25)
+    (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed))
+    (fill (thermal_gap 0.5) (thermal_bridge_width 0.5))
+    (polygon
+      (pts
+        (xy 139.0600 63.3962)
+        (xy 142.3600 63.3962)
+        (xy 142.3600 62.8562)
+        (xy 139.0600 62.8562)
+      )
+    )
+  )
 )

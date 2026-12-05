@@ -355,7 +355,7 @@
 		(remove_unused_layers no)
 		(uuid "0ab0e897-5d63-4ef1-9ee6-3700773a5942")
 	)
-	(pad "SH" thru_hole oval
+	(pad "S1" thru_hole oval
 		(at -1.35 0.98)
 		(size 0.9 2.4)
 		(drill oval 0.6 2.1)
@@ -363,7 +363,7 @@
 		(remove_unused_layers no)
 		(uuid "cefc21b4-897a-4704-b79f-b03cac7e6196")
 	)
-	(pad "SH" thru_hole oval
+	(pad "S2" thru_hole oval
 		(at -1.35 4.36)
 		(size 0.9 1.7)
 		(drill oval 0.6 1.4)
@@ -371,7 +371,7 @@
 		(remove_unused_layers no)
 		(uuid "b2b1cf48-5ba1-49a6-b657-dbfc4b173eb0")
 	)
-	(pad "SH" thru_hole oval
+	(pad "S3" thru_hole oval
 		(at 7.3 0.98)
 		(size 0.9 2.4)
 		(drill oval 0.6 2.1)
@@ -379,7 +379,7 @@
 		(remove_unused_layers no)
 		(uuid "c2db037b-000a-48fc-8842-ed285004ea8a")
 	)
-	(pad "SH" thru_hole oval
+	(pad "S4" thru_hole oval
 		(at 7.3 4.36)
 		(size 0.9 1.7)
 		(drill oval 0.6 1.4)

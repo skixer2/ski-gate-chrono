@@ -237,25 +237,25 @@
 			)
 		)
 	)
-	(pad "" smd roundrect
+	(pad "4" smd roundrect
 		(at -0.65 -0.75)
 		(size 1.05 1.21)
 		(layers "F.Paste")
 		(roundrect_rratio 0.238095)
 	)
-	(pad "" smd roundrect
+	(pad "4" smd roundrect
 		(at -0.65 0.75)
 		(size 1.05 1.21)
 		(layers "F.Paste")
 		(roundrect_rratio 0.238095)
 	)
-	(pad "" smd roundrect
+	(pad "4" smd roundrect
 		(at 0.65 -0.75)
 		(size 1.05 1.21)
 		(layers "F.Paste")
 		(roundrect_rratio 0.238095)
 	)
-	(pad "" smd roundrect
+	(pad "4" smd roundrect
 		(at 0.65 0.75)
 		(size 1.05 1.21)
 		(layers "F.Paste")
@@ -333,7 +333,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 	)
-	(pad "13" smd rect
+	(pad "4" smd rect
 		(at 0 0)
 		(size 2.6 3)
 		(property pad_prop_heatsink)

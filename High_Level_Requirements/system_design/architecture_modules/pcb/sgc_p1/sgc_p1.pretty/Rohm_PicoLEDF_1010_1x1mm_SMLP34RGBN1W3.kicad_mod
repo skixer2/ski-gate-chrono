@@ -1,7 +1,7 @@
 (footprint "Rohm_PicoLEDF_1010_1x1mm_SMLP34RGBN1W3"
 	(version 20241229)
 	(generator zio)
-	(descr "Rohm SMLP34RGBN1W3 PicoLED RGB 1.0x1.0mm 4-terminal top-view; lands 0.45x0.45 pitch 0.85 per DS 2025.3 Rev.004 p13 mask; pad numbers keep gen_pcb mapping 1=COM anode 2=R 3=B 4=G; positions per DS Figure.1 p6 bottom view projected on board top view: 1=TR 2=BR 3=BL 4=TL; corner marks on the 3 cathode pads per DS")
+	(descr "Rohm SMLP34RGBN1W3 PicoLED RGB 1.0x1.0mm 4-terminal top-view; lands 0.45x0.45 pitch 0.85 per DS 2025.3 Rev.004 p13 mask; pads named per symbol pins COM/R/B/G (2026-12-05, was 1=COM 2=R 3=B 4=G, geometry unchanged); positions per DS Figure.1 p6 bottom view projected on board top view: 1=TR 2=BR 3=BL 4=TL; corner marks on the 3 cathode pads per DS")
 	(attr smd)
 	(layer "F.Cu")
 	(fp_text reference "REF**" (at 0 -1.1) (layer "F.Fab") (effects (font (size 0.4 0.4) (thickness 0.08))))
@@ -14,22 +14,22 @@
 	(fp_line (start 0.65 0.65) (end 0.65 0.45) (stroke (width 0.06) (type default)) (layer "F.SilkS"))
 	(fp_line (start -0.65 0.65) (end -0.45 0.65) (stroke (width 0.06) (type default)) (layer "F.SilkS"))
 	(fp_line (start -0.65 0.65) (end -0.65 0.45) (stroke (width 0.06) (type default)) (layer "F.SilkS"))
-	(pad "1" smd rect
+	(pad "COM" smd rect
 		(at 0.425 -0.425)
 		(size 0.45 0.45)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 	)
-	(pad "2" smd rect
+	(pad "R" smd rect
 		(at 0.425 0.425)
 		(size 0.45 0.45)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 	)
-	(pad "3" smd rect
+	(pad "B" smd rect
 		(at -0.425 0.425)
 		(size 0.45 0.45)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 	)
-	(pad "4" smd rect
+	(pad "G" smd rect
 		(at -0.425 -0.425)
 		(size 0.45 0.45)
 		(layers "F.Cu" "F.Paste" "F.Mask")
