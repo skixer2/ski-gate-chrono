@@ -4,7 +4,7 @@
   (tags "diode schottky SOD-1608 DFN1608D-2 PMEG4005EPK")
   (attr smd)
   (fp_text reference "REF**" (at 0 -1.2) (layer "F.SilkS") (effects (font (size 0.6 0.6) (thickness 0.1))))
-  (fp_text value "PMEG4005EPK" (at 0 1.2) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.08))))
+  (fp_text value " (hide yes)PMEG4005EPK" (at 0 1.2) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.08))))
   (fp_line (start -0.8 -0.4) (end 0.8 -0.4) (stroke (width 0.05) (type solid)) (layer "F.Fab"))
   (fp_line (start 0.8 -0.4) (end 0.8 0.4) (stroke (width 0.05) (type solid)) (layer "F.Fab"))
   (fp_line (start 0.8 0.4) (end -0.8 0.4) (stroke (width 0.05) (type solid)) (layer "F.Fab"))
