@@ -7790,7 +7790,7 @@
 	)
 	(wire
 		(pts
-			(xy 32.46 161.9) (xy 27.38 161.9)
+			(xy 33.02 162.56) (xy 27.94 162.56)
 		)
 		(stroke
 			(width 0)
@@ -7990,7 +7990,7 @@
 	)
 	(wire
 		(pts
-			(xy 32.46 166.98) (xy 27.38 166.98)
+			(xy 33.02 167.64) (xy 27.94 167.64)
 		)
 		(stroke
 			(width 0)
@@ -8260,7 +8260,7 @@
 	)
 	(wire
 		(pts
-			(xy 32.46 164.44) (xy 27.38 164.44)
+			(xy 33.02 165.1) (xy 27.94 165.1)
 		)
 		(stroke
 			(width 0)
@@ -8455,7 +8455,7 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 27.38 166.98 180)
+		(at 27.94 167.64 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8465,7 +8465,7 @@
 		)
 		(uuid "135508d3-ee81-49aa-872f-c89b1b276c9b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 27.38 166.98 0)
+			(at 27.94 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8731,7 +8731,7 @@
 	)
 	(global_label "TS_NTC"
 		(shape input)
-		(at 27.38 164.44 180)
+		(at 27.94 165.1 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8741,7 +8741,7 @@
 		)
 		(uuid "395fa7c2-c62e-4420-ad26-e3d174a2aeeb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 27.38 164.44 0)
+			(at 27.94 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9743,7 +9743,7 @@
 	)
 	(global_label "VBAT"
 		(shape input)
-		(at 27.38 161.9 180)
+		(at 27.94 162.56 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9753,7 +9753,7 @@
 		)
 		(uuid "d04269ad-6dc1-4337-954d-1f6a2a860d7b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 27.38 161.9 0)
+			(at 27.94 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11614,7 +11614,7 @@
 	)
 	(symbol
 		(lib_id "sgc_p1:JST-BAT-3")
-		(at 40.08 164.44 0)
+		(at 40.64 165.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11624,7 +11624,7 @@
 		(dnp no)
 		(uuid "b59a0f31-3969-4f47-bbf3-c8eabc56883e")
 		(property "Reference" "J2"
-			(at 33 157.86 0)
+			(at 33.56 158.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11634,7 +11634,7 @@
 			)
 		)
 		(property "Value" "JST-3 battery (PN TBD-JP, OD-4)"
-			(at 35 172.12 0)
+			(at 35.56 172.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11644,7 +11644,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal"
-			(at 40.08 164.44 0)
+			(at 40.64 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11655,7 +11655,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.08 164.44 0)
+			(at 40.64 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11666,7 +11666,7 @@
 			)
 		)
 		(property "Description" "Battery connector VBAT/GND/NTC (3-wire pack, per ABX00050 pinout); PN per OD-4"
-			(at 40.08 164.44 0)
+			(at 40.64 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12495,7 +12495,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 68 21.19 0)
+			(at 71.12 27.432 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
