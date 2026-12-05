@@ -7502,28 +7502,28 @@
 				)
 			)
 		)
-		(pad "" smd roundrect
+		(pad "4" smd roundrect
 			(at -0.65 -0.75)
 			(size 1.05 1.21)
 			(layers "F.Paste")
 			(roundrect_rratio 0.238095)
 			(uuid "d5531288-0fec-4ca1-9145-18247d90d6aa")
 		)
-		(pad "" smd roundrect
+		(pad "4" smd roundrect
 			(at -0.65 0.75)
 			(size 1.05 1.21)
 			(layers "F.Paste")
 			(roundrect_rratio 0.238095)
 			(uuid "5b344e15-b80b-48c0-97ed-a0e01de1fbc6")
 		)
-		(pad "" smd roundrect
+		(pad "4" smd roundrect
 			(at 0.65 -0.75)
 			(size 1.05 1.21)
 			(layers "F.Paste")
 			(roundrect_rratio 0.238095)
 			(uuid "2343297d-c634-4c18-b6eb-e77a22b847ad")
 		)
-		(pad "" smd roundrect
+		(pad "4" smd roundrect
 			(at 0.65 0.75)
 			(size 1.05 1.21)
 			(layers "F.Paste")
@@ -16968,7 +16968,7 @@
 				)
 			)
 		)
-		(pad "" np_thru_hole circle
+		(pad "1" np_thru_hole circle
 			(at 0 0)
 			(size 1.6 1.6)
 			(drill 1.6)
@@ -18123,7 +18123,7 @@
 				)
 			)
 		)
-		(pad "" np_thru_hole circle
+		(pad "1" np_thru_hole circle
 			(at 0 0)
 			(size 1.6 1.6)
 			(drill 1.6)
@@ -18416,185 +18416,101 @@
 		(layer "Edge.Cuts")
 		(uuid "631f405e-af77-505b-85ed-cc40f204ff90")
 	)
-	(zone
-		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
-		(uuid "0b6eab47-e9e5-5014-bc81-a68b835939c5")
-		(hatch edge 0.508)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.254)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads allowed)
-			(copperpour not_allowed)
-			(footprints not_allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 139.06 63.396201) (xy 142.36 63.396201) (xy 142.36 62.856201) (xy 139.06 62.856201)
-			)
-		)
-	)
-	(zone
-		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
-		(uuid "20af2a00-a939-52f1-9fbd-a3aa0e7765b2")
-		(hatch edge 0.508)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.25)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads allowed)
-			(copperpour allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 140.66 62.8562) (xy 142.66 62.8562) (xy 142.66 58.4462) (xy 140.66 58.4462)
-			)
-		)
-	)
-	(zone
-		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
-		(uuid "2fcd82a8-0284-47c4-a41f-6af07764b669")
-		(hatch edge 0.508)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.254)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads allowed)
-			(copperpour not_allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 139.16 62.856201) (xy 139.66 62.856201) (xy 139.66 58.446201) (xy 139.16 58.446201)
-			)
-		)
-	)
-	(zone
-		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
-		(uuid "57e15eb2-5c19-4d7f-b660-0c7b0fec7d22")
-		(hatch edge 0.508)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.25)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads not_allowed)
-			(copperpour allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 139.06 63.3962) (xy 142.36 63.3962) (xy 142.36 62.8562) (xy 139.06 62.8562)
-			)
-		)
-	)
-	(zone
-		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
-		(uuid "d3dd16d7-53f7-4505-a1bb-fa4b1a6f50a5")
-		(hatch edge 0.508)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.254)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads allowed)
-			(copperpour allowed)
-			(footprints not_allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 140.66 62.856201) (xy 142.66 62.856201) (xy 142.66 58.446201) (xy 140.66 58.446201)
-			)
-		)
-	)
-	(zone
-		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
-		(uuid "e438913b-56a5-5338-9b13-b81530b4752c")
-		(hatch edge 0.508)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.25)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads not_allowed)
-			(copperpour allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 139.16 62.8562) (xy 139.66 62.8562) (xy 139.66 58.4462) (xy 139.16 58.4462)
-			)
-		)
-	)
+	
+	
+	
+	
+	
+	
 	(embedded_fonts no)
+  (zone
+    (net 0)
+    (net_name "")
+    (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu")
+    (uuid "20af2a00-a939-52f1-9fbd-a3aa0e7765b2")
+    (hatch edge 0.508)
+    (priority 0)
+    (connect_pads
+      (clearance 0)
+    )
+    (min_thickness 0.25)
+    (filled_areas_thickness no)
+    (keepout
+      (tracks not_allowed)
+      (vias not_allowed)
+      (pads allowed)
+    )
+    (fill
+      (thermal_gap 0.5)
+      (thermal_bridge_width 0.5)
+    )
+    (polygon
+      (pts
+        (xy 140.6600 62.8562)
+        (xy 142.6600 62.8562)
+        (xy 142.6600 58.4462)
+        (xy 140.6600 58.4462)
+      )
+    )
+  )
+  (zone
+    (net 0)
+    (net_name "")
+    (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu")
+    (uuid "e438913b-56a5-5338-9b13-b81530b4752c")
+    (hatch edge 0.508)
+    (priority 0)
+    (connect_pads
+      (clearance 0)
+    )
+    (min_thickness 0.25)
+    (filled_areas_thickness no)
+    (keepout
+      (tracks not_allowed)
+      (vias not_allowed)
+      (pads not_allowed)
+    )
+    (fill
+      (thermal_gap 0.5)
+      (thermal_bridge_width 0.5)
+    )
+    (polygon
+      (pts
+        (xy 139.1600 62.8562)
+        (xy 139.6600 62.8562)
+        (xy 139.6600 58.4462)
+        (xy 139.1600 58.4462)
+      )
+    )
+  )
+  (zone
+    (net 0)
+    (net_name "")
+    (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu")
+    (uuid "0b6eab47-e9e5-5014-bc81-a68b835939c5")
+    (hatch edge 0.508)
+    (priority 0)
+    (connect_pads
+      (clearance 0)
+    )
+    (min_thickness 0.25)
+    (filled_areas_thickness no)
+    (keepout
+      (tracks not_allowed)
+      (vias not_allowed)
+      (pads not_allowed)
+    )
+    (fill
+      (thermal_gap 0.5)
+      (thermal_bridge_width 0.5)
+    )
+    (polygon
+      (pts
+        (xy 139.0600 63.3962)
+        (xy 142.3600 63.3962)
+        (xy 142.3600 62.8562)
+        (xy 139.0600 62.8562)
+      )
+    )
+  )
 )
