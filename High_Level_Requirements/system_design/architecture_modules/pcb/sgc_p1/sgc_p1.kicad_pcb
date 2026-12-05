@@ -18429,7 +18429,7 @@
 			(vias not_allowed)
 			(pads not_allowed)
 			(copperpour allowed)
-			(footprints allowed)
+			(footprints not_allowed)
 		)
 		(placement
 			(enabled no)
@@ -18489,7 +18489,7 @@
 			(vias not_allowed)
 			(pads not_allowed)
 			(copperpour allowed)
-			(footprints allowed)
+			(footprints not_allowed)
 		)
 		(placement
 			(enabled no)
