@@ -5,7 +5,7 @@
 	(attr smd)
 	(layer "F.Cu")
 	(fp_text reference "REF**" (at 0 -1.6) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.1))))
-	(fp_text value " (hide yes)Texas_DSBGA-25_YFP0025_1.6x1.6mm_Layout5x5_P0.4mm" (at 0 1.6) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.1))))
+	(fp_text value "Texas_DSBGA-25_YFP0025_1.6x1.6mm_Layout5x5_P0.4mm" (hide yes) (at 0 1.6) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.1))))
 	(fp_rect (start -0.8 0.8) (end 0.8 -0.8) (stroke (width 0.05) (type solid)) (fill none) (layer "F.Fab"))
 	(fp_rect (start -1.05 1.05) (end 1.05 -1.05) (stroke (width 0.05) (type dash)) (fill none) (layer "F.CrtYd"))
 	(pad "A1" smd circle
