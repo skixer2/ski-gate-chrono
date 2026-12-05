@@ -4,7 +4,7 @@
 	(descr "BMM150 WLCSP-12 1.56x1.56 checkerboard; lands dia 0.283 per DS Fig 24 BST-BMM150-DS001-01")
 	(attr smd)
 	(layer "F.Cu")
-	(fp_text reference "REF**" (at 0 -1.28) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.1))))
+	(fp_text reference "REF**" (at 0 -1.28) (layer "F.Fab") (effects (font (size 0.6 0.6) (thickness 0.1))))
 	(fp_text value "Bosch_BMM150_WLCSP-12_1.56x1.56mm" (hide yes) (at 0 1.28) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.1))))
 	(fp_rect (start -0.98 -0.98) (end 0.98 0.98) (stroke (width 0.05) (type dash)) (fill none) (layer "F.CrtYd"))
 	(pad "E1" smd circle
