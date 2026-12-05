@@ -4,7 +4,7 @@
 	(descr "Rohm SMLP34RGBN1W3 PicoLED RGB 1.0x1.0mm 4-terminal top-view; lands 0.45x0.45 pitch 0.85 per DS 2025.3 Rev.004 p13 mask; pads named per symbol pins COM/R/B/G (2026-12-05, was 1=COM 2=R 3=B 4=G, geometry unchanged); positions per DS Figure.1 p6 bottom view projected on board top view: 1=TR 2=BR 3=BL 4=TL; corner marks on the 3 cathode pads per DS")
 	(attr smd)
 	(layer "F.Cu")
-	(fp_text reference "REF**" (at 0 -1.1) (layer "F.Fab") (effects (font (size 0.6 0.6) (thickness 0.08))))
+	(fp_text reference " (hide yes)REF**" (at 0 -1.1) (layer "F.Fab") (effects (font (size 0.6 0.6) (thickness 0.08))))
 	(fp_text value "Rohm_PicoLEDF_1010_1x1mm_SMLP34RGBN1W3" (hide yes) (at 0 1.1) (layer "F.Fab") (effects (font (size 0.4 0.4) (thickness 0.08))))
 	(fp_rect (start -0.5 -0.5) (end 0.5 0.5) (stroke (width 0.05) (type default)) (fill none) (layer "F.Fab"))
 	(fp_rect (start -0.65 -0.65) (end 0.65 0.65) (stroke (width 0.05) (type dash)) (fill none) (layer "F.CrtYd"))

@@ -1026,7 +1026,7 @@
 		(descr "IS31FL3194 WLCSP-8 0.99x1.59mm; 2x4 balls P0.4, lands dia 0.25 IPC-7351, S1=0.295 S2=0.195")
 		(property "Reference" "U5"
 			(at 0 -1.3 0)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "c56bf5a5-140f-5b97-bbf2-5bd4627b6d7b")
 			(effects
 				(font
@@ -1884,7 +1884,7 @@
 		(descr "BMP390 LGA-10 2.0x2.0 metal-lid; pads 1:1 per DS 7.1 bottom view = recommended landing 7.2; outer cols span 1.525, inner pitch 0.5, row pitch 1.0; BST-BMP390-DS002-07")
 		(property "Reference" "U9"
 			(at 0 -1.5 0)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "0ed4c85c-c6f7-5a33-ba5e-e84b8b0eb8e5")
 			(effects
 				(font
@@ -2251,7 +2251,7 @@
 		(tags "BMM350 WLCSP magnetometer Bosch")
 		(property "Reference" "U12"
 			(at 0 -1.28 0)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "5332ca5d-d1a3-5e43-98f5-5054e6b9314b")
 			(effects
 				(font
@@ -9086,7 +9086,7 @@
 		(descr "BME688 LGA-8 3.0x3.0 metal-lid; 4+4 pads pitch 0.8 span 2.4 pad 0.28 per DS 7.3 bottom view BST-BME688-DS000-00; clockwise numbering")
 		(property "Reference" "U13"
 			(at 0 -2 0)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "d89a0b70-a98f-5cc4-8f92-253f9c0ce235")
 			(effects
 				(font
@@ -11775,7 +11775,7 @@
 		(descr "Rohm SMLP34RGBN1W3 PicoLED RGB 1.0x1.0mm 4-terminal top-view; lands 0.45x0.45 pitch 0.85 per DS 2025.3 Rev.004 p13 mask; pads named per symbol pins COM/R/B/G (2026-12-05, was 1=COM 2=R 3=B 4=G, geometry unchanged); positions per DS Figure.1 p6 bottom view projected on board top view: 1=TR 2=BR 3=BL 4=TL; corner marks on the 3 cathode pads per DS")
 		(property "Reference" "D1"
 			(at -0.18 1 0)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "81bfdf1b-5910-4832-99bf-b340880d6723")
 			(effects
 				(font
@@ -14283,7 +14283,7 @@
 		(descr "TI YFP0025 DSBGA 25 ball 5x5 P0.4mm 1.6x1.6mm BQ25120A; ball map from sgc_netlist; pads per KiCad Texas DSBGA P0.4 convention 0.225mm")
 		(property "Reference" "U3"
 			(at 0 -1.6 0)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "8b0e9a8b-519f-4d66-95d7-733deb5ac876")
 			(effects
 				(font
@@ -15809,7 +15809,7 @@
 			(at -0.773 0.589 270)
 			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
+			
 			(uuid "10307e84-15ad-4cc4-ae64-c34d334699d1")
 			(effects
 				(font
